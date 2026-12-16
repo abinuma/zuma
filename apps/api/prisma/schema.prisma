@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+
+}
+
+model Category {
+  id           String                @id @default(cuid())
+  slug         String                @unique
+  sortOrder    Int                   @default(0)
+  isActive     Boolean               @default(true)
+  createdAt    DateTime              @default(now())
+  updatedAt    DateTime              @updatedAt
+  translations CategoryTranslation[]
+  items        CatalogItem[]
+}
+
+model CategoryTranslation {
+  id         String   @id @default(cuid())
+  categoryId String
+  locale     String
+  name       String
+  description String?
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  @@unique([categoryId, locale])
+}
+
+model CatalogItem {
+  id           String                   @id @default(cuid())
+  categoryId   String
+  slug         String                   @unique
+  sortOrder    Int                      @default(0)
+  isActive     Boolean                  @default(true)
+  createdAt    DateTime                 @default(now())
+  updatedAt    DateTime                 @updatedAt
+  category     Category                 @relation(fields: [categoryId], references: [id])
+  translations CatalogItemTranslation[]
+  media        MediaAsset[]
+  @@index([categoryId, isActive])
+}
+
+model CatalogItemTranslation {
+  id           String      @id @default(cuid())
+  catalogItemId String
+  locale       String
+  name         String
+  description  String?
+  catalogItem  CatalogItem @relation(fields: [catalogItemId], references: [id], onDelete: Cascade)
+  @@unique([catalogItemId, locale])
+}
+
+model MediaAsset {
+  id           String      @id @default(cuid())
+  catalogItemId String?
+  portfolioItemId String?
+  url          String
+  altText      String?
+  sortOrder    Int         @default(0)
+  catalogItem  CatalogItem? @relation(fields: [catalogItemId], references: [id], onDelete: Cascade)
+  portfolioItem PortfolioItem? @relation(fields: [portfolioItemId], references: [id], onDelete: Cascade)
+  @@index([catalogItemId])
+  @@index([portfolioItemId])
+}
+
+model PortfolioItem {
+  id           String                     @id @default(cuid())
+  slug         String                     @unique
+  isFeatured   Boolean                    @default(false)
+  isActive     Boolean                    @default(true)
+  createdAt    DateTime                   @default(now())
+  updatedAt    DateTime                   @updatedAt
+  translations PortfolioItemTranslation[]
+  media        MediaAsset[]
+}
+
+model PortfolioItemTranslation {
+  id            String        @id @default(cuid())
+  portfolioItemId String
+  locale        String
+  title         String
+  description   String?
+  portfolioItem PortfolioItem @relation(fields: [portfolioItemId], references: [id], onDelete: Cascade)
+  @@unique([portfolioItemId, locale])
+}
