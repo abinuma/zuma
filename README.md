@@ -1,4 +1,4 @@
-# Zuma Printing House
+# Zuma Printing and Advertising
 
 Zuma is a pnpm monorepo for the customer website, admin dashboard, API, shared contracts, and database layer.
 

@@ -1,7 +1,7 @@
-# Zuma Printing House — UI Design Specification
+# Zuma Printing and Advertising — UI Design Specification
 
 **Document:** `ui-design.md`  
-**Project:** Zuma Printing House Website  
+**Project:** Zuma Printing and Advertising Website
 **Scope:** Phase 1 — Business Website  
 **Status:** Initial design specification  
 **Related documents:** `project-specification.md`, `system-architecture.md`, `database-and-api.md`
@@ -10,7 +10,7 @@
 
 ## 1. Purpose
 
-This document defines the user-interface and user-experience requirements for Phase 1 of the Zuma Printing House website. It provides a consistent design direction before frontend implementation begins.
+This document defines the user-interface and user-experience requirements for Phase 1 of the Zuma Printing and Advertising website. It provides a consistent design direction before frontend implementation begins.
 
 It describes the website's page structure, visual identity, responsive behavior, reusable interface components, bilingual presentation, image requirements, accessibility expectations, and performance considerations.
 
@@ -83,7 +83,7 @@ Visual decisions must account for loading speed and responsiveness. Do not intro
 
 ### 4.1 Brand identity
 
-- **Business name:** Zuma Printing House
+- **Business name:** Zuma Printing and Advertising
 - **Existing logo:** Available; use the original logo supplied by the business.
 - **Primary brand colors:** White and green.
 - **Languages:** English and Amharic.
@@ -254,7 +254,7 @@ Do not use stock images and present them as Zuma's own work. If genuine portfoli
 
 The page should communicate:
 
-- A concise introduction to Zuma Printing House.
+- A concise introduction to Zuma Printing and Advertising.
 - The business's confirmed background and services.
 - Any confirmed values, experience, or differentiators.
 - Relevant real photographs, if available.

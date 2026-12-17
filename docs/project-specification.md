@@ -1,8 +1,8 @@
-# Zuma Printing House — Project Specification
+# Zuma Printing and Advertising — Project Specification
 
 **Document:** Project Specification  
-**Project:** Zuma Printing House Website and Management System  
-**Business name:** Zuma Printing House (Zuma)  
+**Project:** Zuma Printing and Advertising Website and Management System
+**Business name:** Zuma Printing and Advertising (Zuma)
 **Status:** Initial project specification  
 **Version:** 1.0  
 **Last updated:** December 15, 2026
@@ -11,7 +11,7 @@
 
 ## 1. Project Overview
 
-Zuma Printing House is a printing business with an existing physical shop. This project will develop a modern, responsive website and an online system to support the business's public presence, customer interactions, order handling, and administrative operations.
+Zuma Printing and Advertising is a printing business with an existing physical shop. This project will develop a modern, responsive website and an online system to support the business's public presence, customer interactions, order handling, and administrative operations.
 
 The project will be delivered in three planned phases:
 
@@ -37,7 +37,7 @@ Performance is not a final optimization task. It must influence requirements, ar
 
 ### 3.1 Business identity
 
-- **Business name:** Zuma Printing House.
+- **Business name:** Zuma Printing and Advertising.
 - **Physical presence:** Zuma operates from a physical shop.
 - **Existing logo:** Available.
 - **Brand colors:** White and green.

@@ -1,7 +1,7 @@
-# Zuma Printing House — Database and API Design
+# Zuma Printing and Advertising — Database and API Design
 
 **Document:** `database-and-api.md`  
-**Project:** Zuma Printing House  
+**Project:** Zuma Printing and Advertising
 **Status:** Initial design — Phase 1 foundation  
 **Database:** PostgreSQL  
 **ORM:** Prisma  
@@ -13,7 +13,7 @@
 
 ## 1. Purpose
 
-This document defines the initial database and API design for Zuma Printing House. It provides a consistent foundation for the three planned development phases:
+This document defines the initial database and API design for Zuma Printing and Advertising. It provides a consistent foundation for the three planned development phases:
 
 1. **Phase 1 — Business Website:** Public pages, service/catalog information, categories, and a portfolio/gallery.
 2. **Phase 2 — Ordering System:** Customer accounts, customization, artwork uploads, quotation requests, approvals, and order tracking.
