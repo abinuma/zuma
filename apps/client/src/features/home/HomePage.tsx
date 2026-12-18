@@ -102,7 +102,7 @@ export function HomePage() {
             </div>
             <a
               className="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-lg border border-[#dfe4df] bg-white px-5 py-3 text-[15px] font-semibold text-[#056408] no-underline hover:bg-[#ebf5eb]"
-              href="/catalog"
+              href="/category"
             >
               {t.viewAll} <Arrow />
             </a>
