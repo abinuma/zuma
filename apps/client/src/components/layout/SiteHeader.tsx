@@ -10,7 +10,7 @@ const links = (t: NavigationCopy) =>
     [t.services, '/catalog#catalog'],
     [t.portfolio, '/portfolio'],
     [t.about, '/about'],
-    [t.contact, '/#contact'],
+    [t.contact, '/contact'],
   ] as const
 
 export function SiteHeader({
@@ -22,17 +22,17 @@ export function SiteHeader({
   lang: Language
   setLang: (language: Language) => void
   t: NavigationCopy
-  page?: 'home' | 'catalog' | 'portfolio' | 'about'
+  page?: 'home' | 'catalog' | 'portfolio' | 'about' | 'contact'
 }) {
   const [open, setOpen] = useState(false)
   return (
     <header className="sticky top-0 z-20 border-b border-[#dfe4df] bg-white/95 backdrop-blur">
-      <div className="mx-auto flex min-h-16 w-[calc(100%-40px)] max-w-300 items-center justify-between gap-2 md:w-[calc(100%-48px)]">
+      <div className="mx-auto flex min-h-16 w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] items-center justify-between gap-2 md:w-[calc(100%-48px)]">
         <SiteBrand t={t} />
         <nav className="hidden items-center gap-6 md:flex" aria-label="Primary navigation">
           {links(t).map(([label, href], index) => (
             <a
-              className={`text-[13px] font-semibold no-underline ${index === (page === 'home' ? 0 : page === 'portfolio' ? 2 : page === 'about' ? 3 : 1) ? 'text-[#056408]' : 'text-[#4a524a] hover:text-[#056408]'}`}
+              className={`text-[13px] font-semibold no-underline ${index === (page === 'home' ? 0 : page === 'portfolio' ? 2 : page === 'about' ? 3 : page === 'contact' ? 4 : 1) ? 'text-[#056408]' : 'text-[#4a524a] hover:text-[#056408]'}`}
               href={href}
               key={href}
             >
@@ -87,7 +87,7 @@ export function SiteHeader({
         >
           {links(t).map(([label, href], index) => (
             <a
-              className={`flex min-h-11 items-center rounded-lg px-3 text-[15px] font-semibold no-underline ${index === (page === 'home' ? 0 : page === 'portfolio' ? 2 : page === 'about' ? 3 : 1) ? 'bg-[#ebf5eb] text-[#056408]' : 'text-[#141814] hover:bg-[#f7f8f7]'}`}
+              className={`flex min-h-11 items-center rounded-lg px-3 text-[15px] font-semibold no-underline ${index === (page === 'home' ? 0 : page === 'portfolio' ? 2 : page === 'about' ? 3 : page === 'contact' ? 4 : 1) ? 'bg-[#ebf5eb] text-[#056408]' : 'text-[#141814] hover:bg-[#f7f8f7]'}`}
               href={href}
               key={href}
               onClick={() => setOpen(false)}

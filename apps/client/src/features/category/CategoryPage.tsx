@@ -43,7 +43,7 @@ export function CategoryPage() {
           aria-label="Category navigation"
           className="border-b border-[#dfe4df] bg-[#f7f8f7] py-3"
         >
-          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-2 md:w-[calc(100%-48px)]">
+          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] flex-col gap-2 md:w-[calc(100%-48px)]">
             <div className="flex items-center justify-end gap-2">
               <a
                 className="shrink-0 text-xs font-semibold text-[#056408] no-underline hover:text-[#003a02]"
@@ -73,7 +73,7 @@ export function CategoryPage() {
           </div>
         </nav>
         <section className="border-b border-[#dfe4df] bg-white py-6 md:py-12">
-          <div className="mx-auto grid w-[calc(100%-40px)] max-w-300 items-center gap-5 md:w-[calc(100%-48px)] md:grid-cols-2 md:gap-6">
+          <div className="mx-auto grid w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] items-center gap-5 md:w-[calc(100%-48px)] md:grid-cols-2 md:gap-6">
             <div className="flex flex-col gap-4">
               <span className="inline-flex self-start items-center rounded-full bg-[#ebf5eb] px-3 py-1.5 text-xs font-semibold text-[#003a02]">
                 ◈ <span className="ml-2">{t.badge}</span>
@@ -96,7 +96,7 @@ export function CategoryPage() {
           </div>
         </section>
         <section className="bg-[#f7f8f7] py-9 md:py-16">
-          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-5 md:w-[calc(100%-48px)] md:gap-6">
+          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] flex-col gap-5 md:w-[calc(100%-48px)] md:gap-6">
             <div>
               <h2 className="text-[clamp(26px,6vw,32px)] font-bold leading-tight tracking-[-.03em]">
                 {t.products}
@@ -107,7 +107,7 @@ export function CategoryPage() {
                   : `በዚህ ዘርፍ ${selected.products.length} አገልግሎቶች አሉ`}
               </p>
             </div>
-            <div className="grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
               {selected.products.map((item) => (
                 <article
                   className="grid h-full grid-cols-[108px_1fr] overflow-hidden rounded-xl border border-[#dfe4df] bg-white sm:grid-cols-1"
@@ -141,7 +141,7 @@ export function CategoryPage() {
           </div>
         </section>
         <section className="border-t border-[#dfe4df] bg-white py-9 md:py-16" id="contact">
-          <div className="mx-auto w-[calc(100%-40px)] max-w-300 md:w-[calc(100%-48px)]">
+          <div className="mx-auto w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] md:w-[calc(100%-48px)]">
             <div className="flex flex-col gap-6 rounded-xl bg-[#056408] p-6 text-white md:flex-row md:items-center md:justify-between md:p-8">
               <div className="max-w-prose">
                 <h2 className="text-[clamp(26px,6vw,32px)] font-bold leading-tight tracking-[-.03em]">

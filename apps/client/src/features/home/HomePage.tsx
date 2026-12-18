@@ -35,7 +35,7 @@ export function HomePage() {
       <SiteHeader lang={lang} setLang={setLang} t={t} page="home" />
       <main>
         <section className="py-9 sm:py-14 lg:py-16" id="home">
-          <div className="mx-auto grid w-[calc(100%-40px)] max-w-300 items-center gap-6 md:w-[calc(100%-48px)] md:grid-cols-2">
+          <div className="mx-auto grid w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] items-center gap-6 md:w-[calc(100%-48px)] md:grid-cols-2">
             <div className="flex flex-col gap-4">
               <h1 className="max-w-162.5 text-[clamp(32px,8vw,44px)] font-bold leading-[1.14] tracking-[-.04em]">
                 {t.heroTitle}
@@ -69,9 +69,9 @@ export function HomePage() {
           </div>
         </section>
         <section className="border-t border-[#dfe4df] bg-[#f7f8f7] py-12 lg:py-16" id="services">
-          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-8 md:w-[calc(100%-48px)]">
+          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] flex-col gap-8 md:w-[calc(100%-48px)]">
             <Heading title={t.servicesTitle} description={t.servicesDescription} />
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
               {services.map(([title, description], i) => (
                 <article
                   className="grid min-h-40 grid-cols-[108px_1fr] overflow-hidden rounded-xl border border-[#dfe4df] bg-white md:grid-cols-1"
@@ -109,7 +109,7 @@ export function HomePage() {
           </div>
         </section>
         <section className="py-12 lg:py-16" id="why-zuma">
-          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-8 md:w-[calc(100%-48px)]">
+          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] flex-col gap-8 md:w-[calc(100%-48px)]">
             <Heading title={t.whyTitle} description={t.whyDescription} />
             <div className="grid gap-4 md:grid-cols-3">
               {points.map(([icon, title, description]) => (
@@ -130,7 +130,7 @@ export function HomePage() {
           </div>
         </section>
         <section className="border-t border-[#dfe4df] bg-[#f7f8f7] py-12 lg:py-16" id="portfolio">
-          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-8 md:w-[calc(100%-48px)]">
+          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] flex-col gap-8 md:w-[calc(100%-48px)]">
             <Heading title={t.portfolioTitle} description={t.portfolioDescription} />
             <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
               {portfolioLabels.map((label) => (
@@ -152,7 +152,7 @@ export function HomePage() {
           </div>
         </section>
         <section className="bg-[#056408] py-12 text-white lg:py-16" id="contact">
-          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-6 md:w-[calc(100%-48px)] md:flex-row md:items-center md:justify-between">
+          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] flex-col gap-6 md:w-[calc(100%-48px)] md:flex-row md:items-center md:justify-between">
             <div>
               <h2 className="text-[clamp(26px,6vw,32px)] leading-tight tracking-[-.03em]">
                 {t.ctaTitle}

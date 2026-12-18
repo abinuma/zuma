@@ -26,7 +26,7 @@ export function CatalogPage() {
       <SiteHeader lang={lang} setLang={setLang} t={t} />
       <main>
         <section className="border-b border-[#dfe4df] py-10 sm:py-14 lg:py-16" id="home">
-          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-4 md:w-[calc(100%-48px)]">
+          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] flex-col gap-4 md:w-[calc(100%-48px)]">
             <p className="text-sm font-semibold text-[#056408]">{t.pageLabel}</p>
             <h1 className="max-w-175 text-[clamp(32px,8vw,48px)] font-bold leading-[1.12] tracking-[-.04em]">
               {t.title}
@@ -35,7 +35,7 @@ export function CatalogPage() {
           </div>
         </section>
         <section className="bg-[#f7f8f7] py-12 lg:py-16" id="catalog">
-          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-8 md:w-[calc(100%-48px)]">
+          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] flex-col gap-8 md:w-[calc(100%-48px)]">
             <div className="flex max-w-155 flex-col gap-2">
               <p className="text-sm font-semibold text-[#056408]">{t.catalogLabel}</p>
               <h2 className="text-[clamp(26px,6vw,32px)] leading-tight tracking-[-.03em]">
@@ -64,7 +64,7 @@ export function CatalogPage() {
                 ))}
               </div>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
               {visible.map((item) => (
                 <CatalogCard item={item} lang={lang} t={t} key={item.id} />
               ))}
@@ -72,7 +72,7 @@ export function CatalogPage() {
           </div>
         </section>
         <section className="py-12 lg:py-16" id="about">
-          <div className="mx-auto grid w-[calc(100%-40px)] max-w-300 gap-6 md:w-[calc(100%-48px)] md:items-center">
+          <div className="mx-auto grid w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] gap-6 md:w-[calc(100%-48px)] md:items-center">
             <div>
               <h2 className="text-[clamp(26px,6vw,32px)] leading-tight tracking-[-.03em]">
                 {t.inquiryTitle}
@@ -93,7 +93,7 @@ export function CatalogPage() {
           </div>
         </section>
         <section className="bg-[#056408] py-12 text-white lg:py-16" id="contact">
-          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-3 md:w-[calc(100%-48px)]">
+          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] flex-col gap-3 md:w-[calc(100%-48px)]">
             <h2 className="text-[clamp(26px,6vw,32px)] leading-tight tracking-[-.03em]">
               {t.contactUs}
             </h2>

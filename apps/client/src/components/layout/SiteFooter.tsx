@@ -9,7 +9,7 @@ const links = (t: FooterCopy) =>
     [t.services, '/catalog#catalog'],
     [t.portfolio, '/portfolio'],
     [t.about, '/about'],
-    [t.contact, '/#contact'],
+    [t.contact, '/contact'],
   ] as const
 
 export function SiteFooter({
@@ -19,7 +19,7 @@ export function SiteFooter({
 }) {
   return (
     <footer className="border-t border-[#dfe4df] bg-white py-9">
-      <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-10 md:w-[calc(100%-48px)]">
+      <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] flex-col gap-10 md:w-[calc(100%-48px)]">
         <div className="grid gap-8 md:grid-cols-3">
           <div className="flex flex-col gap-3">
             <SiteBrand t={t} />

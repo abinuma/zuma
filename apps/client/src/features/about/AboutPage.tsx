@@ -35,7 +35,7 @@ export function AboutPage() {
       <SiteHeader lang={lang} setLang={setLang} t={t} page="about" />
       <main>
         <section
-          className="mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-7 py-10 sm:py-14 lg:py-16"
+          className="mx-auto flex w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] flex-col gap-7 py-10 sm:py-14 lg:py-16"
           id="about-top"
         >
           <div className="flex max-w-170 flex-col gap-3">
@@ -59,7 +59,7 @@ export function AboutPage() {
           </div>
         </section>
         <section className="border-t border-[#dfe4df] bg-[#f7f8f7] py-12 lg:py-16">
-          <div className="mx-auto grid w-[calc(100%-40px)] max-w-300 gap-8 md:grid-cols-2 md:gap-12">
+          <div className="mx-auto grid w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] gap-8 md:grid-cols-2 md:gap-12">
             <div>
               <Heading title={t.storyHeading} />
               <span className="mt-3 inline-flex rounded-full border border-[#dfe4df] bg-white px-3 py-1 text-xs font-medium text-[#4a524a]">
@@ -73,7 +73,7 @@ export function AboutPage() {
           </div>
         </section>
         <section className="py-12 lg:py-16">
-          <div className="mx-auto grid w-[calc(100%-40px)] max-w-300 gap-4 md:grid-cols-2">
+          <div className="mx-auto grid w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] gap-4 md:grid-cols-2">
             <article className="rounded-xl border border-[#dfe4df] bg-white p-5">
               <div
                 className="mb-4 grid size-10 place-items-center rounded-lg bg-[#ebf5eb] text-xl text-[#056408]"
@@ -97,7 +97,7 @@ export function AboutPage() {
           </div>
         </section>
         <section className="border-t border-[#dfe4df] bg-[#f7f8f7] py-12 lg:py-16">
-          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-7">
+          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] flex-col gap-7">
             <Heading title={t.capabilitiesHeading} description={t.capabilitiesDescription} />
             <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
               {(localized ? capabilitiesAm : capabilities).map((item) => (
@@ -124,7 +124,7 @@ export function AboutPage() {
           </div>
         </section>
         <section className="py-12 lg:py-16">
-          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-7">
+          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] flex-col gap-7">
             <Heading title={t.valuesHeading} description={t.valuesDescription} />
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {values.map(([title, description], i) => (
@@ -142,7 +142,7 @@ export function AboutPage() {
           </div>
         </section>
         <section className="border-t border-[#dfe4df] bg-[#f7f8f7] py-12 lg:py-16">
-          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-7">
+          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] flex-col gap-7">
             <Heading title={t.workHeading} description={t.workDescription} />
             <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
               {(localized ? workItemsAm : workItems).map((item) => (
@@ -166,7 +166,7 @@ export function AboutPage() {
           </div>
         </section>
         <section className="py-12 lg:py-16">
-          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-7">
+          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] flex-col gap-7">
             <Heading title={t.whyHeading} />
             <ul className="grid gap-3 md:grid-cols-2">
               {(localized ? reasonsAm : reasons).map((reason) => (
@@ -184,7 +184,7 @@ export function AboutPage() {
           </div>
         </section>
         <section className="bg-[#056408] py-12 text-white lg:py-16" id="contact">
-          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div>
               <h2 className="text-[clamp(26px,6vw,32px)] font-bold leading-tight tracking-[-.03em]">
                 {t.ctaHeading}

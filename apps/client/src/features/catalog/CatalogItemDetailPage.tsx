@@ -46,7 +46,7 @@ export function CatalogItemDetailPage() {
       <SiteHeader lang={lang} setLang={setLang} t={t} page="catalog" />
       <main>
         <section className="border-b border-[#dfe4df] bg-white py-6 md:py-12">
-          <div className="mx-auto grid w-[calc(100%-40px)] max-w-300 gap-6 md:w-[calc(100%-48px)] md:grid-cols-2 md:gap-6">
+          <div className="mx-auto grid w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] gap-6 md:w-[calc(100%-48px)] md:grid-cols-2 md:gap-6">
             <div className="flex flex-col gap-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <a className="inline-flex min-h-9 items-center rounded-full bg-[#ebf5eb] px-3 py-1.5 text-xs font-semibold text-[#003a02]" href={`/category?category=${detailItem.category}`}>◈ <span className="ml-2">{category}</span></a>
@@ -72,14 +72,14 @@ export function CatalogItemDetailPage() {
         </section>
 
         <section className="bg-[#f7f8f7] py-9 md:py-16">
-          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-6 md:w-[calc(100%-48px)]">
+          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] flex-col gap-6 md:w-[calc(100%-48px)]">
             <div><h2 className="text-[clamp(26px,6vw,32px)] font-bold leading-tight tracking-[-.03em]">{d.relatedHeading}</h2><p className="mt-1 text-sm text-[#4a524a]">{d.relatedDescription}</p></div>
-            <div className="grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">{relatedItems.map((relatedItem) => <RelatedCard item={relatedItem} lang={lang} key={relatedItem.id} />)}</div>
+            <div className="grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">{relatedItems.map((relatedItem) => <RelatedCard item={relatedItem} lang={lang} key={relatedItem.id} />)}</div>
           </div>
         </section>
 
         <section className="border-t border-[#dfe4df] bg-white py-9 md:py-16" id="contact">
-          <div className="mx-auto w-[calc(100%-40px)] max-w-300 md:w-[calc(100%-48px)]"><div className="flex flex-col gap-6 rounded-xl bg-[#056408] p-6 text-white md:flex-row md:items-center md:justify-between md:p-8"><div className="max-w-prose"><h2 className="text-[clamp(26px,6vw,32px)] font-bold leading-tight tracking-[-.03em]">{d.ctaHeading}</h2><p className="mt-2 text-base leading-6 text-[#caffba]">{d.ctaDescription}</p></div><div className="flex shrink-0 flex-col gap-2 sm:flex-row"><a className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#056408] no-underline hover:bg-[#ebf5eb]" href="#footer-contact">{d.ctaContact}</a><a className="inline-flex min-h-12 items-center justify-center rounded-full border border-white px-5 py-3 text-sm font-semibold text-white no-underline hover:bg-[#003a02]" href="#footer-contact">◌ <span className="ml-2">{d.ctaWhatsApp}</span></a></div></div></div>
+          <div className="mx-auto w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] md:w-[calc(100%-48px)]"><div className="flex flex-col gap-6 rounded-xl bg-[#056408] p-6 text-white md:flex-row md:items-center md:justify-between md:p-8"><div className="max-w-prose"><h2 className="text-[clamp(26px,6vw,32px)] font-bold leading-tight tracking-[-.03em]">{d.ctaHeading}</h2><p className="mt-2 text-base leading-6 text-[#caffba]">{d.ctaDescription}</p></div><div className="flex shrink-0 flex-col gap-2 sm:flex-row"><a className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#056408] no-underline hover:bg-[#ebf5eb]" href="#footer-contact">{d.ctaContact}</a><a className="inline-flex min-h-12 items-center justify-center rounded-full border border-white px-5 py-3 text-sm font-semibold text-white no-underline hover:bg-[#003a02]" href="#footer-contact">◌ <span className="ml-2">{d.ctaWhatsApp}</span></a></div></div></div>
         </section>
       </main>
       <div id="footer-contact"><SiteFooter t={t} /></div>
