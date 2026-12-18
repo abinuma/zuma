@@ -1,4 +1,38 @@
 @import 'tailwindcss';
+
+@theme {
+  --color-primary: #056408;
+  --color-primary-hover: #005303;
+  --color-primary-active: #003a02;
+  --color-primary-container: #ebf5eb;
+  --color-on-primary-container: #003a02;
+  --color-primary-95: #caffba;
+  --color-surface: #ffffff;
+  --color-surface-low: #f7f8f7;
+  --color-surface-container: #f0f2f0;
+  --color-on-surface: #141814;
+  --color-on-surface-variant: #4a524a;
+  --color-outline-variant: #dfe4df;
+  --font-ethiopic: 'Noto Sans Ethiopic', 'Instrument Sans', sans-serif;
+  --font-mono: 'Spline Sans Mono', ui-monospace, monospace;
+  --radius-card: 1rem;
+  --radius-button: 9999px;
+}
+
+.amharic {
+  font-family: 'Noto Sans Ethiopic', 'Instrument Sans', sans-serif;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
 :root {
   font-family: 'Instrument Sans', 'Noto Sans Ethiopic', ui-sans-serif, system-ui, sans-serif;
   font-synthesis: none;

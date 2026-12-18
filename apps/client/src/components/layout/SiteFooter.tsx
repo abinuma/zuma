@@ -13,12 +13,14 @@ const links = (t: FooterCopy) =>
 
 export function SiteFooter({
   t,
+  homeLayout = false,
 }: {
   t: FooterCopy
+  homeLayout?: boolean
 }) {
   return (
-    <footer className="border-t border-[#dfe4df] bg-white py-9">
-      <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-6 md:w-[calc(100%-48px)]">
+    <footer className={`border-t border-[#dfe4df] bg-white py-9 ${homeLayout ? 'md:bg-[#f7f8f7]' : ''}`}>
+      <div className={`mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-6 md:w-[calc(100%-48px)] ${homeLayout ? 'md:w-auto md:max-w-[1200px] md:px-5' : ''}`}>
         <div className="grid gap-8 md:grid-cols-3">
           <div className="flex flex-col gap-3">
             <span className="text-lg font-semibold leading-6 text-[#141814]">{t.brand} {t.brandSub}</span>

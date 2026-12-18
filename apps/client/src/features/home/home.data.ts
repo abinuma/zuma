@@ -28,6 +28,13 @@ export type HomeCopy = {
   contactDetails: string
   menuOpen: string
   menuClose: string
+  heroBadge: string
+  heroCaption: string
+  heroCaptionAm: string
+  exploreShort: string
+  serviceCards: Array<{ title: string; description: string; slug: string }>
+  whyCards: Array<{ icon: string; title: string; description: string }>
+  portfolioTiles: Array<{ label: string; placeholder: string; featured?: boolean }>
 }
 
 export const homeCopy: Record<Language, HomeCopy> = {
@@ -63,6 +70,31 @@ export const homeCopy: Record<Language, HomeCopy> = {
     contactDetails: 'Contact details will be confirmed.',
     menuOpen: 'Open navigation menu',
     menuClose: 'Close navigation menu',
+    heroBadge: 'Addis Ababa · Print & Design',
+    heroCaption: 'Commercial & Custom Print Production',
+    heroCaptionAm: 'ዙማ ማተሚያ',
+    exploreShort: 'Explore',
+    serviceCards: [
+      { title: 'Apparel Printing', description: 'T-shirts, uniforms, and custom clothing prints.', slug: 'apparel' },
+      { title: 'Business Printing', description: 'Cards, flyers, brochures & stationery.', slug: 'business' },
+      { title: 'Large Format', description: 'Banners, posters, and mesh printing.', slug: 'large-format' },
+      { title: 'Stickers & Labels', description: 'Custom stickers and product labels.', slug: 'stickers' },
+      { title: 'Certificates & Invites', description: 'Certificates and formal invitation cards.', slug: 'certificates' },
+      { title: 'Graphic Design', description: 'Creative design services for businesses and individuals.', slug: 'design' },
+    ],
+    whyCards: [
+      { icon: 'verified', title: 'Quality Focus', description: 'Careful attention to the quality and presentation of printed work.' },
+      { icon: 'palette', title: 'Creative Solutions', description: 'Printing and design services for different needs.' },
+      { icon: 'straighten', title: 'Attention to Detail', description: "A focus on delivering work that reflects each customer's requirements." },
+      { icon: 'support_agent', title: 'Customer-Focused Service', description: 'Helping customers find suitable printing solutions.' },
+    ],
+    portfolioTiles: [
+      { label: 'Custom T-Shirt Printing', placeholder: 'Replace with Zuma project photo', featured: true },
+      { label: 'Business Cards', placeholder: 'Project Photo' },
+      { label: 'Advertising Banners', placeholder: 'Project Photo' },
+      { label: 'Posters & Flyers', placeholder: 'Project Photo' },
+      { label: 'Stickers & Labels', placeholder: 'Project Photo' },
+    ],
   },
   am: {
     brand: 'ዙማ',
@@ -93,6 +125,49 @@ export const homeCopy: Record<Language, HomeCopy> = {
     contactDetails: 'የእውቂያ መረጃ ይረጋገጣል።',
     menuOpen: 'የአሰሳ ምናሌን ክፈት',
     menuClose: 'የአሰሳ ምናሌን ዝጋ',
+    // TODO: native-speaker review
+    heroBadge: 'አዲስ አበባ · ህትመት እና ዲዛይን',
+    // TODO: native-speaker review
+    heroCaption: 'የንግድ እና ልዩ ህትመት ምርት',
+    heroCaptionAm: 'ዙማ ማተሚያ',
+    // TODO: native-speaker review
+    exploreShort: 'ይመልከቱ',
+    serviceCards: [
+      // TODO: native-speaker review
+      { title: 'የልብስ ህትመት', description: 'ቲሸርቶች፣ ዩኒፎርሞች እና ልዩ የልብስ ህትመት።', slug: 'apparel' },
+      // TODO: native-speaker review
+      { title: 'የንግድ ህትመት', description: 'ካርዶች፣ ፍላየሮች፣ ብሮሹሮች እና የጽህፈት መሳሪያዎች።', slug: 'business' },
+      // TODO: native-speaker review
+      { title: 'ትልቅ መጠን ህትመት', description: 'ባነሮች፣ ፖስተሮች እና ሜሽ ህትመት።', slug: 'large-format' },
+      // TODO: native-speaker review
+      { title: 'ተለጣፊዎች እና መለያዎች', description: 'ልዩ ተለጣፊዎች እና የምርት መለያዎች።', slug: 'stickers' },
+      // TODO: native-speaker review
+      { title: 'ሰርተፊኬቶች እና ግብዣዎች', description: 'ሰርተፊኬቶች እና መደበኛ የግብዣ ካርዶች።', slug: 'certificates' },
+      // TODO: native-speaker review
+      { title: 'ግራፊክ ዲዛይን', description: 'ለንግዶች እና ለግለሰቦች የፈጠራ ዲዛይን አገልግሎት።', slug: 'design' },
+    ],
+    whyCards: [
+      // TODO: native-speaker review
+      { icon: 'verified', title: 'የጥራት ትኩረት', description: 'ለታተመ ስራ ጥራት እና አቀራረብ ጥንቃቄ ያለው ትኩረት።' },
+      // TODO: native-speaker review
+      { icon: 'palette', title: 'የፈጠራ መፍትሄዎች', description: 'ለተለያዩ ፍላጎቶች የህትመት እና ዲዛይን አገልግሎቶች።' },
+      // TODO: native-speaker review
+      { icon: 'straighten', title: 'ለዝርዝር ትኩረት', description: 'የደንበኛውን ፍላጎት የሚያንጸባርቅ ስራ ለማቅረብ ትኩረት።' },
+      // TODO: native-speaker review
+      { icon: 'support_agent', title: 'ደንበኛን ያማከለ አገልግሎት', description: 'ደንበኞች ተስማሚ የህትመት መፍትሄዎችን እንዲያገኙ መርዳት።' },
+    ],
+    portfolioTiles: [
+      // TODO: native-speaker review
+      { label: 'የቲሸርት ህትመት', placeholder: 'የዙማ ፕሮጀክት ፎቶ ይጨምሩ', featured: true },
+      // TODO: native-speaker review
+      { label: 'የንግድ ካርዶች', placeholder: 'የፕሮጀክት ፎቶ' },
+      // TODO: native-speaker review
+      { label: 'የማስታወቂያ ባነሮች', placeholder: 'የፕሮጀክት ፎቶ' },
+      // TODO: native-speaker review
+      { label: 'ፖስተሮች እና ፍላየሮች', placeholder: 'የፕሮጀክት ፎቶ' },
+      // TODO: native-speaker review
+      { label: 'ተለጣፊዎች እና መለያዎች', placeholder: 'የፕሮጀክት ፎቶ' },
+    ],
   },
 }
 

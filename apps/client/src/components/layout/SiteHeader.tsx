@@ -18,18 +18,20 @@ export function SiteHeader({
   setLang,
   t,
   page = 'catalog',
+  homeLayout = false,
 }: {
   lang: Language
   setLang: (language: Language) => void
   t: NavigationCopy
   page?: 'home' | 'catalog' | 'portfolio' | 'about' | 'contact'
+  homeLayout?: boolean
 }) {
   const [open, setOpen] = useState(false)
   return (
     <header className="sticky top-0 z-20 border-b border-[#dfe4df] bg-white/95 backdrop-blur">
-      <div className="mx-auto flex min-h-16 w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] items-center justify-between gap-2 md:w-[calc(100%-48px)]">
+      <div className={`mx-auto flex min-h-16 w-[calc(100%-40px)] max-w-300 items-center justify-between gap-2 md:w-[calc(100%-48px)] ${homeLayout ? 'md:w-auto md:max-w-[1200px] md:px-5' : ''}`}>
         <SiteBrand t={t} />
-        <nav className="hidden items-center gap-6 md:flex" aria-label="Primary navigation">
+        <nav className={`hidden items-center md:flex ${homeLayout ? 'gap-5 lg:gap-6' : 'gap-6'}`} aria-label="Primary navigation">
           {links(t).map(([label, href], index) => (
             <a
               className={`text-[13px] font-semibold no-underline ${index === (page === 'home' ? 0 : page === 'portfolio' ? 2 : page === 'about' ? 3 : page === 'contact' ? 4 : 1) ? 'text-[#056408]' : 'text-[#4a524a] hover:text-[#056408]'}`}
@@ -64,10 +66,10 @@ export function SiteHeader({
             </button>
           </div>
           <a
-            className="hidden min-h-10 items-center justify-center rounded-lg bg-[#056408] px-3 py-2 text-[13px] font-semibold text-white no-underline hover:bg-[#003a02] sm:inline-flex"
+            className={`hidden min-h-10 items-center justify-center gap-2 bg-[#056408] px-3 py-2 text-[13px] font-semibold text-white no-underline hover:bg-[#003a02] sm:inline-flex ${homeLayout ? 'rounded-lg md:rounded-full' : 'rounded-lg'}`}
             href="#contact"
           >
-            {t.contact}
+            {homeLayout && <span className="material-symbols-outlined hidden text-base md:inline-block" aria-hidden="true">chat</span>}{t.contact}
           </a>
           <button
             className="grid size-11 place-items-center rounded-lg border border-[#dfe4df] bg-white text-[22px] leading-none text-[#141814] md:hidden"
