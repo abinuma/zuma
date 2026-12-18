@@ -11,6 +11,7 @@ export type HomeCopy = {
   heroTitle: string
   heroDescription: string
   explore: string
+  cardExplore: string
   servicesTitle: string
   servicesDescription: string
   viewAll: string
@@ -42,6 +43,7 @@ export const homeCopy: Record<Language, HomeCopy> = {
     heroDescription:
       'From business essentials to creative custom prints, Zuma Printing and Advertising turns your ideas into high-quality printed products.',
     explore: 'Explore Our Services',
+    cardExplore: 'Explore',
     servicesTitle: 'What We Create',
     servicesDescription:
       'Explore our printing and design services, tailored to bring your ideas to life.',
@@ -74,6 +76,7 @@ export const homeCopy: Record<Language, HomeCopy> = {
     heroDescription:
       'ከቢሮ አስፈላጊ ህትመቶች እስከ ልዩ የፈጠራ ሥራዎች፣ ዙማ ማተሚያ እና ማስታወቂያ ሀሳብዎን ወደ ጥራት ያለው የታተመ ውጤት ይቀይራል።',
     explore: 'አገልግሎቶችን ይመልከቱ',
+    cardExplore: 'ይመልከቱ',
     servicesTitle: 'የምንሰራቸው ሥራዎች',
     servicesDescription: 'ሀሳብዎን ወደ እውነት ለመቀየር የተዘጋጁ የህትመት እና የግራፊክ ዲዛይን አገልግሎቶቻችንን ይመልከቱ።',
     viewAll: 'ሁሉንም አገልግሎቶች ይመልከቱ',
@@ -115,5 +118,4 @@ export const portfolioLabels = [
   'Advertising Banners',
   'Posters & Flyers',
   'Stickers & Labels',
-  'Completed Print Projects',
 ]

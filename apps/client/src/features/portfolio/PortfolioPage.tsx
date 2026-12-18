@@ -43,7 +43,7 @@ export function PortfolioPage() {
       <SiteHeader lang={lang} setLang={setLang} t={navCopy} page="portfolio" />
       <main id="portfolio-top">
         <section className="border-b border-[#dfe4df] bg-white py-9 sm:py-12 lg:py-16">
-          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] flex-col gap-4 md:w-[calc(100%-48px)]">
+          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 2xl:max-w-350 flex-col gap-4 md:w-[calc(100%-48px)]">
             <span className="inline-flex items-center gap-2 self-start rounded-full bg-[#ebf5eb] px-3 py-1.5 text-xs font-semibold text-[#003a02]">
               ▧ {t.pageLabel}
             </span>
@@ -57,7 +57,7 @@ export function PortfolioPage() {
           aria-label="Filter portfolio by category"
           className="border-b border-[#dfe4df] bg-[#f7f8f7] py-4"
         >
-          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] flex-col gap-2 md:w-[calc(100%-48px)]">
+          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 2xl:max-w-350 flex-col gap-2 md:w-[calc(100%-48px)]">
             <div
               className="flex items-center gap-2 overflow-x-auto pb-1"
               role="tablist"
@@ -102,7 +102,7 @@ export function PortfolioPage() {
           </div>
         </section>
         <section className="bg-[#f7f8f7] py-9 sm:py-12 lg:py-16">
-          <div className="mx-auto w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] md:w-[calc(100%-48px)]">
+          <div className="mx-auto w-[calc(100%-40px)] max-w-300 2xl:max-w-350 md:w-[calc(100%-48px)]">
             <div className="grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
               {visibleProjects.map((project) => (
                 <article
@@ -112,7 +112,7 @@ export function PortfolioPage() {
                   <button
                     type="button"
                     onClick={() => openProject(project)}
-                    className="group flex aspect-[4/3] flex-col items-center justify-center gap-2 border-0 border-b border-dashed border-[#dfe4df] bg-[#f7f8f7] p-5 text-center hover:bg-[#ebf5eb] focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#056408]"
+                    className="group flex aspect-4/3 flex-col items-center justify-center gap-2 border-0 border-b border-dashed border-[#dfe4df] bg-[#f7f8f7] p-5 text-center hover:bg-[#ebf5eb] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#056408]"
                     aria-label={`${t.viewProject}: ${project.title[lang]}`}
                   >
                     <span className="grid size-14 place-items-center rounded-full bg-[#ebf5eb] text-2xl text-[#056408]">
@@ -147,7 +147,7 @@ export function PortfolioPage() {
           </div>
         </section>
         <section id="contact" className="border-t border-[#dfe4df] bg-white py-9 sm:py-12 lg:py-16">
-          <div className="mx-auto w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] md:w-[calc(100%-48px)]">
+          <div className="mx-auto w-[calc(100%-40px)] max-w-300 2xl:max-w-350 md:w-[calc(100%-48px)]">
             <div className="flex flex-col gap-6 rounded-2xl bg-[#056408] p-6 text-white sm:p-8 md:flex-row md:items-center md:justify-between">
               <div className="max-w-155">
                 <h2 className="text-[clamp(26px,6vw,32px)] font-bold leading-tight tracking-[-.03em]">
@@ -197,7 +197,7 @@ export function PortfolioPage() {
             </button>
           </div>
           <div className="mx-auto flex w-full max-w-225 flex-1 flex-col gap-5 overflow-y-auto px-5 py-8">
-            <div className="flex aspect-[4/3] flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-[#dfe4df] bg-[#f7f8f7] p-6 text-center">
+            <div className="flex aspect-4/3 flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-[#dfe4df] bg-[#f7f8f7] p-6 text-center">
               <span className="grid size-14 place-items-center rounded-full bg-[#ebf5eb] text-2xl text-[#056408]">
                 ▧
               </span>

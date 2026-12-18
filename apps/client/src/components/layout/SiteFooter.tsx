@@ -1,4 +1,3 @@
-import { SiteBrand } from './SiteBrand'
 import type { Copy } from '../../features/catalog/types'
 
 type FooterCopy = Pick<Copy, 'brand' | 'brandSub' | 'home' | 'services' | 'portfolio' | 'about' | 'contact' | 'footerTagline' | 'quickLinks' | 'contactDetails'>
@@ -6,10 +5,10 @@ type FooterCopy = Pick<Copy, 'brand' | 'brandSub' | 'home' | 'services' | 'portf
 const links = (t: FooterCopy) =>
   [
     [t.home, '/'],
-    [t.services, '/catalog#catalog'],
-    [t.portfolio, '/portfolio'],
-    [t.about, '/about'],
-    [t.contact, '/contact'],
+    [t.portfolio, '#portfolio'],
+    [t.contact, '#contact'],
+    [t.services, '#services'],
+    [t.about, '#why-zuma'],
   ] as const
 
 export function SiteFooter({
@@ -19,29 +18,27 @@ export function SiteFooter({
 }) {
   return (
     <footer className="border-t border-[#dfe4df] bg-white py-9">
-      <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] flex-col gap-10 md:w-[calc(100%-48px)]">
+      <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-6 md:w-[calc(100%-48px)]">
         <div className="grid gap-8 md:grid-cols-3">
           <div className="flex flex-col gap-3">
-            <SiteBrand t={t} />
-            <p className="text-sm leading-normal text-[#4a524a]">{t.footerTagline}</p>
+            <span className="text-lg font-semibold leading-6 text-[#141814]">{t.brand} {t.brandSub}</span>
+            <p className="max-w-xs text-sm leading-[1.5] text-[#4a524a]">{t.footerTagline}</p>
           </div>
           <div className="flex flex-col gap-3">
-            <h3 className="text-[13px] font-bold">{t.quickLinks}</h3>
-            <nav className="flex flex-col gap-2">
+            <h3 className="text-[13px] font-semibold">{t.quickLinks}</h3>
+            <ul className="grid grid-flow-col grid-rows-3 gap-x-6 gap-y-1">
               {links(t).map(([label, href]) => (
-                <a
-                  className="text-[13px] font-semibold text-[#4a524a] no-underline hover:text-[#056408]"
-                  href={href}
-                  key={href}
-                >
-                  {label}
-                </a>
+                <li key={href}><a className="text-sm leading-[1.5] text-[#4a524a] no-underline transition-colors hover:text-[#056408]" href={href}>{label}</a></li>
               ))}
-            </nav>
+            </ul>
           </div>
           <div className="flex flex-col gap-3">
-            <h3 className="text-[13px] font-bold">{t.contact}</h3>
-            <p className="max-w-57.5 text-sm leading-normal text-[#4a524a]">{t.contactDetails}</p>
+            <h3 className="text-[13px] font-semibold">{t.contact}</h3>
+            <ul className="flex flex-col gap-2">
+              <li className="flex items-start gap-2 text-sm leading-[1.5] text-[#4a524a]"><span className="material-symbols-outlined mt-1 text-[18px] text-[#056408]" aria-hidden="true">call</span><span>+251 9X XXX XXXX (Placeholder)</span></li>
+              <li className="flex items-start gap-2 text-sm leading-[1.5] text-[#4a524a]"><span className="material-symbols-outlined mt-1 text-[18px] text-[#056408]" aria-hidden="true">chat</span><span>WhatsApp (Number pending verification)</span></li>
+              <li className="flex items-start gap-2 text-sm leading-[1.5] text-[#4a524a]"><span className="material-symbols-outlined mt-1 text-[18px] text-[#056408]" aria-hidden="true">location_on</span><span>Addis Ababa, Ethiopia (Location to be confirmed)</span></li>
+            </ul>
           </div>
         </div>
         <div className="flex flex-col gap-2 border-t border-[#dfe4df] pt-4 text-xs text-[#4a524a] sm:flex-row sm:items-center sm:justify-between">
