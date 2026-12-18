@@ -1,4 +1,4 @@
-import type { CatalogItem, Copy, Language } from './types'
+import type { CatalogDetailCopy, CatalogItem, Copy, Language } from './types'
 
 export const copy: Record<Language, Copy> = {
   en: {
@@ -63,6 +63,40 @@ export const copy: Record<Language, Copy> = {
     contactDetails: 'የእውቂያ መረጃ ከንግዱ ማረጋገጫ በኋላ ይጨመራል።',
     menuOpen: 'የአሰሳ ምናሌን ክፈት',
     menuClose: 'የአሰሳ ምናሌን ዝጋ',
+  },
+}
+
+export const detailCopy: Record<Language, CatalogDetailCopy> = {
+  en: {
+    allServices: 'All Services',
+    inquireHeading: 'Interested in this service?',
+    askOnWhatsApp: 'Ask on WhatsApp',
+    relatedHeading: 'Related Products & Services',
+    relatedDescription: 'Continue exploring other printing and design solutions from Zuma.',
+    extraDescription:
+      'Suitable for team branding, promotional campaigns, community events, and everyday custom wear. Contact Zuma to discuss your project needs.',
+    askContext: (item) => `Ask Zuma Printing House about ${item}.`,
+    ctaHeading: "Have an Idea? Let's Bring It to Life.",
+    ctaDescription:
+      'Whether you need business printing, promotional materials, or a custom design, Zuma is ready to help.',
+    ctaContact: 'Contact Us',
+    ctaWhatsApp: 'Chat on WhatsApp',
+    breadcrumbCategory: 'Apparel Printing',
+  },
+  am: {
+    allServices: 'ሁሉንም አገልግሎቶች',
+    inquireHeading: 'ስለዚህ አገልግሎት ፍላጎት አለዎት?',
+    askOnWhatsApp: 'በዋትስአፕ ይጠይቁ',
+    relatedHeading: 'ተዛማጅ ምርቶች እና አገልግሎቶች',
+    relatedDescription: 'ሌሎች የዙማ የህትመት እና የዲዛይን መፍትሄዎችን ይመልከቱ።',
+    extraDescription:
+      'ለቡድን ብራንዲንግ፣ ለማስታወቂያ ዘመቻዎች፣ ለማህበረሰብ ዝግጅቶች እና ለዕለታዊ ልዩ ልብሶች ተስማሚ ነው።',
+    askContext: (item) => `ስለ ${item} ዙማ ማተሚያ ቤትን ይጠይቁ።`,
+    ctaHeading: 'ሀሳብ አለዎት? ወደ እውነት እንቀይረው።',
+    ctaDescription: 'የንግድ ህትመት፣ የማስታወቂያ ቁሳቁሶች ወይም ልዩ ዲዛይን ቢፈልጉ ዙማ ሊረዳዎት ዝግጁ ነው።',
+    ctaContact: 'ያግኙን',
+    ctaWhatsApp: 'በዋትስአፕ ያውሩን',
+    breadcrumbCategory: 'የልብስ ህትመት',
   },
 }
 

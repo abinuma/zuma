@@ -6,7 +6,7 @@ const links = (t: Copy | HomeCopy) =>
   [
     [t.home, '/'],
     [t.services, '/catalog#catalog'],
-    [t.portfolio, '/#portfolio'],
+    [t.portfolio, '/portfolio'],
     [t.about, '/#why-zuma'],
     [t.contact, '/#contact'],
   ] as const

@@ -21,7 +21,7 @@ export function CatalogCard({ item, lang, t }: { item: CatalogItem; lang: Langua
         </div>
         <a
           className="mt-auto inline-flex min-h-10 items-center text-[13px] font-semibold text-[#056408] no-underline hover:text-[#003a02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#056408]"
-          href="#contact"
+          href={`/catalog/item?id=${item.id}`}
         >
           {t.learnMore}{' '}
           <span className="ml-1 text-lg" aria-hidden="true">

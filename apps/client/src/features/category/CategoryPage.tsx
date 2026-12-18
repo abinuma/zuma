@@ -5,6 +5,24 @@ import { categories, categoryCopy, categoryOrder, type CategoryKey } from './cat
 import { copy as catalogCopy } from '../catalog/catalog.data'
 import type { Language } from '../catalog/types'
 
+const detailIds: Record<string, string> = {
+  'Custom T-Shirt Printing': 'tshirts',
+  'Business Cards': 'cards',
+  'Advertising Banners': 'banners',
+  'Display Posters': 'posters',
+  'Mesh Printing': 'mesh',
+  'Custom Stickers': 'stickers',
+  'Product Labels': 'stickers',
+  Certificates: 'certificates',
+  'Invitation Cards': 'invitations',
+  'Invitation Papers': 'invitations',
+  'Promotional Flyers': 'flyers',
+  'Brochures & Stationery': 'brochures',
+  'Logo Design': 'brochures',
+  'Promotional Designs': 'posters',
+  'Marketing Materials': 'brochures',
+}
+
 export function CategoryPage() {
   const params = new URLSearchParams(window.location.search)
   const requested = params.get('category') as CategoryKey | null
@@ -47,7 +65,7 @@ export function CategoryPage() {
             <div className="grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {selected.products.map((item) => <article className="grid h-full grid-cols-[108px_1fr] overflow-hidden rounded-xl border border-[#dfe4df] bg-white sm:grid-cols-1" key={item.name.en}>
                 <img className="h-full min-h-28 w-full object-cover sm:h-44" src={item.image} alt={item.name[lang]} loading="lazy" width="420" height="280" />
-                <div className="flex flex-col justify-between gap-2 p-4"><div><h3 className="text-lg font-semibold leading-6">{item.name[lang]}</h3><p className="mt-1 text-sm leading-5 text-[#4a524a]">{item.description[lang]}</p></div><a className="inline-flex min-h-9 items-center gap-1 text-xs font-semibold text-[#056408] no-underline hover:text-[#003a02]" href="#contact">{t.view} <span aria-hidden="true">→</span></a></div>
+                <div className="flex flex-col justify-between gap-2 p-4"><div><h3 className="text-lg font-semibold leading-6">{item.name[lang]}</h3><p className="mt-1 text-sm leading-5 text-[#4a524a]">{item.description[lang]}</p></div><a className="inline-flex min-h-9 items-center gap-1 text-xs font-semibold text-[#056408] no-underline hover:text-[#003a02]" href={`/catalog/item?id=${detailIds[item.name.en] ?? 'tshirts'}`}>{t.view} <span aria-hidden="true">→</span></a></div>
               </article>)}
             </div>
           </div>

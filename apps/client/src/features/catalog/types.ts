@@ -39,3 +39,18 @@ export type CatalogItem = {
   title: Record<Language, string>
   description: Record<Language, string>
 }
+
+export type CatalogDetailCopy = {
+  allServices: string
+  inquireHeading: string
+  askOnWhatsApp: string
+  relatedHeading: string
+  relatedDescription: string
+  extraDescription: string
+  askContext: (item: string) => string
+  ctaHeading: string
+  ctaDescription: string
+  ctaContact: string
+  ctaWhatsApp: string
+  breadcrumbCategory: string
+}

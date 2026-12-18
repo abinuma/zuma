@@ -7,7 +7,7 @@ const links = (t: Copy | HomeCopy) =>
   [
     [t.home, '/'],
     [t.services, '/catalog#catalog'],
-    [t.portfolio, '/#portfolio'],
+    [t.portfolio, '/portfolio'],
     [t.about, '/#why-zuma'],
     [t.contact, '/#contact'],
   ] as const
@@ -21,7 +21,7 @@ export function SiteHeader({
   lang: Language
   setLang: (language: Language) => void
   t: Copy | HomeCopy
-  page?: 'home' | 'catalog'
+  page?: 'home' | 'catalog' | 'portfolio'
 }) {
   const [open, setOpen] = useState(false)
   return (
@@ -31,7 +31,7 @@ export function SiteHeader({
         <nav className="hidden items-center gap-6 md:flex" aria-label="Primary navigation">
           {links(t).map(([label, href], index) => (
             <a
-              className={`text-[13px] font-semibold no-underline ${index === (page === 'home' ? 0 : 1) ? 'text-[#056408]' : 'text-[#4a524a] hover:text-[#056408]'}`}
+              className={`text-[13px] font-semibold no-underline ${index === (page === 'home' ? 0 : page === 'portfolio' ? 2 : 1) ? 'text-[#056408]' : 'text-[#4a524a] hover:text-[#056408]'}`}
               href={href}
               key={href}
             >
@@ -86,7 +86,7 @@ export function SiteHeader({
         >
           {links(t).map(([label, href], index) => (
             <a
-              className={`flex min-h-11 items-center rounded-lg px-3 text-[15px] font-semibold no-underline ${index === (page === 'home' ? 0 : 1) ? 'bg-[#ebf5eb] text-[#056408]' : 'text-[#141814] hover:bg-[#f7f8f7]'}`}
+              className={`flex min-h-11 items-center rounded-lg px-3 text-[15px] font-semibold no-underline ${index === (page === 'home' ? 0 : page === 'portfolio' ? 2 : 1) ? 'bg-[#ebf5eb] text-[#056408]' : 'text-[#141814] hover:bg-[#f7f8f7]'}`}
               href={href}
               key={href}
               onClick={() => setOpen(false)}
