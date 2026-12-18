@@ -1,20 +1,21 @@
 import { SiteBrand } from './SiteBrand'
-import type { HomeCopy } from '../../features/home/home.data'
 import type { Copy } from '../../features/catalog/types'
 
-const links = (t: Copy | HomeCopy) =>
+type FooterCopy = Pick<Copy, 'brand' | 'brandSub' | 'home' | 'services' | 'portfolio' | 'about' | 'contact' | 'footerTagline' | 'quickLinks' | 'contactDetails'>
+
+const links = (t: FooterCopy) =>
   [
     [t.home, '/'],
     [t.services, '/catalog#catalog'],
     [t.portfolio, '/portfolio'],
-    [t.about, '/#why-zuma'],
+    [t.about, '/about'],
     [t.contact, '/#contact'],
   ] as const
 
 export function SiteFooter({
   t,
 }: {
-  t: Copy | HomeCopy
+  t: FooterCopy
 }) {
   return (
     <footer className="border-t border-[#dfe4df] bg-white py-9">

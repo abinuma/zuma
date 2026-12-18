@@ -1,7 +1,8 @@
-import type { HomeCopy } from '../../features/home/home.data'
 import type { Copy } from '../../features/catalog/types'
 
-export function SiteBrand({ t, href = '/' }: { t: Copy | HomeCopy; href?: string }) {
+type BrandCopy = Pick<Copy, 'brand' | 'brandSub'>
+
+export function SiteBrand({ t, href = '/' }: { t: BrandCopy; href?: string }) {
   return (
     <a
       className="inline-flex items-center gap-2 whitespace-nowrap text-[#141814] no-underline"

@@ -27,7 +27,9 @@ export function CategoryPage() {
   const params = new URLSearchParams(window.location.search)
   const requested = params.get('category') as CategoryKey | null
   const [lang, setLang] = useState<Language>('en')
-  const [category, setCategory] = useState<CategoryKey>(requested && requested in categories ? requested : 'apparel')
+  const [category, setCategory] = useState<CategoryKey>(
+    requested && requested in categories ? requested : 'apparel',
+  )
   const selected = categories[category]
   const t = categoryCopy[lang]
   const shell = catalogCopy[lang]
@@ -37,14 +39,35 @@ export function CategoryPage() {
     <div className={`${language}min-w-80 overflow-x-hidden bg-white text-[#141814]`}>
       <SiteHeader lang={lang} setLang={setLang} t={shell} page="catalog" />
       <main>
-        <nav aria-label="Category navigation" className="border-b border-[#dfe4df] bg-[#f7f8f7] py-3">
+        <nav
+          aria-label="Category navigation"
+          className="border-b border-[#dfe4df] bg-[#f7f8f7] py-3"
+        >
           <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-2 md:w-[calc(100%-48px)]">
             <div className="flex items-center justify-end gap-2">
-              <a className="shrink-0 text-xs font-semibold text-[#056408] no-underline hover:text-[#003a02]" href="/catalog">← {t.back}</a>
+              <a
+                className="shrink-0 text-xs font-semibold text-[#056408] no-underline hover:text-[#003a02]"
+                href="/catalog"
+              >
+                ← {t.back}
+              </a>
             </div>
-            <div className="flex gap-1 overflow-x-auto pb-1" role="tablist" aria-label="Switch service category">
+            <div
+              className="flex gap-1 overflow-x-auto pb-1"
+              role="tablist"
+              aria-label="Switch service category"
+            >
               {categoryOrder.map((key) => (
-                <button className={`min-h-9 shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#056408] ${category === key ? 'bg-[#056408] text-white' : 'border border-[#dfe4df] bg-white text-[#4a524a] hover:text-[#056408]'}`} key={key} type="button" role="tab" aria-selected={category === key} onClick={() => setCategory(key)}>{categories[key].name[lang]}</button>
+                <button
+                  className={`min-h-9 shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#056408] ${category === key ? 'bg-[#056408] text-white' : 'border border-[#dfe4df] bg-white text-[#4a524a] hover:text-[#056408]'}`}
+                  key={key}
+                  type="button"
+                  role="tab"
+                  aria-selected={category === key}
+                  onClick={() => setCategory(key)}
+                >
+                  {categories[key].name[lang]}
+                </button>
               ))}
             </div>
           </div>
@@ -52,29 +75,101 @@ export function CategoryPage() {
         <section className="border-b border-[#dfe4df] bg-white py-6 md:py-12">
           <div className="mx-auto grid w-[calc(100%-40px)] max-w-300 items-center gap-5 md:w-[calc(100%-48px)] md:grid-cols-2 md:gap-6">
             <div className="flex flex-col gap-4">
-              <span className="inline-flex self-start items-center rounded-full bg-[#ebf5eb] px-3 py-1.5 text-xs font-semibold text-[#003a02]">◈ <span className="ml-2">{t.badge}</span></span>
-              <h1 className="text-[clamp(32px,8vw,44px)] font-bold leading-[1.14] tracking-[-.04em]">{selected.name[lang]}</h1>
-              <p className="max-w-prose text-base leading-6 text-[#4a524a]">{selected.description[lang]}</p>
+              <span className="inline-flex self-start items-center rounded-full bg-[#ebf5eb] px-3 py-1.5 text-xs font-semibold text-[#003a02]">
+                ◈ <span className="ml-2">{t.badge}</span>
+              </span>
+              <h1 className="text-[clamp(32px,8vw,44px)] font-bold leading-[1.14] tracking-[-.04em]">
+                {selected.name[lang]}
+              </h1>
+              <p className="max-w-prose text-base leading-6 text-[#4a524a]">
+                {selected.description[lang]}
+              </p>
             </div>
-            <img className="aspect-16/10 w-full rounded-xl border border-[#dfe4df] object-cover" src={selected.image} alt={selected.name[lang]} width="720" height="450" fetchPriority="high" />
+            <img
+              className="aspect-16/10 w-full rounded-xl border border-[#dfe4df] object-cover"
+              src={selected.image}
+              alt={selected.name[lang]}
+              width="720"
+              height="450"
+              fetchPriority="high"
+            />
           </div>
         </section>
         <section className="bg-[#f7f8f7] py-9 md:py-16">
           <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-5 md:w-[calc(100%-48px)] md:gap-6">
-            <div><h2 className="text-[clamp(26px,6vw,32px)] font-bold leading-tight tracking-[-.03em]">{t.products}</h2><p className="mt-1 text-sm text-[#4a524a]">{lang === 'en' ? `${selected.products.length} services available in ${selected.name.en}` : `በዚህ ዘርፍ ${selected.products.length} አገልግሎቶች አሉ`}</p></div>
+            <div>
+              <h2 className="text-[clamp(26px,6vw,32px)] font-bold leading-tight tracking-[-.03em]">
+                {t.products}
+              </h2>
+              <p className="mt-1 text-sm text-[#4a524a]">
+                {lang === 'en'
+                  ? `${selected.products.length} services available in ${selected.name.en}`
+                  : `በዚህ ዘርፍ ${selected.products.length} አገልግሎቶች አሉ`}
+              </p>
+            </div>
             <div className="grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {selected.products.map((item) => <article className="grid h-full grid-cols-[108px_1fr] overflow-hidden rounded-xl border border-[#dfe4df] bg-white sm:grid-cols-1" key={item.name.en}>
-                <img className="h-full min-h-28 w-full object-cover sm:h-44" src={item.image} alt={item.name[lang]} loading="lazy" width="420" height="280" />
-                <div className="flex flex-col justify-between gap-2 p-4"><div><h3 className="text-lg font-semibold leading-6">{item.name[lang]}</h3><p className="mt-1 text-sm leading-5 text-[#4a524a]">{item.description[lang]}</p></div><a className="inline-flex min-h-9 items-center gap-1 text-xs font-semibold text-[#056408] no-underline hover:text-[#003a02]" href={`/catalog/item?id=${detailIds[item.name.en] ?? 'tshirts'}`}>{t.view} <span aria-hidden="true">→</span></a></div>
-              </article>)}
+              {selected.products.map((item) => (
+                <article
+                  className="grid h-full grid-cols-[108px_1fr] overflow-hidden rounded-xl border border-[#dfe4df] bg-white sm:grid-cols-1"
+                  key={item.name.en}
+                >
+                  <img
+                    className="h-full min-h-28 w-full object-cover sm:h-44"
+                    src={item.image}
+                    alt={item.name[lang]}
+                    loading="lazy"
+                    width="420"
+                    height="280"
+                  />
+                  <div className="flex flex-col justify-between gap-2 p-4">
+                    <div>
+                      <h3 className="text-lg font-semibold leading-6">{item.name[lang]}</h3>
+                      <p className="mt-1 text-sm leading-5 text-[#4a524a]">
+                        {item.description[lang]}
+                      </p>
+                    </div>
+                    <a
+                      className="inline-flex min-h-9 items-center gap-1 text-xs font-semibold text-[#056408] no-underline hover:text-[#003a02]"
+                      href={`/catalog/item?id=${detailIds[item.name.en] ?? 'tshirts'}`}
+                    >
+                      {t.view} <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
         <section className="border-t border-[#dfe4df] bg-white py-9 md:py-16" id="contact">
-          <div className="mx-auto w-[calc(100%-40px)] max-w-300 md:w-[calc(100%-48px)]"><div className="flex flex-col gap-6 rounded-xl bg-[#056408] p-6 text-white md:flex-row md:items-center md:justify-between md:p-8"><div className="max-w-prose"><h2 className="text-[clamp(26px,6vw,32px)] font-bold leading-tight tracking-[-.03em]">{t.cta}</h2><p className="mt-2 text-base leading-6 text-[#caffba]">{t.ctaDescription}</p></div><div className="flex shrink-0 flex-col gap-2 sm:flex-row"><a className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#056408] no-underline hover:bg-[#ebf5eb]" href="#footer-contact">{t.contact}</a><a className="inline-flex min-h-12 items-center justify-center rounded-full border border-white px-5 py-3 text-sm font-semibold text-white no-underline hover:bg-[#003a02]" href="#footer-contact">◌ <span className="ml-2">{t.whatsapp}</span></a></div></div></div>
+          <div className="mx-auto w-[calc(100%-40px)] max-w-300 md:w-[calc(100%-48px)]">
+            <div className="flex flex-col gap-6 rounded-xl bg-[#056408] p-6 text-white md:flex-row md:items-center md:justify-between md:p-8">
+              <div className="max-w-prose">
+                <h2 className="text-[clamp(26px,6vw,32px)] font-bold leading-tight tracking-[-.03em]">
+                  {t.cta}
+                </h2>
+                <p className="mt-2 text-base leading-6 text-[#caffba]">{t.ctaDescription}</p>
+              </div>
+              <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
+                <a
+                  className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#056408] no-underline hover:bg-[#ebf5eb]"
+                  href="#footer-contact"
+                >
+                  {t.contact}
+                </a>
+                <a
+                  className="inline-flex min-h-12 items-center justify-center rounded-full border border-white px-5 py-3 text-sm font-semibold text-white no-underline hover:bg-[#003a02]"
+                  href="#footer-contact"
+                >
+                  ◌ <span className="ml-2">{t.whatsapp}</span>
+                </a>
+              </div>
+            </div>
+          </div>
         </section>
       </main>
-      <div id="footer-contact"><SiteFooter t={shell} /></div>
+      <div id="footer-contact">
+        <SiteFooter t={shell} />
+      </div>
     </div>
   )
 }
