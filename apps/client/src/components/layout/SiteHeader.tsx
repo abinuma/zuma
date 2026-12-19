@@ -31,7 +31,7 @@ export function SiteHeader({
   const [open, setOpen] = useState(false)
   const isStitch = variant === 'stitch'
   const containerClass = isStitch
-    ? 'mx-auto flex min-h-16 w-full max-w-[1200px] items-center justify-between gap-2 px-5 2xl:max-w-[1440px] 2xl:px-12'
+    ? 'mx-auto flex min-h-16 w-full max-w-300 items-center justify-between gap-2 px-5 2xl:max-w-360 2xl:px-12'
     : `mx-auto flex min-h-16 w-[calc(100%-40px)] max-w-300 items-center justify-between gap-2 md:w-[calc(100%-48px)] ${homeLayout ? 'md:w-auto md:max-w-300 md:px-5' : ''}`
   return (
     <header className={`site-header sticky top-0 ${isStitch ? 'z-40' : 'z-20'} border-b border-outline-variant bg-header`}>
@@ -91,7 +91,7 @@ export function SiteHeader({
               aria-label="Language"
             >
               <button
-                className={`min-h-11 flex-1 rounded-full border-0 px-3 text-[13px] font-semibold leading-[18px] tracking-[.1px] ${lang === 'en' ? 'bg-primary text-on-primary' : 'bg-transparent text-on-surface-variant hover:text-on-surface'}`}
+                className={`min-h-11 flex-1 rounded-full border-0 px-3 text-[13px] font-semibold leading-4.5 tracking-[.1px] ${lang === 'en' ? 'bg-primary text-on-primary' : 'bg-transparent text-on-surface-variant hover:text-on-surface'}`}
                 type="button"
                 aria-pressed={lang === 'en'}
                 onClick={() => setLang('en')}
@@ -99,7 +99,7 @@ export function SiteHeader({
                 English
               </button>
               <button
-                className={`min-h-11 flex-1 rounded-full border-0 px-3 text-[13px] font-semibold leading-[18px] tracking-[.1px] font-ethiopic ${lang === 'am' ? 'bg-primary text-on-primary' : 'bg-transparent text-on-surface-variant hover:text-on-surface'}`}
+                className={`min-h-11 flex-1 rounded-full border-0 px-3 text-[13px] font-semibold leading-4.5 tracking-[.1px] font-ethiopic ${lang === 'am' ? 'bg-primary text-on-primary' : 'bg-transparent text-on-surface-variant hover:text-on-surface'}`}
                 type="button"
                 aria-pressed={lang === 'am'}
                 onClick={() => setLang('am')}

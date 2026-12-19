@@ -31,9 +31,6 @@ export function HomePage() {
         <section className="py-9 sm:py-14 lg:py-16" id="home">
           <div className="mx-auto grid w-[calc(100%-40px)] max-w-300 items-center gap-6 px-0 md:w-auto md:grid-cols-12 md:px-5">
             <div className="flex flex-col gap-4 md:col-span-6">
-              <div className="hidden w-fit items-center gap-2 rounded-button bg-primary-container px-3 py-1.5 text-xs font-medium leading-4 tracking-[.2px] text-on-primary-container md:inline-flex">
-                <Icon name="print" className="text-base text-accent" />{t.heroBadge}
-              </div>
               <h1 className="max-w-162.5 text-[clamp(32px,8vw,44px)] font-bold leading-[1.14] tracking-[-.04em] md:text-[32px] md:leading-9.5 md:tracking-[-.5px] lg:text-[44px] lg:leading-12.5 lg:tracking-[-.75px]">
                 {t.heroTitle}
               </h1>
@@ -174,6 +171,8 @@ export function HomePage() {
     </div>
   )
 }
+
+
 
 
 

@@ -279,10 +279,6 @@ export function ContactPage() {
       <main>
         <section className="border-b border-outline-variant bg-surface py-6 md:py-12">
           <div className={`${container} flex flex-col gap-4`}>
-            <span className="inline-flex self-start items-center gap-2 rounded-full bg-primary-container px-3 py-1.5 text-xs font-medium tracking-[.2px] text-on-primary-container">
-              <Icon className="text-base text-accent">support_agent</Icon>
-              {t.eyebrow}
-            </span>
             <h1 className="text-balance text-[32px] font-bold leading-[38px] tracking-[-.5px] md:text-[44px] md:leading-[50px]">
               {t.title}
             </h1>
@@ -584,6 +580,8 @@ export function ContactPage() {
     </div>
   )
 }
+
+
 
 
 

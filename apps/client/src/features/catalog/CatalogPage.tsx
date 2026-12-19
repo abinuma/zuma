@@ -27,19 +27,20 @@ export function CatalogPage() {
       <SiteHeader lang={lang} setLang={setLang} t={shell} page="catalog" variant="stitch" />
       <main>
         <section className="border-b border-outline-variant bg-surface pb-5 pt-6">
-          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-4 md:w-[calc(100%-48px)] 2xl:max-w-350">
-            <div className="inline-flex self-start items-center gap-2 rounded-full bg-primary-container px-3 py-1.5 text-xs font-medium text-on-primary-container"><span className="material-symbols-outlined text-base text-accent" aria-hidden="true">grid_view</span>{t.catalogBadge}</div>
-            <h1 className="text-[32px] font-bold leading-[38px] tracking-[-.5px] text-balance md:text-[44px] md:leading-[50px]">{t.pageTitle}</h1>
-            <p className="max-w-prose text-base leading-6 text-on-surface-variant text-pretty">{t.pageIntro}</p>
-          </div>
-        </section>
-        <section className="border-b border-outline-variant bg-surface-low py-4">
-          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-4 md:w-[calc(100%-48px)] 2xl:max-w-350">
-            <div className="relative flex items-center">
+          <div className="mx-auto grid w-[calc(100%-40px)] max-w-300 items-end gap-5 md:grid-cols-12 md:gap-6 md:w-[calc(100%-48px)] 2xl:max-w-350">
+            <div className="flex flex-col gap-4 md:col-span-7">
+              <h1 className="text-[32px] font-bold leading-[38px] tracking-[-.5px] text-balance md:text-[44px] md:leading-[50px]">{t.pageTitle}</h1>
+              <p className="max-w-prose text-base leading-6 text-on-surface-variant text-pretty">{t.pageIntro}</p>
+            </div>
+            <div className="relative flex items-center md:col-span-5">
               <span className="material-symbols-outlined pointer-events-none absolute left-3 text-xl text-on-surface-variant" aria-hidden="true">search</span>
               <input ref={searchRef} type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t.searchPlaceholder} aria-label={t.searchPlaceholder} className="min-h-11 w-full rounded-full border border-outline-variant bg-control py-2 pl-10 pr-10 text-sm text-on-surface outline-none placeholder:text-on-surface-variant focus:border-accent focus:ring-1 focus:ring-accent" />
               {query && <button type="button" aria-label={t.clearSearch} onClick={() => { setQuery(''); searchRef.current?.focus() }} className="absolute right-2 grid size-8 place-items-center rounded-full text-on-surface-variant hover:bg-control-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"><span className="material-symbols-outlined text-lg" aria-hidden="true">close</span></button>}
             </div>
+          </div>
+        </section>
+        <section className="border-b border-outline-variant bg-surface-low py-4">
+          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-4 md:w-[calc(100%-48px)] 2xl:max-w-350">
             <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1" role="tablist" aria-label={t.allCategories}>
               {[{ id: 'all' as Category, label: t.allCategories }, ...catalogCategories.map((item) => ({ id: item.id as Category, label: item[lang].name }))].map((item) => <button key={item.id} type="button" role="tab" aria-selected={category === item.id} onClick={() => setCategory(item.id)} className={`whitespace-nowrap min-h-10 rounded-full px-4 py-2 text-[13px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${lang === 'am' ? 'font-ethiopic' : ''} ${category === item.id ? 'bg-primary text-on-primary' : 'border border-outline-variant bg-surface-elevated text-on-surface hover:bg-primary-container hover:text-secondary-hover-text hover:border-outline-strong'}`}>{item.label}</button>)}
             </div>
@@ -64,6 +65,8 @@ export function CatalogPage() {
     </div>
   )
 }
+
+
 
 
 

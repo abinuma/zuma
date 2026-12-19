@@ -44,9 +44,6 @@ export function PortfolioPage() {
       <main id="portfolio-top">
         <section className="border-b border-outline-variant bg-surface pt-6 pb-5 lg:py-12">
           <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-4 px-5 2xl:max-w-[1440px] 2xl:px-12">
-            <span className="inline-flex items-center gap-2 self-start rounded-full bg-primary-container px-3 py-1.5 text-xs font-medium text-on-primary-container">
-              <span className="material-symbols-outlined text-base text-accent" aria-hidden="true">photo_library</span>{t.pageLabel}
-            </span>
             <h1 className="text-[32px] font-bold leading-[38px] tracking-[-.5px] text-balance md:text-[44px] md:leading-[50px] md:tracking-[-.75px]">
               {t.title}
             </h1>
@@ -234,6 +231,8 @@ export function PortfolioPage() {
     </div>
   )
 }
+
+
 
 
 
