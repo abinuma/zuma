@@ -62,7 +62,7 @@ export const aboutCopy: Record<Language, AboutCopy> = {
     pageLabel: 'About Zuma Printing House',
     title: 'Who We Are',
     introOne:
-      'Zuma Printing House is a printing and graphic design business dedicated to helping individuals, businesses, and organizations turn their ideas into tangible printed products.',
+      'Zuma Printing House is a printing and graphic design business based in Addis Ababa, Ethiopia, dedicated to helping individuals, businesses, and organizations turn their ideas into tangible printed products.',
     introTwo:
       "From everyday business essentials and custom apparel to large-format displays and creative design, our goal is to provide practical, dependable printing solutions tailored to each customer's needs.",
     shopPhotoTitle: 'Zuma Printing Shop & Team Photo',
@@ -109,7 +109,7 @@ export const aboutCopy: Record<Language, AboutCopy> = {
     pageLabel: 'ስለ ዙማ ማተሚያ ቤት',
     title: 'ስለ እኛ',
     introOne:
-      'ዙማ ማተሚያ ቤት ግለሰቦች፣ ንግዶች እና ድርጅቶች ሀሳባቸውን ወደ ጥራት ያለው የታተመ ውጤት እንዲቀይሩ የሚረዳ የህትመት እና የግራፊክ ዲዛይን ድርጅት ነው።',
+      'ዙማ ማተሚያ ቤት በአዲስ አበባ፣ ኢትዮጵያ የሚገኝ ግለሰቦች፣ ንግዶች እና ድርጅቶች ሀሳባቸውን ወደ ጥራት ያለው የታተመ ውጤት እንዲቀይሩ የሚረዳ የህትመት እና የግራፊክ ዲዛይን ድርጅት ነው።',
     introTwo:
       'ከዕለት ተዕለት የንግድ ህትመቶች እስከ ትላልቅ ባነሮች እና ዲዛይን፣ ለእያንዳንዱ ደንበኛ ፍላጎት ተስማሚ የሆነ አገልግሎት እንሰጣለን።',
     shopPhotoTitle: 'የዙማ ማተሚያ ቤት እና የቡድን ፎቶ',
@@ -171,12 +171,13 @@ export const values = [
   ['Understanding Customer Needs', 'Taking time to listen and recommend suitable print options.'],
 ] as const
 export const valuesAm = [
-  'ጥራት እና ለዝርዝር ትኩረት',
-  'ፈጠራ እና ተግባራዊ መፍትሄዎች',
-  'የደንበኛ እርካታ',
-  'ታማኝነት እና ሙያዊነት',
-  'የደንበኛን ፍላጎት መረዳት',
-]
+  ['ጥራት እና ለዝርዝር ትኩረት', 'በእያንዳንዱ ፕሮጀክት ላይ የዲዛይን፣ የቀለም እና የህትመት ጥራትን መፈተሽ።'],
+  ['ፈጠራ እና ተግባራዊ መፍትሄዎች', 'ለተግባራዊ አገልግሎት ተስማሚ የሆኑ የዲዛይን እና የህትመት አማራጮች።'],
+  ['የደንበኛ እርካታ', 'ደንበኛው ከጠበቀው ጋር የሚስማማ ውጤት ማቅረብ።'],
+  ['ታማኝነት እና ሙያዊነት', 'ከመጀመሪያው እስከ መጨረሻ ግልጽ እና የተከበረ አገልግሎት መስጠት።'],
+  ['የደንበኛን ፍላጎት መረዳት', 'ፍላጎትዎን በማዳመጥ ተገቢውን የህትመት አማራጭ መምከር።'],
+] as const
+export const valuesDescriptionAm = 'ዙማ ማተሚያ ቤት እያንዳንዱን የደንበኛ ሥራ የሚያከናውንባቸው መርሆዎች።'
 export const workItems = ['Apparel Project', 'Business Print', 'Banner Display', 'Graphic Design']
 export const workItemsAm = ['የልብስ ህትመት', 'የንግድ ህትመት', 'ባነር ህትመት', 'ግራፊክ ዲዛይን']
 export const reasons = [

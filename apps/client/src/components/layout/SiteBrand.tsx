@@ -34,7 +34,7 @@ export function SiteBrand({
           {t.brand}
         </strong>
         <small className="block text-xs leading-tight text-on-surface-variant">
-          {variant === 'stitch' ? 'Printing House' : t.brandSub}
+          {variant === 'stitch' ? (t.brand === 'ዙማ' ? 'ማተሚያ ቤት' : 'Printing House') : t.brandSub}
         </small>
       </span>
     </a>
