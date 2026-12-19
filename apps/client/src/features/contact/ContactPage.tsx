@@ -226,7 +226,7 @@ const faqs: Record<Language, readonly (readonly [string, string])[]> = {
 }
 
 const Field = ({ label, children }: { label: string; children: React.ReactNode }) => (
-  <label className="flex flex-col gap-1.5 text-sm font-semibold text-[#141814]">
+  <label className="flex flex-col gap-1.5 text-sm font-semibold text-on-surface">
     {label} *{children}
   </label>
 )
@@ -246,46 +246,46 @@ export function ContactPage() {
   }
   return (
     <div
-      className={`${lang === 'am' ? 'amharic ' : ''}min-w-80 overflow-x-hidden bg-white text-[#141814]`}
+      className={`${lang === 'am' ? 'amharic ' : ''}min-w-80 overflow-x-hidden bg-white text-on-surface`}
     >
       <SiteHeader lang={lang} setLang={setLang} t={common} page="contact" />
       <main>
-        <section id="contact-top" className="border-b border-[#dfe4df] bg-white py-9 md:py-16">
-          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] flex-col gap-2 md:w-[calc(100%-48px)]">
-            <p className="text-sm font-semibold uppercase tracking-[.12em] text-[#056408]">
+        <section id="contact-top" className="border-b border-outline-variant bg-white py-9 md:py-16">
+          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 2xl:max-w-350 flex-col gap-2 md:w-[calc(100%-48px)]">
+            <p className="text-sm font-semibold uppercase tracking-[.12em] text-primary">
               {t.eyebrow}
             </p>
             <h1 className="max-w-180 text-[clamp(32px,7vw,44px)] font-bold leading-[1.14] tracking-[-.04em]">
               {t.title}
             </h1>
-            <p className="max-w-170 text-base leading-7 text-[#4a524a]">{t.intro}</p>
+            <p className="max-w-170 text-base leading-7 text-on-surface-variant">{t.intro}</p>
           </div>
         </section>
         <section
           id="whatsapp-section"
-          className="border-b border-[#dfe4df] bg-[#f7f8f7] py-9 md:py-16"
+          className="border-b border-outline-variant bg-surface-low py-9 md:py-16"
         >
-          <div className="mx-auto grid w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] items-stretch gap-5 md:w-[calc(100%-48px)] md:grid-cols-12 md:gap-5">
-            <div className="flex h-full flex-col justify-between gap-5 rounded-lg bg-[#056408] p-5 text-white md:col-span-5 md:p-6">
+          <div className="mx-auto grid w-[calc(100%-40px)] max-w-300 2xl:max-w-350 items-stretch gap-5 md:w-[calc(100%-48px)] md:grid-cols-12 md:gap-5">
+            <div className="flex h-full flex-col justify-between gap-5 rounded-lg bg-primary p-5 text-white md:col-span-5 md:p-6">
               <div className="flex flex-col gap-5">
                 <div className="flex items-center gap-2">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-xl text-[#056408]" aria-hidden="true">⌕</span>
+                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-xl text-primary" aria-hidden="true">⌕</span>
                   <div className="flex flex-col">
                     <h2 className="text-[22px] font-semibold">{t.whatsapp}</h2>
-                    <span className="font-mono text-[13px] text-[#caffba]">+251 900 000 000 (Demo)</span>
+                    <span className="font-mono text-[13px] text-primary-95">+251 900 000 000 (Demo)</span>
                   </div>
                 </div>
                 <p className="text-sm leading-6 text-[#f7ffee]">{t.whatsappDescription}</p>
-                <label className="flex flex-col gap-1 text-xs font-semibold text-[#caffba]">
+                <label className="flex flex-col gap-1 text-xs font-semibold text-primary-95">
                   {t.topicLabel}
-                  <select value={topic} onChange={(e) => setTopic(e.target.value)} className="min-h-11 rounded-lg border border-[#9ff88d] bg-white px-3 py-2 text-sm font-normal text-[#141814]">
+                  <select value={topic} onChange={(e) => setTopic(e.target.value)} className="min-h-11 rounded-lg border border-[#9ff88d] bg-white px-3 py-2 text-sm font-normal text-on-surface">
                     {topics.map((item) => <option key={item}>{item}</option>)}
                   </select>
                 </label>
               </div>
               <div className="flex flex-col gap-2">
-                <a href="#contact-form-section" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#056408] no-underline hover:bg-[#ebf5eb]">↗ {t.startWhatsApp}</a>
-                <p className="text-xs text-[#caffba]">{t.placeholderNote}</p>
+                <a href="#contact-form-section" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-primary no-underline hover:bg-primary-container">↗ {t.startWhatsApp}</a>
+                <p className="text-xs text-primary-95">{t.placeholderNote}</p>
               </div>
             </div>
             <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 md:col-span-7">
@@ -295,13 +295,13 @@ export function ContactPage() {
                 [t.shop, t.viewMap, '⌖', 'https://maps.google.com/?q=Bole+Addis+Ababa+Ethiopia', lang === 'am' ? 'ካርታ ይመልከቱ' : 'View map & directions'],
                 [t.hours, t.seeHours, '◷', '#hours-section', lang === 'am' ? 'ሰዓቱን ይመልከቱ' : 'See hours'],
               ].map(([title, detail, icon, href, action]) => (
-                <a href={href} target={title === t.shop ? '_blank' : undefined} rel={title === t.shop ? 'noopener noreferrer' : undefined} className="flex h-full min-h-44 flex-col justify-between gap-4 rounded-lg border border-[#dfe4df] bg-white p-5 text-[#141814] no-underline transition-colors hover:border-[#056408] md:p-6" key={title}>
+                <a href={href} target={title === t.shop ? '_blank' : undefined} rel={title === t.shop ? 'noopener noreferrer' : undefined} className="flex h-full min-h-44 flex-col justify-between gap-4 rounded-lg border border-outline-variant bg-white p-5 text-on-surface no-underline transition-colors hover:border-primary md:p-6" key={title}>
                   <div className="flex flex-col gap-2">
-                    <span className="grid size-10 place-items-center rounded-full bg-[#ebf5eb] text-lg text-[#056408]" aria-hidden="true">{icon}</span>
-                    <span className="text-xs font-semibold text-[#4a524a]">{title}</span>
+                    <span className="grid size-10 place-items-center rounded-full bg-primary-container text-lg text-primary" aria-hidden="true">{icon}</span>
+                    <span className="text-xs font-semibold text-on-surface-variant">{title}</span>
                     <span className="break-all text-sm leading-5">{detail}</span>
                   </div>
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#056408]">{action} <span aria-hidden="true">↗</span></span>
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary">{action} <span aria-hidden="true">↗</span></span>
                 </a>
               ))}
             </div>
@@ -309,15 +309,15 @@ export function ContactPage() {
         </section>
         <section
           id="contact-form-section"
-          className="border-b border-[#dfe4df] bg-white py-9 md:py-16"
+          className="border-b border-outline-variant bg-white py-9 md:py-16"
         >
-          <div className="mx-auto grid w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] gap-8 md:w-[calc(100%-48px)] md:grid-cols-[1fr_1.2fr] md:items-start">
+          <div className="mx-auto grid w-[calc(100%-40px)] max-w-300 2xl:max-w-350 gap-8 md:w-[calc(100%-48px)] md:grid-cols-[1fr_1.2fr] md:items-start">
             <div>
               <h2 className="text-[clamp(26px,6vw,32px)] font-bold leading-tight tracking-[-.03em]">
                 {t.formTitle}
               </h2>
-              <p className="mt-3 text-sm leading-6 text-[#4a524a]">{t.formDescription}</p>
-              <p className="mt-5 rounded-lg bg-[#f7f8f7] p-4 text-sm leading-6 text-[#4a524a]">
+              <p className="mt-3 text-sm leading-6 text-on-surface-variant">{t.formDescription}</p>
+              <p className="mt-5 rounded-lg bg-surface-low p-4 text-sm leading-6 text-on-surface-variant">
                 ⓘ {t.formNotice}
               </p>
             </div>
@@ -326,7 +326,7 @@ export function ContactPage() {
                 <input
                   name="name"
                   required
-                  className="min-h-11 rounded-lg border border-[#dfe4df] px-3 py-2 font-normal outline-none focus:border-[#056408] focus:ring-2 focus:ring-[#caffba]"
+                  className="min-h-11 rounded-lg border border-outline-variant px-3 py-2 font-normal outline-none focus:border-primary focus:ring-2 focus:ring-primary-95"
                   placeholder={t.namePlaceholder}
                 />
               </Field>
@@ -334,13 +334,13 @@ export function ContactPage() {
                 <input
                   name="contact"
                   required
-                  className="min-h-11 rounded-lg border border-[#dfe4df] px-3 py-2 font-normal outline-none focus:border-[#056408] focus:ring-2 focus:ring-[#caffba]"
+                  className="min-h-11 rounded-lg border border-outline-variant px-3 py-2 font-normal outline-none focus:border-primary focus:ring-2 focus:ring-primary-95"
                   placeholder={t.contactPlaceholder}
                 />
               </Field>
               <label className="flex flex-col gap-1.5 text-sm font-semibold">
                 {t.inquiryType}
-                <select className="min-h-11 rounded-lg border border-[#dfe4df] bg-white px-3 py-2 font-normal">
+                <select className="min-h-11 rounded-lg border border-outline-variant bg-white px-3 py-2 font-normal">
                   <option>{t.generalInquiry}</option>
                   <option>{t.printingServices}</option>
                   <option>{t.graphicDesign}</option>
@@ -353,19 +353,19 @@ export function ContactPage() {
                   name="message"
                   required
                   rows={4}
-                  className="rounded-lg border border-[#dfe4df] px-3 py-2 font-normal outline-none focus:border-[#056408] focus:ring-2 focus:ring-[#caffba]"
+                  className="rounded-lg border border-outline-variant px-3 py-2 font-normal outline-none focus:border-primary focus:ring-2 focus:ring-primary-95"
                   placeholder={t.messagePlaceholder}
                 />
               </Field>
               <button
-                className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#056408] px-6 py-3 text-sm font-semibold text-white hover:bg-[#003a02]"
+                className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white hover:bg-primary-active"
                 type="submit"
               >
                 {t.send}
               </button>
               {submitted === 'ready' && (
                 <p
-                  className="rounded-lg bg-[#ebf5eb] p-4 text-sm leading-6 text-[#003a02]"
+                  className="rounded-lg bg-primary-container p-4 text-sm leading-6 text-on-primary-container"
                   role="status"
                 >
                   <strong>✓ {t.ready}</strong>
@@ -386,58 +386,58 @@ export function ContactPage() {
         </section>
         <section
           id="location-section"
-          className="border-b border-[#dfe4df] bg-[#f7f8f7] py-9 md:py-16"
+          className="border-b border-outline-variant bg-surface-low py-9 md:py-16"
         >
-          <div className="mx-auto grid w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] gap-8 md:w-[calc(100%-48px)] md:grid-cols-2">
+          <div className="mx-auto grid w-[calc(100%-40px)] max-w-300 2xl:max-w-350 gap-8 md:w-[calc(100%-48px)] md:grid-cols-2">
             <div>
               <h2 className="text-[22px] font-semibold">{t.locationTitle}</h2>
-              <p className="mt-3 text-sm leading-6 text-[#4a524a]">{t.address}</p>
+              <p className="mt-3 text-sm leading-6 text-on-surface-variant">{t.address}</p>
               <div className="mt-5 flex min-h-48 flex-col items-center justify-center rounded-xl border border-dashed border-[#707a6b] bg-white p-5 text-center">
-                <span className="text-4xl text-[#056408]">⌖</span>
+                <span className="text-4xl text-primary">⌖</span>
                 <strong className="mt-2">{t.mapTitle}</strong>
-                <p className="mt-1 text-sm text-[#4a524a]">{t.mapDescription}</p>
+                <p className="mt-1 text-sm text-on-surface-variant">{t.mapDescription}</p>
               </div>
               <a
               href="https://maps.google.com/?q=Bole+Addis+Ababa+Ethiopia"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-[#056408] px-5 py-3 text-sm font-semibold text-white no-underline"
+                className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white no-underline"
               >
                 {t.directions}
               </a>
             </div>
             <div id="hours-section">
               <h2 className="text-[22px] font-semibold">{t.hoursTitle}</h2>
-              <p className="mt-3 text-sm leading-6 text-[#4a524a]">{t.schedulePending}</p>
-              <div className="mt-5 overflow-hidden rounded-xl border border-[#dfe4df] bg-white">
-                <div className="flex justify-between border-b border-[#dfe4df] p-4 text-sm">
+              <p className="mt-3 text-sm leading-6 text-on-surface-variant">{t.schedulePending}</p>
+              <div className="mt-5 overflow-hidden rounded-xl border border-outline-variant bg-white">
+                <div className="flex justify-between border-b border-outline-variant p-4 text-sm">
                   <span>{t.mondayFriday}</span>
-                  <span className="text-[#4a524a]">
+                  <span className="text-on-surface-variant">
                     {t.opening} – {t.closing}
                   </span>
                 </div>
-                <div className="flex justify-between border-b border-[#dfe4df] p-4 text-sm">
+                <div className="flex justify-between border-b border-outline-variant p-4 text-sm">
                   <span>{t.saturday}</span>
-                  <span className="text-[#4a524a]">
+                  <span className="text-on-surface-variant">
                     {t.opening} – {t.closing}
                   </span>
                 </div>
                 <div className="flex justify-between p-4 text-sm">
                   <span>{t.sundayHolidays}</span>
-                  <span className="text-right text-[#4a524a]">{t.schedulePlaceholder}</span>
+                  <span className="text-right text-on-surface-variant">{t.schedulePlaceholder}</span>
                 </div>
               </div>
-              <p className="mt-4 text-sm leading-6 text-[#4a524a]">{t.confirmHours}</p>
+              <p className="mt-4 text-sm leading-6 text-on-surface-variant">{t.confirmHours}</p>
             </div>
           </div>
         </section>
-        <section className="border-b border-[#dfe4df] bg-white py-9 md:py-16">
-          <div className="mx-auto w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] md:w-[calc(100%-48px)]">
+        <section className="border-b border-outline-variant bg-white py-9 md:py-16">
+          <div className="mx-auto w-[calc(100%-40px)] max-w-300 2xl:max-w-350 md:w-[calc(100%-48px)]">
             <h2 className="text-[clamp(26px,6vw,32px)] font-bold leading-tight tracking-[-.03em]">
               {t.faqTitle}
             </h2>
-            <p className="mt-2 text-sm text-[#4a524a]">{t.faqDescription}</p>
-            <div className="mt-6 divide-y divide-[#dfe4df] border-y border-[#dfe4df]">
+            <p className="mt-2 text-sm text-on-surface-variant">{t.faqDescription}</p>
+            <div className="mt-6 divide-y divide-outline-variant border-y border-outline-variant">
               {faqs[lang].map(([question, answer], index) => (
                 <div key={question} className="py-4">
                   <button
@@ -447,12 +447,12 @@ export function ContactPage() {
                     onClick={() => setOpenFaq(openFaq === index ? -1 : index)}
                   >
                     <span>{question}</span>
-                    <span className="text-xl text-[#056408]" aria-hidden="true">
+                    <span className="text-xl text-primary" aria-hidden="true">
                       {openFaq === index ? '−' : '+'}
                     </span>
                   </button>
                   {openFaq === index && (
-                    <p className="max-w-180 pb-2 text-sm leading-6 text-[#4a524a]">{answer}</p>
+                    <p className="max-w-180 pb-2 text-sm leading-6 text-on-surface-variant">{answer}</p>
                   )}
                 </div>
               ))}
@@ -460,8 +460,8 @@ export function ContactPage() {
           </div>
         </section>
         <section className="bg-white py-9 text-white md:py-12 lg:py-16">
-          <div className="mx-auto w-[calc(100%-40px)] max-w-300 2xl:max-w-[1400px] md:w-[calc(100%-48px)]">
-            <div className="flex flex-col gap-6 rounded-lg bg-[#056408] p-6 md:flex-row md:items-center md:justify-between">
+          <div className="mx-auto w-[calc(100%-40px)] max-w-300 2xl:max-w-350 md:w-[calc(100%-48px)]">
+            <div className="flex flex-col gap-6 rounded-lg bg-primary p-6 md:flex-row md:items-center md:justify-between">
               <div className="flex max-w-160 flex-col gap-1">
                 <h2 className="text-[clamp(26px,6vw,32px)] font-bold leading-tight">
                   {t.exploreTitle}
@@ -471,7 +471,7 @@ export function ContactPage() {
               <div className="flex w-full shrink-0 flex-nowrap gap-2 md:w-auto">
               <a
                 href="/catalog"
-                className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center rounded-full bg-white px-3 py-3 text-center text-sm font-semibold text-[#056408] no-underline md:flex-none md:px-6"
+                className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center rounded-full bg-white px-3 py-3 text-center text-sm font-semibold text-primary no-underline md:flex-none md:px-6"
               >
                 {t.services}
               </a>

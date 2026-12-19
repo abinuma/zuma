@@ -5,15 +5,15 @@ type BrandCopy = Pick<Copy, 'brand' | 'brandSub'>
 export function SiteBrand({ t, href = '/' }: { t: BrandCopy; href?: string }) {
   return (
     <a
-      className="inline-flex items-center gap-2 whitespace-nowrap text-[#141814] no-underline"
+      className="inline-flex items-center gap-2 whitespace-nowrap text-on-surface no-underline"
       href={href}
     >
-      <span className="grid size-10 place-items-center rounded-full border border-[#dfe4df] bg-[#056408] text-[22px] font-bold text-white">
+      <span className="grid size-10 place-items-center rounded-full border border-outline-variant bg-primary text-[22px] font-bold text-white">
         Z
       </span>
       <span>
         <strong className="block text-[15px] font-semibold leading-none">{t.brand}</strong>
-        <small className="mt-1 block text-xs leading-none text-[#4a524a]">{t.brandSub}</small>
+        <small className="mt-1 block text-xs leading-none text-on-surface-variant">{t.brandSub}</small>
       </span>
     </a>
   )
