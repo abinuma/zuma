@@ -26,7 +26,7 @@ export const portfolioCopy: Record<Language, PortfolioCopy> = {
     pageLabel: 'Selected Work',
     title: 'Our Portfolio',
     intro:
-      'Explore selected printing and graphic design projects. Tap any project to view larger image previews and project details.',
+      'Explore selected printing and graphic design projects. Select any project to view larger image previews and project details.',
     allProjects: 'All Projects',
     showAllProjects: 'View All Projects',
     projectPhoto: 'Zuma Project Photo Slot',
@@ -42,7 +42,7 @@ export const portfolioCopy: Record<Language, PortfolioCopy> = {
     whatsapp: 'Chat on WhatsApp',
     closePreview: 'Close project preview',
     projectImage: (current, total) => `Project Image ${current} of ${total}`,
-    projectsCount: (count) => `Showing ${count} projects`,
+    projectsCount: (count) => `Showing ${count} ${count === 1 ? 'project' : 'projects'}`,
   },
   am: {
     pageLabel: 'የተመረጡ ሥራዎች',
@@ -62,7 +62,7 @@ export const portfolioCopy: Record<Language, PortfolioCopy> = {
     whatsapp: 'በዋትስአፕ ያውሩን',
     closePreview: 'የፕሮጀክት ቅድመ እይታን ዝጋ',
     projectImage: (current, total) => `የፕሮጀክት ፎቶ ${current} / ${total}`,
-    projectsCount: (count) => `${count} ሥራዎች እየታዩ ነው`,
+    projectsCount: (count) => `${count} ፕሮጀክቶች ታይተዋል`,
   },
 }
 

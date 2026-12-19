@@ -40,26 +40,26 @@ export function PortfolioPage() {
     <div
       className={`${lang === 'am' ? 'amharic ' : ''}min-w-80 overflow-x-hidden bg-white text-on-surface`}
     >
-      <SiteHeader lang={lang} setLang={setLang} t={navCopy} page="portfolio" />
+      <SiteHeader lang={lang} setLang={setLang} t={navCopy} page="portfolio" variant="stitch" />
       <main id="portfolio-top">
-        <section className="border-b border-outline-variant bg-white py-9 sm:py-12 lg:py-16">
-          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 2xl:max-w-350 flex-col gap-4 md:w-[calc(100%-48px)]">
-            <span className="inline-flex items-center gap-2 self-start rounded-full bg-primary-container px-3 py-1.5 text-xs font-semibold text-on-primary-container">
-              ▧ {t.pageLabel}
+        <section className="border-b border-outline-variant bg-surface pt-6 pb-5 lg:py-12">
+          <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-4 px-5 2xl:max-w-[1440px] 2xl:px-12">
+            <span className="inline-flex items-center gap-2 self-start rounded-full bg-primary-container px-3 py-1.5 text-xs font-medium text-on-primary-container">
+              <span className="material-symbols-outlined text-base text-primary" aria-hidden="true">photo_library</span>{t.pageLabel}
             </span>
-            <h1 className="max-w-175 text-[clamp(32px,8vw,44px)] font-bold leading-[1.14] tracking-[-.04em]">
+            <h1 className="text-[32px] font-bold leading-[38px] tracking-[-.5px] text-balance md:text-[44px] md:leading-[50px] md:tracking-[-.75px]">
               {t.title}
             </h1>
-            <p className="max-w-155 text-base leading-normal text-on-surface-variant">{t.intro}</p>
+            <p className="max-w-prose text-base leading-6 text-pretty text-on-surface-variant">{t.intro}</p>
           </div>
         </section>
         <section
           aria-label="Filter portfolio by category"
           className="border-b border-outline-variant bg-surface-low py-4"
         >
-          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 2xl:max-w-350 flex-col gap-2 md:w-[calc(100%-48px)]">
+          <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-2 px-5 2xl:max-w-[1440px] 2xl:px-12">
             <div
-              className="flex items-center gap-2 overflow-x-auto pb-1"
+              className="flex items-center gap-2 overflow-x-auto pb-1 md:flex-wrap md:overflow-visible md:pb-0"
               role="tablist"
               aria-label="Project categories"
             >
@@ -68,7 +68,7 @@ export function PortfolioPage() {
                 role="tab"
                 aria-selected={category === 'all'}
                 onClick={() => setCategory('all')}
-                className={`min-h-10 shrink-0 rounded-full border px-4 text-sm font-semibold ${category === 'all' ? 'border-primary bg-primary text-white' : 'border-outline-variant bg-white text-on-surface-variant'}`}
+                className={`min-h-10 shrink-0 rounded-full border border-outline-variant px-4 py-2 text-[13px] font-semibold leading-[18px] ${category === 'all' ? 'bg-primary text-white' : 'bg-surface text-on-surface hover:bg-primary-container hover:border-primary'}`}
               >
                 {t.allProjects}
               </button>
@@ -79,94 +79,83 @@ export function PortfolioPage() {
                   aria-selected={category === item.id}
                   onClick={() => setCategory(item.id)}
                   key={item.id}
-                  className={`min-h-10 shrink-0 rounded-full border px-4 text-sm font-semibold ${category === item.id ? 'border-primary bg-primary text-white' : 'border-outline-variant bg-white text-on-surface-variant'}`}
+                  className={`min-h-10 shrink-0 rounded-full border border-outline-variant px-4 py-2 text-[13px] font-semibold leading-[18px] ${category === item.id ? 'bg-primary text-white' : 'bg-surface text-on-surface hover:bg-primary-container hover:border-primary'}`}
                 >
                   {item[lang]}
                 </button>
               ))}
             </div>
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs text-on-surface-variant">
+              <span className="text-xs font-medium leading-4 tracking-[.2px] text-on-surface-variant">
                 {t.projectsCount(visibleProjects.length)}
               </span>
               {category !== 'all' && (
                 <button
                   type="button"
                   onClick={() => setCategory('all')}
-                  className="inline-flex min-h-9 items-center gap-1 text-xs font-semibold text-primary"
+                  className="inline-flex min-h-9 items-center gap-1 text-xs font-medium leading-4 tracking-[.2px] text-primary hover:text-primary-hover"
                 >
-                  ↶ {t.showAllProjects}
+                  <span className="material-symbols-outlined text-base" aria-hidden="true">filter_alt_off</span>{t.showAllProjects}
                 </button>
               )}
             </div>
           </div>
         </section>
-        <section className="bg-surface-low py-9 sm:py-12 lg:py-16">
-          <div className="mx-auto w-[calc(100%-40px)] max-w-300 2xl:max-w-350 md:w-[calc(100%-48px)]">
-            <div className="grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+        <section className="bg-surface-low py-9 md:py-12 lg:py-16">
+          <div className="mx-auto w-full max-w-[1200px] px-5 2xl:max-w-[1440px] 2xl:px-12">
+            <div className="grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
               {visibleProjects.map((project) => (
-                <article
+                <button
+                  type="button"
+                  onClick={() => openProject(project)}
                   key={project.id}
-                  className="flex flex-col overflow-hidden rounded-xl border border-outline-variant bg-white"
+                  className="flex flex-col overflow-hidden rounded-2xl border border-outline-variant bg-surface text-left"
                 >
-                  <button
-                    type="button"
-                    onClick={() => openProject(project)}
-                    className="group flex aspect-4/3 flex-col items-center justify-center gap-2 border-0 border-b border-dashed border-outline-variant bg-surface-low p-5 text-center hover:bg-primary-container focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-                    aria-label={`${t.viewProject}: ${project.title[lang]}`}
-                  >
-                    <span className="grid size-14 place-items-center rounded-full bg-primary-container text-2xl text-primary">
-                      ▧
-                    </span>
-                    <span className="text-sm font-semibold">{t.projectPhoto}</span>
-                    <span className="text-xs text-on-surface-variant">{project.imageCount} photos</span>
-                  </button>
-                  <div className="flex flex-1 flex-col gap-3 p-4">
-                    <div>
-                      <span className="text-xs font-semibold text-primary">
+                  <div className="flex aspect-4/3 flex-col items-center justify-center gap-1 border-b border-dashed border-outline-variant bg-surface-low p-4 text-center">
+                    <span className="grid size-11 place-items-center rounded-full bg-primary-container text-primary"><span className="material-symbols-outlined text-[22px]" aria-hidden="true">add_photo_alternate</span></span>
+                    <span className="text-xs leading-4 text-on-surface-variant">{t.projectPhoto}</span>
+                    <span className="font-mono text-xs leading-4 text-primary">{project.imageCount} photos</span>
+                  </div>
+                  <div className="flex flex-1 flex-col justify-between gap-2 p-4">
+                    <div className="flex flex-col gap-1">
+                      <span className="text-xs font-medium leading-4 tracking-[.2px] text-primary">
                         {portfolioCategories.find((item) => item.id === project.category)?.[lang]}
                       </span>
-                      <h2 className="mt-1 text-lg font-semibold leading-tight">
+                      <h2 className="text-lg font-semibold leading-6">
                         {project.title[lang]}
                       </h2>
-                      <p className="mt-1.5 text-sm leading-normal text-on-surface-variant">
+                      <p className="text-sm leading-[21px] text-on-surface-variant">
                         {project.description[lang]}
                       </p>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => openProject(project)}
-                      className="self-start text-sm font-semibold text-primary"
-                    >
-                      {t.viewProject} <span aria-hidden="true">→</span>
-                    </button>
+                    <span className="inline-flex items-center gap-1 pt-1 text-[13px] font-semibold leading-[18px] text-primary">{t.viewProject}<span className="material-symbols-outlined text-base" aria-hidden="true">open_in_full</span></span>
                   </div>
-                </article>
+                </button>
               ))}
             </div>
           </div>
         </section>
-        <section id="contact" className="border-t border-outline-variant bg-white py-9 sm:py-12 lg:py-16">
-          <div className="mx-auto w-[calc(100%-40px)] max-w-300 2xl:max-w-350 md:w-[calc(100%-48px)]">
-            <div className="flex flex-col gap-6 rounded-2xl bg-primary p-6 text-white sm:p-8 md:flex-row md:items-center md:justify-between">
-              <div className="max-w-155">
-                <h2 className="text-[clamp(26px,6vw,32px)] font-bold leading-tight tracking-[-.03em]">
+        <section id="contact" className="border-t border-outline-variant bg-surface py-9 md:py-12 lg:py-16">
+          <div className="mx-auto w-full max-w-[1200px] px-5 2xl:max-w-[1440px] 2xl:px-12">
+            <div className="flex flex-col gap-5 rounded-2xl bg-primary p-6 text-white md:p-9 lg:p-12 md:flex-row md:items-center md:justify-between">
+              <div className="max-w-prose md:max-w-md lg:max-w-lg">
+                <h2 className="text-[26px] font-bold leading-[32px] tracking-[-.25px] md:text-[22px] md:font-semibold md:leading-7 md:tracking-[-.2px] lg:text-[32px] lg:font-bold lg:leading-[38px] lg:tracking-[-.4px]">
                   {t.ctaTitle}
                 </h2>
-                <p className="mt-2 text-base leading-normal text-primary-95">{t.ctaDescription}</p>
+                <p className="mt-2 text-base leading-6 text-primary-95 md:text-sm md:leading-[21px] lg:text-base lg:leading-6">{t.ctaDescription}</p>
               </div>
-              <div className="flex flex-col gap-2 sm:flex-row">
+              <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
                 <a
                   href="#footer-contact"
-                  className="inline-flex min-h-12 items-center justify-center rounded-lg bg-white px-5 py-3 text-[15px] font-semibold text-primary no-underline"
+                  className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-5 py-3 text-[15px] font-semibold text-primary no-underline hover:bg-primary-container"
                 >
                   {t.contact}
                 </a>
                 <a
                   href="#footer-contact"
-                  className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white px-5 py-3 text-[15px] font-semibold text-white no-underline"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white px-5 py-3 text-[15px] font-semibold text-white no-underline hover:bg-primary-hover"
                 >
-                  ◌ {t.whatsapp}
+                  <span className="material-symbols-outlined text-lg" aria-hidden="true">chat</span>{t.whatsapp}
                 </a>
               </div>
             </div>
@@ -174,7 +163,7 @@ export function PortfolioPage() {
         </section>
       </main>
       <div id="footer-contact">
-        <SiteFooter t={navCopy} />
+        <SiteFooter t={navCopy} variant="stitch" activePage="portfolio" />
       </div>
       {selected && (
         <div
@@ -191,56 +180,52 @@ export function PortfolioPage() {
               type="button"
               onClick={() => setSelected(null)}
               aria-label={t.closePreview}
-              className="grid size-11 place-items-center rounded-full border border-outline-variant bg-surface-low text-xl"
+              className="grid size-11 place-items-center rounded-full border border-outline-variant bg-surface-low"
             >
-              ×
+              <span className="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
             </button>
           </div>
-          <div className="mx-auto flex w-full max-w-225 flex-1 flex-col gap-5 overflow-y-auto px-5 py-8">
-            <div className="flex aspect-4/3 flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-outline-variant bg-surface-low p-6 text-center">
-              <span className="grid size-14 place-items-center rounded-full bg-primary-container text-2xl text-primary">
-                ▧
-              </span>
-              <p className="font-semibold">{t.projectImage(imageIndex + 1, selected.imageCount)}</p>
-              <p className="max-w-sm text-sm text-on-surface-variant">{t.replaceNote}</p>
+          <div className="mx-auto flex w-full max-w-full flex-1 flex-col gap-5 overflow-y-auto px-5 py-6 md:max-w-[680px] lg:max-w-[760px] 2xl:max-w-[920px]">
+            <div className="flex aspect-4/3 flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-outline-variant bg-surface-low p-6 text-center">
+              <span className="grid size-14 place-items-center rounded-full bg-primary-container text-primary"><span className="material-symbols-outlined text-[28px]" aria-hidden="true">add_photo_alternate</span></span>
+              <p className="text-lg font-semibold leading-6">{selected.title[lang]} — {imageIndex + 1} / {selected.imageCount}</p>
+              <p className="max-w-sm text-sm leading-[21px] text-on-surface-variant">{t.replaceNote}</p>
             </div>
             <div className="flex items-center justify-between gap-2">
               <button
                 type="button"
-                disabled={imageIndex === 0}
-                onClick={() => setImageIndex((value) => value - 1)}
-                className="min-h-11 rounded-lg border border-outline-variant bg-surface-low px-4 text-sm font-semibold disabled:opacity-50"
+                onClick={() => setImageIndex((value) => (value - 1 + selected.imageCount) % selected.imageCount)}
+                className="inline-flex min-h-11 items-center gap-1 rounded-full border border-outline-variant bg-surface-low px-4 py-2 text-[13px] font-semibold leading-[18px] hover:bg-primary-container"
               >
-                ← {t.previous}
+                <span className="material-symbols-outlined text-lg" aria-hidden="true">chevron_left</span>{t.previous}
               </button>
-              <span className="text-xs text-on-surface-variant">
+              <span className="font-mono text-[13px] font-medium leading-[18px] text-on-surface-variant">
                 {imageIndex + 1} / {selected.imageCount}
               </span>
               <button
                 type="button"
-                disabled={imageIndex === selected.imageCount - 1}
-                onClick={() => setImageIndex((value) => value + 1)}
-                className="min-h-11 rounded-lg border border-outline-variant bg-surface-low px-4 text-sm font-semibold disabled:opacity-50"
+                onClick={() => setImageIndex((value) => (value + 1) % selected.imageCount)}
+                className="inline-flex min-h-11 items-center gap-1 rounded-full border border-outline-variant bg-surface-low px-4 py-2 text-[13px] font-semibold leading-[18px] hover:bg-primary-container"
               >
-                {t.next} →
+                {t.next}<span className="material-symbols-outlined text-lg" aria-hidden="true">chevron_right</span>
               </button>
             </div>
             <div className="border-t border-outline-variant pt-5">
               <h2
                 id="portfolio-modal-title"
-                className="text-[clamp(26px,6vw,32px)] font-bold leading-tight"
+                className="text-[26px] font-bold leading-[32px] tracking-[-.25px] md:text-[22px] md:font-semibold md:leading-7 md:tracking-[-.2px]"
               >
                 {selected.title[lang]}
               </h2>
-              <p className="mt-2 text-base leading-normal text-on-surface-variant">
+              <p className="mt-2 text-base leading-6 text-on-surface-variant">
                 {selected.description[lang]}
               </p>
               <a
                 href="#footer-contact"
                 onClick={() => setSelected(null)}
-                className="mt-5 inline-flex min-h-12 items-center justify-center rounded-lg bg-primary px-5 py-3 text-[15px] font-semibold text-white no-underline"
+                className="mt-5 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-[15px] font-semibold text-white no-underline hover:bg-primary-hover"
               >
-                ◌ {t.askSimilar}
+                <span className="material-symbols-outlined text-lg" aria-hidden="true">chat</span>{t.askSimilar}
               </a>
             </div>
           </div>
