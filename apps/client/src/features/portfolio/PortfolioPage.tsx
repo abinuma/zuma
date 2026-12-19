@@ -45,7 +45,7 @@ export function PortfolioPage() {
         <section className="border-b border-outline-variant bg-surface pt-6 pb-5 lg:py-12">
           <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-4 px-5 2xl:max-w-[1440px] 2xl:px-12">
             <span className="inline-flex items-center gap-2 self-start rounded-full bg-primary-container px-3 py-1.5 text-xs font-medium text-on-primary-container">
-              <span className="material-symbols-outlined text-base text-primary" aria-hidden="true">photo_library</span>{t.pageLabel}
+              <span className="material-symbols-outlined text-base text-accent" aria-hidden="true">photo_library</span>{t.pageLabel}
             </span>
             <h1 className="text-[32px] font-bold leading-[38px] tracking-[-.5px] text-balance md:text-[44px] md:leading-[50px] md:tracking-[-.75px]">
               {t.title}
@@ -93,7 +93,7 @@ export function PortfolioPage() {
                 <button
                   type="button"
                   onClick={() => setCategory('all')}
-                  className="inline-flex min-h-9 items-center gap-1 text-xs font-medium leading-4 tracking-[.2px] text-primary hover:text-primary-hover"
+                  className="inline-flex min-h-9 items-center gap-1 text-xs font-medium leading-4 tracking-[.2px] text-accent hover:text-link-hover"
                 >
                   <span className="material-symbols-outlined text-base" aria-hidden="true">filter_alt_off</span>{t.showAllProjects}
                 </button>
@@ -112,13 +112,13 @@ export function PortfolioPage() {
                   className="flex flex-col overflow-hidden rounded-2xl border border-outline-variant bg-surface text-left"
                 >
                   <div className="flex aspect-4/3 flex-col items-center justify-center gap-1 border-b border-dashed border-placeholder-border bg-surface-low p-4 text-center">
-                    <span className="grid size-11 place-items-center rounded-full bg-primary-container text-primary"><span className="material-symbols-outlined text-[22px]" aria-hidden="true">add_photo_alternate</span></span>
+                    <span className="grid size-11 place-items-center rounded-full bg-primary-container text-accent"><span className="material-symbols-outlined text-[22px]" aria-hidden="true">add_photo_alternate</span></span>
                     <span className="text-xs leading-4 text-on-surface-variant">{t.projectPhoto}</span>
-                    <span className="font-mono text-xs leading-4 text-primary">{project.imageCount} photos</span>
+                    <span className="font-mono text-xs leading-4 text-accent">{project.imageCount} photos</span>
                   </div>
                   <div className="flex flex-1 flex-col justify-between gap-2 p-4">
                     <div className="flex flex-col gap-1">
-                      <span className="text-xs font-medium leading-4 tracking-[.2px] text-primary">
+                      <span className="text-xs font-medium leading-4 tracking-[.2px] text-accent">
                         {portfolioCategories.find((item) => item.id === project.category)?.[lang]}
                       </span>
                       <h2 className="text-lg font-semibold leading-6">
@@ -128,7 +128,7 @@ export function PortfolioPage() {
                         {project.description[lang]}
                       </p>
                     </div>
-                    <span className="inline-flex items-center gap-1 pt-1 text-[13px] font-semibold leading-[18px] text-primary">{t.viewProject}<span className="material-symbols-outlined text-base" aria-hidden="true">open_in_full</span></span>
+                    <span className="inline-flex items-center gap-1 pt-1 text-[13px] font-semibold leading-[18px] text-accent">{t.viewProject}<span className="material-symbols-outlined text-base" aria-hidden="true">open_in_full</span></span>
                   </div>
                 </button>
               ))}
@@ -142,12 +142,12 @@ export function PortfolioPage() {
                 <h2 className="text-[26px] font-bold leading-[32px] tracking-[-.25px] md:text-[22px] md:font-semibold md:leading-7 md:tracking-[-.2px] lg:text-[32px] lg:font-bold lg:leading-[38px] lg:tracking-[-.4px]">
                   {t.ctaTitle}
                 </h2>
-                <p className="mt-2 text-base leading-6 text-primary-95 md:text-sm md:leading-[21px] lg:text-base lg:leading-6">{t.ctaDescription}</p>
+                <p className="mt-2 text-base leading-6 text-accent-95 md:text-sm md:leading-[21px] lg:text-base lg:leading-6">{t.ctaDescription}</p>
               </div>
               <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
                 <a
                   href="#footer-contact"
-                  className="inline-flex min-h-12 items-center justify-center rounded-full bg-on-primary px-5 py-3 text-[15px] font-semibold text-primary no-underline hover:bg-on-primary-hover hover:text-primary"
+                  className="inline-flex min-h-12 items-center justify-center rounded-full bg-on-primary px-5 py-3 text-[15px] font-semibold text-primary no-underline hover:bg-on-primary-hover"
                 >
                   {t.contact}
                 </a>
@@ -187,7 +187,7 @@ export function PortfolioPage() {
           </div>
           <div className="mx-auto flex w-full max-w-full flex-1 flex-col gap-5 overflow-y-auto px-5 py-6 md:max-w-[680px] lg:max-w-[760px] 2xl:max-w-[920px]">
             <div className="flex aspect-4/3 flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-placeholder-border bg-surface-low p-6 text-center">
-              <span className="grid size-14 place-items-center rounded-full bg-primary-container text-primary"><span className="material-symbols-outlined text-[28px]" aria-hidden="true">add_photo_alternate</span></span>
+              <span className="grid size-14 place-items-center rounded-full bg-primary-container text-accent"><span className="material-symbols-outlined text-[28px]" aria-hidden="true">add_photo_alternate</span></span>
               <p className="text-lg font-semibold leading-6">{selected.title[lang]} — {imageIndex + 1} / {selected.imageCount}</p>
               <p className="max-w-sm text-sm leading-[21px] text-on-surface-variant">{t.replaceNote}</p>
             </div>
@@ -234,6 +234,8 @@ export function PortfolioPage() {
     </div>
   )
 }
+
+
 
 
 

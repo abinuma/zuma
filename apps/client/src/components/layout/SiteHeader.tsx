@@ -40,7 +40,7 @@ export function SiteHeader({
         <nav className={`hidden items-center md:flex ${isStitch || homeLayout ? 'gap-5 lg:gap-6' : 'gap-6'}`} aria-label="Primary navigation">
           {links(t).map(([label, href], index) => (
             <a
-            className={`whitespace-nowrap text-[13px] font-semibold no-underline ${index === (page === 'home' ? 0 : page === 'portfolio' ? 2 : page === 'about' ? 3 : page === 'contact' ? 4 : 1) ? 'text-primary' : 'text-on-surface-variant hover:text-primary'}`}
+            className={`whitespace-nowrap text-[13px] font-semibold no-underline ${index === (page === 'home' ? 0 : page === 'portfolio' ? 2 : page === 'about' ? 3 : page === 'contact' ? 4 : 1) ? 'text-accent' : 'text-on-surface-variant hover:text-secondary-hover-text'}`}
               href={href}
               key={href}
             >
@@ -111,7 +111,7 @@ export function SiteHeader({
           <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
             {links(t).map(([label, href], index) => (
               <a
-                className={`flex min-h-11 items-center ${variant === 'stitch' ? 'rounded-xl' : 'rounded-lg'} px-3 text-[15px] font-semibold no-underline ${index === (page === 'home' ? 0 : page === 'portfolio' ? 2 : page === 'about' ? 3 : page === 'contact' ? 4 : 1) ? 'bg-primary-container text-primary' : 'text-on-surface hover:bg-control-hover'}`}
+                className={`flex min-h-11 items-center ${variant === 'stitch' ? 'rounded-xl' : 'rounded-lg'} px-3 text-[15px] font-semibold no-underline ${index === (page === 'home' ? 0 : page === 'portfolio' ? 2 : page === 'about' ? 3 : page === 'contact' ? 4 : 1) ? 'bg-primary-container text-secondary-hover-text' : 'text-on-surface hover:bg-control-hover'}`}
                 href={href}
                 key={href}
                 onClick={() => setOpen(false)}
@@ -125,5 +125,7 @@ export function SiteHeader({
     </header>
   )
 }
+
+
 
 

@@ -19,7 +19,9 @@
   --color-on-primary: var(--zuma-on-primary);
   --color-on-primary-hover: var(--zuma-on-primary-hover);
   --color-secondary-hover-text: var(--zuma-secondary-hover-text);
+  --color-link-hover: var(--zuma-link-hover);
   --color-accent: var(--zuma-accent);
+  --color-badge-border: var(--zuma-badge-border);
   --color-outline-variant: var(--zuma-outline-variant);
   --color-outline-strong: var(--zuma-outline-strong);
   --color-placeholder-border: var(--zuma-placeholder-border);
@@ -50,7 +52,9 @@
   --zuma-on-primary: #ffffff;
   --zuma-on-primary-hover: #ebf5eb;
   --zuma-secondary-hover-text: #056408;
+  --zuma-link-hover: #005303;
   --zuma-accent: #056408;
+  --zuma-badge-border: transparent;
   --zuma-outline-variant: #dfe4df;
   --zuma-outline-strong: #dfe4df;
   --zuma-placeholder-border: #dfe4df;
@@ -66,7 +70,7 @@
   --zuma-primary-active: #044d06;
   --zuma-primary-container: #132914;
   --zuma-on-primary-container: #9ff88d;
-  --zuma-primary-95: #9ff88d;
+  --zuma-primary-95: #caffba;
   --zuma-surface: #0b0f0b;
   --zuma-surface-low: #121812;
   --zuma-surface-container: #1e291e;
@@ -76,9 +80,11 @@
   --zuma-header: rgba(11, 15, 11, 0.95);
   --zuma-on-surface: #f2f6f2;
   --zuma-on-surface-variant: #a7b5a7;
-  --zuma-on-primary-hover: #132914;
+  --zuma-on-primary-hover: #ebf5eb;
   --zuma-secondary-hover-text: #9ff88d;
+  --zuma-link-hover: #9ff88d;
   --zuma-accent: #6ce068;
+  --zuma-badge-border: #224723;
   --zuma-outline-variant: #253125;
   --zuma-outline-strong: #2e5e30;
   --zuma-placeholder-border: #344634;
@@ -99,6 +105,11 @@
   overflow: hidden;
   white-space: nowrap;
   vertical-align: middle;
+}
+
+.rounded-full.bg-primary-container,
+.rounded-button.bg-primary-container {
+  border: 1px solid var(--zuma-badge-border);
 }
 
 html {

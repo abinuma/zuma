@@ -42,7 +42,7 @@ export function CategoryPage() {
         >
           <div className="mx-auto flex w-full max-w-300 flex-col gap-2 px-5 2xl:max-w-360 2xl:px-12">
             <div className="flex items-center justify-end gap-2">
-              <a className="inline-flex shrink-0 items-center gap-1 text-xs font-medium leading-4 tracking-[0.2px] text-primary no-underline hover:text-primary-hover" href="/catalog"><span className="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span>{t.back}</a>
+              <a className="inline-flex shrink-0 items-center gap-1 text-xs font-medium leading-4 tracking-[0.2px] text-accent no-underline hover:text-link-hover" href="/catalog"><span className="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span>{t.back}</a>
             </div>
             <div
               className="no-scrollbar flex gap-1 overflow-x-auto pb-1 md:flex-wrap md:overflow-visible"
@@ -51,7 +51,7 @@ export function CategoryPage() {
             >
               {categoryOrder.map((key) => (
                 <button
-                  className={`min-h-9 shrink-0 rounded-full px-3 py-1.5 text-xs font-medium leading-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${lang === 'am' ? 'font-ethiopic' : ''} ${category === key ? 'bg-primary text-on-primary' : 'border border-outline-variant bg-surface text-on-surface-variant hover:text-primary'}`}
+                  className={`min-h-9 shrink-0 rounded-full px-3 py-1.5 text-xs font-medium leading-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${lang === 'am' ? 'font-ethiopic' : ''} ${category === key ? 'bg-primary text-on-primary' : 'border border-outline-variant bg-surface text-on-surface-variant hover:text-secondary-hover-text'}`}
                   key={key}
                   type="button"
                   role="tab"
@@ -68,7 +68,7 @@ export function CategoryPage() {
           <div className="mx-auto grid w-full max-w-300 items-center gap-5 px-5 md:grid-cols-2 lg:gap-6 2xl:max-w-360 2xl:px-12">
             <div className="flex flex-col gap-4">
               <span className="inline-flex self-start items-center gap-2 rounded-full bg-primary-container px-3 py-1.5 text-xs font-medium leading-4 tracking-[0.2px] text-on-primary-container">
-                <span className="material-symbols-outlined text-base text-primary" aria-hidden="true">category</span><span>{t.badge}</span>
+                <span className="material-symbols-outlined text-base text-accent" aria-hidden="true">category</span><span>{t.badge}</span>
               </span>
               <h1 className="text-balance text-[32px] font-bold leading-9.5 tracking-[-0.5px] md:text-[44px] md:leading-12.5 md:tracking-[-0.75px]">
                 {selected.name[lang]}
@@ -121,7 +121,7 @@ export function CategoryPage() {
                       </p>
                     </div>
                     <a
-                      className="inline-flex items-center gap-1 text-[13px] font-semibold leading-4.5 tracking-[0.1px] text-primary no-underline hover:text-primary-hover"
+                      className="inline-flex items-center gap-1 text-[13px] font-semibold leading-4.5 tracking-[0.1px] text-accent no-underline hover:text-link-hover"
                       href={detailIds[item.name.en] ? `/catalog/item?id=${detailIds[item.name.en]}` : '#contact'}
                     >
                       {t.view} <span className="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
@@ -139,11 +139,11 @@ export function CategoryPage() {
                 <h2 className="text-balance text-[26px] font-bold leading-8 tracking-[-0.25px] md:text-[22px] md:font-semibold md:leading-7 md:tracking-[-0.2px] lg:text-[32px] lg:font-bold lg:leading-9.5 lg:tracking-[-0.4px]">
                   {t.cta}
                 </h2>
-                <p className="mt-2 text-base leading-6 text-primary-95 md:text-sm md:leading-5.25 lg:text-base lg:leading-6">{t.ctaDescription}</p>
+                <p className="mt-2 text-base leading-6 text-accent-95 md:text-sm md:leading-5.25 lg:text-base lg:leading-6">{t.ctaDescription}</p>
               </div>
               <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
                 <a
-                  className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full bg-surface px-5 py-3 text-[15px] font-semibold leading-5 text-primary no-underline hover:bg-primary-container hover:text-secondary-hover-text hover:border-outline-strong"
+                  className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full border border-outline-strong bg-surface-elevated px-5 py-3 text-[15px] font-semibold leading-5 text-secondary-hover-text no-underline hover:bg-primary-container hover:border-outline-strong"
                   href="#footer-contact"
                 >
                   {t.contact}
@@ -165,6 +165,8 @@ export function CategoryPage() {
     </div>
   )
 }
+
+
 
 
 

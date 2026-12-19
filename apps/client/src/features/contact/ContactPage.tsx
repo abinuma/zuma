@@ -280,7 +280,7 @@ export function ContactPage() {
         <section className="border-b border-outline-variant bg-surface py-6 md:py-12">
           <div className={`${container} flex flex-col gap-4`}>
             <span className="inline-flex self-start items-center gap-2 rounded-full bg-primary-container px-3 py-1.5 text-xs font-medium tracking-[.2px] text-on-primary-container">
-              <Icon className="text-base text-primary">support_agent</Icon>
+              <Icon className="text-base text-accent">support_agent</Icon>
               {t.eyebrow}
             </span>
             <h1 className="text-balance text-[32px] font-bold leading-[38px] tracking-[-.5px] md:text-[44px] md:leading-[50px]">
@@ -299,18 +299,18 @@ export function ContactPage() {
             <div className="flex h-full flex-col justify-between gap-4 rounded-2xl border border-cta-border bg-primary p-5 text-on-primary lg:p-6 md:col-span-5">
               <div className="flex flex-col gap-4">
                 <div className="flex items-center gap-2">
-                  <span className="grid size-11 place-items-center rounded-full bg-on-primary text-primary">
+                  <span className="grid size-11 place-items-center rounded-full bg-on-primary text-accent">
                     <Icon className="text-[22px]">chat</Icon>
                   </span>
                   <div>
                     <h2 className="text-[22px] font-semibold">{t.whatsapp}</h2>
-                    <span className="font-mono text-[13px] text-primary-95">
+                    <span className="font-mono text-[13px] text-accent-95">
                       +251 9X XXX XXXX (Placeholder)
                     </span>
                   </div>
                 </div>
-                <p className="text-sm leading-[21px] text-primary-95">{t.whatsappDescription}</p>
-                <label className="flex flex-col gap-1 text-xs font-medium text-primary-95">
+                <p className="text-sm leading-[21px] text-accent-95">{t.whatsappDescription}</p>
+                <label className="flex flex-col gap-1 text-xs font-medium text-accent-95">
                   {t.topicLabel}
                   <select
                     value={topic}
@@ -328,12 +328,12 @@ export function ContactPage() {
                   href={wa}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-on-primary px-5 py-3 text-[15px] font-semibold text-primary no-underline hover:bg-on-primary-hover"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-on-primary px-5 py-3 text-[15px] font-semibold text-primary no-underline hover:bg-on-primary-hover"
                 >
                   <Icon className="text-xl">send</Icon>
                   {t.startWhatsApp}
                 </a>
-                <p className="text-xs leading-4 font-medium text-primary-95">{t.placeholderNote}</p>
+                <p className="text-xs leading-4 font-medium text-accent-95">{t.placeholderNote}</p>
               </div>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 md:col-span-7">
@@ -355,7 +355,7 @@ export function ContactPage() {
                   className="flex flex-col justify-between gap-4 rounded-2xl border border-outline-variant bg-surface-elevated p-5 text-on-surface no-underline hover:border-outline-strong"
                 >
                   <div className="flex flex-col gap-2">
-                    <span className="grid size-10 place-items-center rounded-full bg-primary-container text-primary">
+                    <span className="grid size-10 place-items-center rounded-full bg-primary-container text-accent">
                       <Icon className="text-xl">{icon}</Icon>
                     </span>
                     <span className="text-xs font-medium text-on-surface-variant">{title}</span>
@@ -365,7 +365,7 @@ export function ContactPage() {
                       {detail}
                     </span>
                   </div>
-                  <span className="inline-flex items-center gap-1 text-xs font-medium text-primary">
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-accent">
                     {action}
                     <Icon className="text-[15px]">
                       {title === t.shop || title === t.hours ? 'arrow_downward' : 'arrow_outward'}
@@ -387,7 +387,7 @@ export function ContactPage() {
               </h2>
               <p className="text-sm leading-[21px] text-on-surface-variant">{t.formDescription}</p>
               <p className="flex gap-2 rounded-xl border border-outline-variant bg-surface-low p-4 text-sm leading-[21px] text-on-surface-variant">
-                <Icon className="text-lg text-primary">info</Icon>
+                <Icon className="text-lg text-accent">info</Icon>
                 {t.formNotice}
               </p>
             </div>
@@ -400,20 +400,20 @@ export function ContactPage() {
                 <Field label={t.fullName} error={errors.name}>
                   <input
                     name="name"
-                    className="mt-1 min-h-11 rounded-xl border border-outline-variant bg-control px-3 py-2 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                    className="mt-1 min-h-11 rounded-xl border border-outline-variant bg-control px-3 py-2 text-sm outline-none focus:border-accent focus:ring-1 focus:ring-accent"
                     placeholder={t.namePlaceholder}
                   />
                 </Field>
                 <Field label={t.contactField} error={errors.contact}>
                   <input
                     name="contact"
-                    className="mt-1 min-h-11 rounded-xl border border-outline-variant bg-control px-3 py-2 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                    className="mt-1 min-h-11 rounded-xl border border-outline-variant bg-control px-3 py-2 text-sm outline-none focus:border-accent focus:ring-1 focus:ring-accent"
                     placeholder={t.contactPlaceholder}
                   />
                 </Field>
               </div>
               <Field label={t.inquiryType}>
-                <select className="mt-1 min-h-11 rounded-xl border border-outline-variant bg-control px-3 py-2 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                <select className="mt-1 min-h-11 rounded-xl border border-outline-variant bg-control px-3 py-2 text-sm outline-none focus:border-accent focus:ring-1 focus:ring-accent">
                   <option>{t.generalInquiry}</option>
                   <option>{t.printingServices}</option>
                   <option>{t.graphicDesign}</option>
@@ -425,7 +425,7 @@ export function ContactPage() {
                 <textarea
                   name="message"
                   rows={4}
-                  className="mt-1 rounded-xl border border-outline-variant bg-control px-3 py-2.5 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                  className="mt-1 rounded-xl border border-outline-variant bg-control px-3 py-2.5 text-sm outline-none focus:border-accent focus:ring-1 focus:ring-accent"
                   placeholder={t.messagePlaceholder}
                 />
               </Field>
@@ -470,7 +470,7 @@ export function ContactPage() {
                 <p className="mt-1 text-sm leading-[21px] text-on-surface-variant">{t.address}</p>
               </div>
               <div className="flex aspect-video flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-placeholder-border bg-surface-low p-5 text-center">
-                <span className="grid size-12 place-items-center rounded-full bg-primary-container text-primary">
+                <span className="grid size-12 place-items-center rounded-full bg-primary-container text-accent">
                   <Icon className="text-2xl">map</Icon>
                 </span>
                 <strong className="text-[13px]">{t.mapTitle}</strong>
@@ -539,7 +539,7 @@ export function ContactPage() {
                     onClick={() => setOpenFaq(openFaq === i ? -1 : i)}
                   >
                     <span>{lang === 'am' ? q : a && i === 0 ? 'How can I contact Zuma?' : q}</span>
-                    <Icon className="text-primary">
+                    <Icon className="text-accent">
                       {openFaq === i ? 'expand_less' : 'expand_more'}
                     </Icon>
                   </button>
@@ -558,7 +558,7 @@ export function ContactPage() {
                 <h2 className="text-[26px] font-bold leading-8 md:text-[22px] md:leading-7 lg:text-[32px] lg:leading-[38px]">
                   {t.exploreTitle}
                 </h2>
-                <p className="text-sm leading-[21px] text-primary-95 lg:max-w-[512px] lg:text-base">
+                <p className="text-sm leading-[21px] text-accent-95 lg:max-w-[512px] lg:text-base">
                   {t.exploreDescription}
                 </p>
               </div>
@@ -584,6 +584,8 @@ export function ContactPage() {
     </div>
   )
 }
+
+
 
 
 

@@ -59,24 +59,24 @@ export function SiteFooter({
       >
         <div className={`grid ${variant === 'stitch' ? 'gap-6' : 'gap-8'} md:grid-cols-3`}>
           <div className="flex flex-col gap-3">
-            <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-2">
+            <div className="flex flex-col gap-3">
               <div className="flex min-w-0 flex-col gap-3">
                 {variant === 'stitch' ? <SiteBrand t={t} variant="stitch" /> : <span className="text-lg font-semibold leading-6 text-on-surface">{t.brand} {t.brandSub}</span>}
                 <p className="max-w-xs text-sm leading-5.25 text-on-surface-variant">
                   {t.footerTagline}
                 </p>
               </div>
-              <button
-                className="inline-flex min-h-9 items-center gap-1.5 self-start rounded-full border border-outline-variant bg-surface-elevated px-3 py-1.5 text-xs font-medium leading-4 text-on-surface transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:max-lg:size-9 md:max-lg:justify-center md:max-lg:p-0 lg:self-center"
-                type="button"
-                aria-pressed={isDark}
-                aria-label={themeAriaLabel}
-                onClick={toggleTheme}
-              >
-                <span className="material-symbols-outlined text-base" aria-hidden="true">{isDark ? 'light_mode' : 'dark_mode'}</span>
-                <span className="md:max-lg:hidden">{themeLabel}</span>
-              </button>
             </div>
+            <button
+              className="inline-flex min-h-9 items-center gap-1.5 self-start rounded-full border border-outline-variant bg-surface-elevated px-3 py-1.5 text-xs font-medium leading-4 text-on-surface transition-colors hover:border-accent hover:text-secondary-hover-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              type="button"
+              aria-pressed={isDark}
+              aria-label={themeAriaLabel}
+              onClick={toggleTheme}
+            >
+              <span className="material-symbols-outlined text-base" aria-hidden="true">{isDark ? 'light_mode' : 'dark_mode'}</span>
+              <span>{themeLabel}</span>
+            </button>
           </div>
           <div className="flex flex-col gap-3">
             <h3 className="text-[13px] font-semibold">{variant === 'stitch' ? t.quickLinks : t.quickLinks}</h3>
@@ -86,7 +86,7 @@ export function SiteFooter({
               {footerLinks.map(([label, href], index) => (
                 <li key={href}>
                   <a
-                    className={`text-sm leading-5.25 no-underline transition-colors ${variant === 'stitch' && ((activePage === 'catalog' && index === 1) || (activePage === 'home' && index === 0) || (activePage === 'portfolio' && index === 2) || (activePage === 'about' && index === 3) || (activePage === 'contact' && index === 4)) ? 'text-primary' : 'text-on-surface-variant hover:text-primary'}`}
+                    className={`text-sm leading-5.25 no-underline transition-colors ${variant === 'stitch' && ((activePage === 'catalog' && index === 1) || (activePage === 'home' && index === 0) || (activePage === 'portfolio' && index === 2) || (activePage === 'about' && index === 3) || (activePage === 'contact' && index === 4)) ? 'text-accent' : 'text-on-surface-variant hover:text-secondary-hover-text'}`}
                     href={href}
                   >
                     {label}
@@ -100,7 +100,7 @@ export function SiteFooter({
             <ul className="flex flex-col gap-2">
               <li className="flex items-start gap-2 text-sm leading-normal text-on-surface-variant md:items-center">
                 <span
-                  className={`material-symbols-outlined shrink-0 text-[18px] text-primary ${variant === 'stitch' ? 'mt-1 md:mt-0' : 'mt-1'}`}
+                  className={`material-symbols-outlined shrink-0 text-[18px] text-accent ${variant === 'stitch' ? 'mt-1 md:mt-0' : 'mt-1'}`}
                   aria-hidden="true"
                 >
                   call
@@ -111,7 +111,7 @@ export function SiteFooter({
               </li>
               <li className="flex items-start gap-2 text-sm leading-normal text-on-surface-variant md:items-center">
                 <span
-                  className={`material-symbols-outlined shrink-0 text-[18px] text-primary ${variant === 'stitch' ? 'mt-1 md:mt-0' : 'mt-1'}`}
+                  className={`material-symbols-outlined shrink-0 text-[18px] text-accent ${variant === 'stitch' ? 'mt-1 md:mt-0' : 'mt-1'}`}
                   aria-hidden="true"
                 >
                   chat
@@ -120,7 +120,7 @@ export function SiteFooter({
               </li>
               <li className="flex items-start gap-2 text-sm leading-normal text-on-surface-variant md:items-center">
                 <span
-                  className={`material-symbols-outlined shrink-0 text-[18px] text-primary ${variant === 'stitch' ? 'mt-1 md:mt-0' : 'mt-1'}`}
+                  className={`material-symbols-outlined shrink-0 text-[18px] text-accent ${variant === 'stitch' ? 'mt-1 md:mt-0' : 'mt-1'}`}
                   aria-hidden="true"
                 >
                   location_on
@@ -138,5 +138,7 @@ export function SiteFooter({
     </footer>
   )
 }
+
+
 
 
