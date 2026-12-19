@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { SiteFooter } from '../../components/layout/SiteFooter'
 import { SiteHeader } from '../../components/layout/SiteHeader'
+import { useLanguage } from '../../lib/useLanguage'
 import { categories, categoryCopy, categoryOrder, type CategoryKey } from './category.data'
 import { copy as catalogCopy } from '../catalog/catalog.data'
-import type { Language } from '../catalog/types'
 
 const detailIds: Record<string, string> = {
   'Custom T-Shirt Printing': 'tshirts',
@@ -23,7 +23,7 @@ const detailIds: Record<string, string> = {
 export function CategoryPage() {
   const params = new URLSearchParams(window.location.search)
   const requested = params.get('category') as CategoryKey | null
-  const [lang, setLang] = useState<Language>('en')
+  const [lang, setLang] = useLanguage()
   const [category, setCategory] = useState<CategoryKey>(
     requested && requested in categories ? requested : 'apparel',
   )

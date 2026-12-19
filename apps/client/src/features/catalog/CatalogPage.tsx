@@ -1,12 +1,13 @@
 import { useMemo, useRef, useState } from 'react'
 import { SiteFooter } from '../../components/layout/SiteFooter'
 import { SiteHeader } from '../../components/layout/SiteHeader'
+import { useLanguage } from '../../lib/useLanguage'
 import { CatalogCard } from './CatalogCard'
 import { catalogCategories, catalogCopy, catalogProducts, categoryImage } from './services.data'
-import type { Category, Language } from './types'
+import type { Category } from './types'
 
 export function CatalogPage() {
-  const [lang, setLang] = useState<Language>('en')
+  const [lang, setLang] = useLanguage()
   const [category, setCategory] = useState<Category>('all')
   const [query, setQuery] = useState('')
   const searchRef = useRef<HTMLInputElement>(null)

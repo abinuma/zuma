@@ -1,6 +1,6 @@
-import { useState } from 'react'
 import { SiteFooter } from '../../components/layout/SiteFooter'
 import { SiteHeader } from '../../components/layout/SiteHeader'
+import { useLanguage } from '../../lib/useLanguage'
 import { catalog, copy, detailCopy } from './catalog.data'
 import type { CatalogItem, Language } from './types'
 
@@ -29,7 +29,7 @@ function RelatedCard({ item, lang }: { item: CatalogItem; lang: Language }) {
 }
 
 export function CatalogItemDetailPage() {
-  const [lang, setLang] = useState<Language>('en')
+  const [lang, setLang] = useLanguage()
   const requestedId = new URLSearchParams(window.location.search).get('id') ?? 'tshirts'
   const item = catalog.find((entry) => entry.id === requestedId) ?? catalog[0]
   const detailItem = item.id === 'tshirts'

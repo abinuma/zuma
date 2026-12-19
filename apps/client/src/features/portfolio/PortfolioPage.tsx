@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { SiteFooter } from '../../components/layout/SiteFooter'
 import { SiteHeader } from '../../components/layout/SiteHeader'
+import { useLanguage } from '../../lib/useLanguage'
 import { homeCopy } from '../home/home.data'
 import {
   portfolioCategories,
@@ -8,10 +9,9 @@ import {
   portfolioProjects,
   type PortfolioProject,
 } from './portfolio.data'
-import type { Language } from '../catalog/types'
 
 export function PortfolioPage() {
-  const [lang, setLang] = useState<Language>('en')
+  const [lang, setLang] = useLanguage()
   const [category, setCategory] = useState<'all' | PortfolioProject['category']>('all')
   const [selected, setSelected] = useState<PortfolioProject | null>(null)
   const [imageIndex, setImageIndex] = useState(0)

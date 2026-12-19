@@ -1,8 +1,7 @@
-import { useState } from 'react'
 import { SiteFooter } from '../../components/layout/SiteFooter'
 import { SiteHeader } from '../../components/layout/SiteHeader'
+import { useLanguage } from '../../lib/useLanguage'
 import { homeCopy, serviceImages } from './home.data'
-import type { Language } from '../catalog/types'
 
 const Heading = ({ title, description }: { title: string; description: string }) => (
   <div className="flex max-w-155 flex-col gap-2">
@@ -20,7 +19,7 @@ const Arrow = () => (
 )
 
 export function HomePage() {
-  const [lang, setLang] = useState<Language>('en')
+  const [lang, setLang] = useLanguage()
   const t = homeCopy[lang]
   const points = t.whyCards
   return (

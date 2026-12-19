@@ -1,8 +1,7 @@
-import { useState } from 'react'
 import { SiteFooter } from '../../components/layout/SiteFooter'
 import { SiteHeader } from '../../components/layout/SiteHeader'
+import { useLanguage } from '../../lib/useLanguage'
 import { aboutCopy, capabilities, capabilitiesAm, reasons, reasonsAm, values, valuesAm, valuesDescriptionAm, workItems, workItemsAm } from './about.data'
-import type { Language } from '../catalog/types'
 
 const Heading = ({ title, description }: { title: string; description?: string }) => (
   <div className="flex max-w-prose flex-col gap-2">
@@ -16,7 +15,7 @@ const Container = ({ children, className = '' }: { children: React.ReactNode; cl
 const Section = ({ children, className = '', id }: { children: React.ReactNode; className?: string; id?: string }) => <section className={`border-b border-outline-variant py-9 md:py-12 lg:py-16 ${className}`} id={id}>{children}</section>
 
 export function AboutPage() {
-  const [lang, setLang] = useState<Language>('en')
+  const [lang, setLang] = useLanguage()
   const t = aboutCopy[lang]
   const localized = lang === 'am'
   const localizedValues = localized ? valuesAm : values

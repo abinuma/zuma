@@ -1,6 +1,7 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { SiteFooter } from '../../components/layout/SiteFooter'
 import { SiteHeader } from '../../components/layout/SiteHeader'
+import { useLanguage } from '../../lib/useLanguage'
 import { copy } from '../catalog/catalog.data'
 import type { Language } from '../catalog/types'
 
@@ -239,7 +240,7 @@ const Field = ({
 )
 
 export function ContactPage() {
-  const [lang, setLang] = useState<Language>('en')
+  const [lang, setLang] = useLanguage()
   const [topic, setTopic] = useState(topics.en[0])
   const [openFaq, setOpenFaq] = useState(0)
   const [submitted, setSubmitted] = useState<'ready' | 'error' | null>(null)
