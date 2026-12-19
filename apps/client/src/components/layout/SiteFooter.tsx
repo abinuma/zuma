@@ -52,10 +52,10 @@ export function SiteFooter({
   const themeAriaLabel = isDark ? (amharic ? 'ወደ ብሩህ ሁነታ ቀይር' : 'Switch to light mode') : (amharic ? 'ወደ ጨለማ ሁነታ ቀይር' : 'Switch to dark mode')
   return (
     <footer
-      className={`border-t border-outline-variant bg-surface-low ${variant === 'stitch' ? 'py-9 lg:py-12' : ''}`}
+      className={`border-t border-outline-variant bg-surface-low ${variant === 'stitch' ? 'py-9' : ''}`}
     >
       <div
-        className={variant === 'stitch' ? 'mx-auto flex w-full max-w-300 flex-col gap-6 px-5 2xl:max-w-360 2xl:px-12' : `mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-6 md:w-[calc(100%-48px)] ${homeLayout ? 'md:w-auto md:max-w-300 md:px-5' : ''}`}
+        className={variant === 'stitch' ? 'mx-auto flex max-w-300 flex-col gap-6 px-5 min-[1800px]:max-w-360 min-[1800px]:px-12' : `mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-6 md:w-[calc(100%-48px)] ${homeLayout ? 'md:w-auto md:max-w-300 md:px-5' : ''}`}
       >
         <div className={`grid ${variant === 'stitch' ? 'gap-6' : 'gap-8'} md:grid-cols-3`}>
           <div className="flex flex-col gap-3">

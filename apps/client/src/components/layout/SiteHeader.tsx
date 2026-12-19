@@ -31,7 +31,7 @@ export function SiteHeader({
   const [open, setOpen] = useState(false)
   const isStitch = variant === 'stitch'
   const containerClass = isStitch
-    ? 'mx-auto flex min-h-16 w-full max-w-300 items-center justify-between gap-2 px-5 2xl:max-w-360 2xl:px-12'
+    ? 'mx-auto flex min-h-16 max-w-300 items-center justify-between gap-2 px-5 min-[1800px]:max-w-360 min-[1800px]:px-12'
     : `mx-auto flex min-h-16 w-[calc(100%-40px)] max-w-300 items-center justify-between gap-2 md:w-[calc(100%-48px)] ${homeLayout ? 'md:w-auto md:max-w-300 md:px-5' : ''}`
   return (
     <header className={`site-header sticky top-0 ${isStitch ? 'z-40' : 'z-20'} border-b border-outline-variant bg-header`}>

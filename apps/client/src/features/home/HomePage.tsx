@@ -10,7 +10,9 @@ const Heading = ({ title, description }: { title: string; description: string })
   </div>
 )
 const Icon = ({ name, className = '' }: { name: string; className?: string }) => (
-  <span className={`material-symbols-outlined ${className}`} aria-hidden="true">{name}</span>
+  <span className={`material-symbols-outlined ${className}`} aria-hidden="true">
+    {name}
+  </span>
 )
 const Arrow = () => (
   <span aria-hidden="true" className="text-lg align-[-1px]">
@@ -42,7 +44,8 @@ export function HomePage() {
                   className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-[15px] font-semibold text-on-primary no-underline hover:bg-primary-active md:min-h-12"
                   href="#services"
                 >
-                  {t.explore}<Icon name="arrow_outward" className="hidden text-lg md:inline-block" />
+                  {t.explore}
+                  <Icon name="arrow_outward" className="hidden text-lg md:inline-block" />
                 </a>
                 <a
                   className="inline-flex min-h-11 items-center justify-center rounded-full border border-outline-variant bg-control px-5 py-3 text-[15px] font-semibold text-on-surface no-underline hover:bg-primary-container hover:text-secondary-hover-text hover:border-outline-strong md:min-h-12"
@@ -53,21 +56,35 @@ export function HomePage() {
               </div>
             </div>
             <figure className="m-0 overflow-hidden md:col-span-6 md:rounded-card md:border md:border-outline-variant md:bg-surface-low">
-            <img
-              className="block aspect-16/10 w-full rounded-xl border border-outline-variant object-cover md:aspect-4/3 md:rounded-none md:border-0"
-              src="https://lh3.googleusercontent.com/aida/ALJJyrC2yqjMpv0s6Gop975JZX1Swbjd16aWaOcnMaKSnFlU7gQaMxHLL9IsqFW9SE73NV8HEHsan5V4TV6UX2uTZ_F9LiP2426kLQiAy6vLYKmkGw9YjGU_VEK1jON2nFXWQnUtj5_2MupaubpDR_7yIMfJYUxLL68wBpG7J5_R9Xmcl-aeHTX0x-iMQjYRlPwcox7Jeh06PERcGJEmTFS81fNjN0vSidoRZZQr6yG0EFlI3TefmTdBXFwMcguCep4"
-              alt="Freshly printed brochures, business cards, and color sheets"
-              width="720"
-              height="450"
-              fetchPriority="high"
-            />
-            <figcaption className="hidden items-center justify-between gap-4 border-t border-outline-variant bg-surface px-4 py-3 text-xs leading-4 tracking-[.2px] md:flex"><span>{t.heroCaption}</span><span className="font-ethiopic text-accent">{t.heroCaptionAm}</span></figcaption>
+              <img
+                className="block aspect-16/10 w-full rounded-xl border border-outline-variant object-cover md:aspect-4/3 md:rounded-none md:border-0"
+                src="https://lh3.googleusercontent.com/aida/ALJJyrC2yqjMpv0s6Gop975JZX1Swbjd16aWaOcnMaKSnFlU7gQaMxHLL9IsqFW9SE73NV8HEHsan5V4TV6UX2uTZ_F9LiP2426kLQiAy6vLYKmkGw9YjGU_VEK1jON2nFXWQnUtj5_2MupaubpDR_7yIMfJYUxLL68wBpG7J5_R9Xmcl-aeHTX0x-iMQjYRlPwcox7Jeh06PERcGJEmTFS81fNjN0vSidoRZZQr6yG0EFlI3TefmTdBXFwMcguCep4"
+                alt="Freshly printed brochures, business cards, and color sheets"
+                width="720"
+                height="450"
+                fetchPriority="high"
+              />
+              <figcaption className="hidden items-center justify-between gap-4 border-t border-outline-variant bg-surface px-4 py-3 text-xs leading-4 tracking-[.2px] md:flex">
+                <span>{t.heroCaption}</span>
+                <span className="font-ethiopic text-accent">{t.heroCaptionAm}</span>
+              </figcaption>
             </figure>
           </div>
         </section>
-        <section className="border-t border-outline-variant bg-surface-low py-12 lg:py-16" id="services">
+        <section
+          className="border-t border-outline-variant bg-surface-low py-12 lg:py-16"
+          id="services"
+        >
           <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-8 px-0 md:w-auto md:px-5">
-            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end md:gap-16"><Heading title={t.servicesTitle} description={t.servicesDescription} /><a className="hidden min-h-11 w-fit items-center justify-center gap-2 self-start rounded-full border border-outline-strong bg-surface-elevated px-5 py-2.5 text-[13px] font-semibold leading-4.5 text-secondary-hover-text no-underline hover:bg-primary-container hover:border-outline-strong md:inline-flex" href="/category">{t.viewAll} <Icon name="arrow_forward" className="text-[18px]" /></a></div>
+            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end md:gap-16">
+              <Heading title={t.servicesTitle} description={t.servicesDescription} />
+              <a
+                className="hidden min-h-11 w-fit items-center justify-center gap-2 self-start rounded-full border border-outline-strong bg-surface-elevated px-5 py-2.5 text-[13px] font-semibold leading-4.5 text-secondary-hover-text no-underline hover:bg-primary-container hover:border-outline-strong md:inline-flex"
+                href="/category"
+              >
+                {t.viewAll} <Icon name="arrow_forward" className="text-[18px]" />
+              </a>
+            </div>
             <div className="grid grid-cols-2 items-stretch gap-4 md:grid-cols-3">
               {t.serviceCards.map((card, i) => (
                 <article
@@ -85,7 +102,9 @@ export function HomePage() {
                   <div className="flex flex-col justify-between gap-3 p-4">
                     <div className="flex flex-col gap-1">
                       <h3 className="text-lg font-semibold leading-[1.35]">{card.title}</h3>
-                      <p className="mt-1 text-sm leading-normal text-on-surface-variant">{card.description}</p>
+                      <p className="mt-1 text-sm leading-normal text-on-surface-variant">
+                        {card.description}
+                      </p>
                     </div>
                     <a
                       className="inline-flex items-center gap-1 text-[13px] font-semibold text-accent no-underline"
@@ -105,7 +124,10 @@ export function HomePage() {
             </a>
           </div>
         </section>
-        <section className="border-t border-outline-variant bg-surface py-12 lg:py-16" id="why-zuma">
+        <section
+          className="border-t border-outline-variant bg-surface py-12 lg:py-16"
+          id="why-zuma"
+        >
           <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-8 md:w-[calc(100%-48px)]">
             <Heading title={t.whyTitle} description={t.whyDescription} />
             <div className="grid gap-4 sm:grid-cols-2">
@@ -126,14 +148,38 @@ export function HomePage() {
             </div>
           </div>
         </section>
-        <section className="border-t border-outline-variant bg-surface-low py-12 lg:py-16" id="portfolio">
+        <section
+          className="border-t border-outline-variant bg-surface-low py-12 lg:py-16"
+          id="portfolio"
+        >
           <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-8 px-0 md:w-auto md:px-5">
-            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end md:gap-16"><Heading title={t.portfolioTitle} description={t.portfolioDescription} /><a className="hidden min-h-11 w-fit items-center justify-center gap-2 self-start rounded-full border border-outline-strong bg-surface-elevated px-5 py-2.5 text-[13px] font-semibold text-secondary-hover-text no-underline hover:bg-primary-container hover:border-outline-strong md:inline-flex" href="/portfolio">{t.viewPortfolio} <Icon name="arrow_forward" className="text-[18px]" /></a></div>
+            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end md:gap-16">
+              <Heading title={t.portfolioTitle} description={t.portfolioDescription} />
+              <a
+                className="hidden min-h-11 w-fit items-center justify-center gap-2 self-start rounded-full border border-outline-strong bg-surface-elevated px-5 py-2.5 text-[13px] font-semibold text-secondary-hover-text no-underline hover:bg-primary-container hover:border-outline-strong md:inline-flex"
+                href="/portfolio"
+              >
+                {t.viewPortfolio} <Icon name="arrow_forward" className="text-[18px]" />
+              </a>
+            </div>
             <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
               {t.portfolioTiles.map((tile, index) => (
-                <div className={`flex flex-col gap-2 ${tile.featured ? 'col-span-2' : 'col-span-1'}`} key={tile.label}>
-                  <div className={`flex flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-placeholder-border bg-surface-elevated p-4 text-center text-xs text-on-surface-variant ${index < 2 ? 'h-56' : 'aspect-4/3'}`}>
-                    <div className={tile.featured ? 'grid size-10 place-items-center rounded-full border border-badge-border bg-primary-container' : ''}><Icon name="add_photo_alternate" className="text-[28px] text-accent" /></div>
+                <div
+                  className={`flex flex-col gap-2 ${tile.featured ? 'col-span-2' : 'col-span-1'}`}
+                  key={tile.label}
+                >
+                  <div
+                    className={`flex flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-placeholder-border bg-surface-elevated p-4 text-center text-xs text-on-surface-variant ${index < 2 ? 'h-56' : 'aspect-4/3'}`}
+                  >
+                    <div
+                      className={
+                        tile.featured
+                          ? 'grid size-10 place-items-center rounded-full border border-badge-border bg-primary-container'
+                          : ''
+                      }
+                    >
+                      <Icon name="add_photo_alternate" className="text-[28px] text-accent" />
+                    </div>
                     <span>{tile.placeholder}</span>
                   </div>
                   <strong className="text-[13px] font-semibold leading-[1.35]">{tile.label}</strong>
@@ -159,8 +205,21 @@ export function HomePage() {
               </p>
             </div>
             <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
-              <a className="inline-flex min-h-11 items-center justify-center rounded-full bg-on-primary px-5 py-3 text-[15px] font-semibold text-primary no-underline hover:bg-on-primary-hover" href="#footer-contact">{t.contact}</a>
-              <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-on-primary px-5 py-3 text-[15px] font-semibold text-on-primary no-underline hover:bg-primary-hover" href="#footer-contact"><span className="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>{t.chat}</a>
+              <a
+                className="inline-flex min-h-11 items-center justify-center rounded-full bg-on-primary px-5 py-3 text-[15px] font-semibold text-primary no-underline hover:bg-on-primary-hover"
+                href="#footer-contact"
+              >
+                {t.contact}
+              </a>
+              <a
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-on-primary px-5 py-3 text-[15px] font-semibold text-on-primary no-underline hover:bg-primary-hover"
+                href="#footer-contact"
+              >
+                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                  chat
+                </span>
+                {t.chat}
+              </a>
             </div>
           </div>
         </section>
@@ -171,13 +230,3 @@ export function HomePage() {
     </div>
   )
 }
-
-
-
-
-
-
-
-
-
-
