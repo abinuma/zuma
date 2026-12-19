@@ -1,32 +1,34 @@
-import type { CatalogItem, Copy, Language } from './types'
+import type { CatalogCategory, ServiceProduct } from './services.data'
+import type { Language } from './types'
 
-export function CatalogCard({ item, lang, t }: { item: CatalogItem; lang: Language; t: Copy }) {
+const detailIds: Record<string, string> = {
+  'custom-tshirts': 'tshirts',
+  'business-cards': 'cards',
+  flyers: 'flyers',
+  brochures: 'brochures',
+  banners: 'banners',
+  posters: 'posters',
+  'mesh-printing': 'mesh',
+  'custom-stickers': 'stickers',
+  'product-labels': 'stickers',
+  certificates: 'certificates',
+  'invitation-cards': 'invitations',
+  'invitation-papers': 'invitations',
+}
+
+export function CatalogCard({ item, category, lang, image, viewDetails }: { item: ServiceProduct; category: CatalogCategory; lang: Language; image: string; viewDetails: string }) {
+  const href = detailIds[item.id] ? `/catalog/item?id=${detailIds[item.id]}` : '#contact'
   return (
-    <article className="flex min-h-88 flex-col overflow-hidden rounded-xl border border-outline-variant bg-white transition-shadow hover:shadow-md">
-      <div
-        className="flex aspect-4/3 items-center justify-center bg-primary-container p-6"
-        aria-label={`${item.title[lang]} visual placeholder`}
-      >
-        <div
-          className="flex size-24 items-center justify-center rounded-2xl border border-[#b7d8b7] bg-white text-5xl font-semibold text-primary shadow-sm"
-          aria-hidden="true"
-        >
-          {item.icon}
+    <article className="grid h-full grid-cols-[104px_1fr] overflow-hidden rounded-xl border border-outline-variant bg-white sm:grid-cols-1">
+      <img className="h-full min-h-28 w-full object-cover sm:h-44" src={image} alt={item[lang].name} loading="lazy" width="420" height="280" />
+      <div className="flex flex-col justify-between gap-2 p-4">
+        <div className="flex flex-col gap-1">
+          <span className={`text-xs font-medium text-primary ${lang === 'am' ? 'font-ethiopic' : ''}`}>{category[lang].name}</span>
+          <h3 className={`text-lg font-semibold leading-6 ${lang === 'am' ? 'font-ethiopic' : ''}`}>{item[lang].name}</h3>
+          <p className={`text-sm leading-[21px] text-on-surface-variant ${lang === 'am' ? 'font-ethiopic' : ''}`}>{item[lang].desc}</p>
         </div>
-      </div>
-      <div className="flex flex-1 flex-col gap-4 p-5">
-        <div>
-          <h3 className="text-lg font-semibold leading-[1.35]">{item.title[lang]}</h3>
-          <p className="mt-1.5 text-sm leading-normal text-on-surface-variant">{item.description[lang]}</p>
-        </div>
-        <a
-          className="mt-auto inline-flex min-h-10 items-center text-[13px] font-semibold text-primary no-underline hover:text-on-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          href={`/catalog/item?id=${item.id}`}
-        >
-          {t.learnMore}{' '}
-          <span className="ml-1 text-lg" aria-hidden="true">
-            →
-          </span>
+        <a className={`inline-flex min-h-10 items-center gap-1 text-[13px] font-semibold text-primary no-underline hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${lang === 'am' ? 'font-ethiopic' : ''}`} href={href}>
+          {viewDetails}<span className="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
         </a>
       </div>
     </article>
