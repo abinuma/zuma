@@ -30,10 +30,10 @@ export function SiteBrand({
         </span>
       )}
       <span>
-        <strong className="block text-[15px] font-semibold leading-none">
+        <strong className="block text-[15px] font-semibold leading-5">
           {t.brand}
         </strong>
-        <small className="block text-xs leading-tight text-on-surface-variant">
+        <small className="block text-xs leading-4 text-on-surface-variant">
           {variant === 'stitch' ? (t.brand === 'ዙማ' ? 'ማተሚያ ቤት' : 'Printing House') : t.brandSub}
         </small>
       </span>

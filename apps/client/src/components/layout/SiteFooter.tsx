@@ -47,7 +47,7 @@ export function SiteFooter({
   const footerLinks = variant === 'stitch' ? stitchLinks(t) : links(t)
   return (
     <footer
-      className={`border-t border-outline-variant ${variant === 'stitch' ? 'bg-surface-low lg:py-12' : 'bg-white'} py-9 ${homeLayout ? 'md:bg-surface-low' : ''}`}
+      className={`border-t border-outline-variant ${variant === 'stitch' ? 'bg-surface-low py-9 lg:py-12' : 'bg-white'} ${homeLayout ? 'md:bg-surface-low' : ''}`}
     >
       <div
         className={variant === 'stitch' ? 'mx-auto flex w-full max-w-300 flex-col gap-6 px-5 2xl:max-w-360 2xl:px-12' : `mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-6 md:w-[calc(100%-48px)] ${homeLayout ? 'md:w-auto md:max-w-300 md:px-5' : ''}`}
@@ -60,7 +60,7 @@ export function SiteFooter({
             </p>
           </div>
           <div className="flex flex-col gap-3">
-            <h3 className="text-[13px] font-semibold">{variant === 'stitch' ? 'Quick Links' : t.quickLinks}</h3>
+            <h3 className="text-[13px] font-semibold">{variant === 'stitch' ? t.quickLinks : t.quickLinks}</h3>
             <ul
               className={`${variant === 'stitch' ? 'grid grid-cols-2 gap-1 md:grid-cols-1' : 'grid grid-flow-col grid-rows-3 gap-x-6 gap-y-1'}`}
             >
@@ -79,7 +79,7 @@ export function SiteFooter({
           <div className="flex flex-col gap-3">
             <h3 className="text-[13px] font-semibold">{variant === 'stitch' ? 'Contact' : t.contact}</h3>
             <ul className="flex flex-col gap-2">
-              <li className="flex items-start gap-2 text-sm leading-normal text-on-surface-variant">
+              <li className="flex items-start gap-2 text-sm leading-normal text-on-surface-variant md:items-center">
                 <span
                   className={`material-symbols-outlined shrink-0 text-[18px] text-primary ${variant === 'stitch' ? 'mt-1 md:mt-0' : 'mt-1'}`}
                   aria-hidden="true"
@@ -90,7 +90,7 @@ export function SiteFooter({
                   {variant === 'stitch' ? '+251 9X XXX XXXX (Placeholder)' : '+251 967543425'}
                 </span>
               </li>
-              <li className="flex items-start gap-2 text-sm leading-normal text-on-surface-variant">
+              <li className="flex items-start gap-2 text-sm leading-normal text-on-surface-variant md:items-center">
                 <span
                   className={`material-symbols-outlined shrink-0 text-[18px] text-primary ${variant === 'stitch' ? 'mt-1 md:mt-0' : 'mt-1'}`}
                   aria-hidden="true"
@@ -99,7 +99,7 @@ export function SiteFooter({
                 </span>
                 <span>{variant === 'stitch' ? 'WhatsApp (Number pending verification)' : '0998786534'}</span>
               </li>
-              <li className="flex items-start gap-2 text-sm leading-normal text-on-surface-variant">
+              <li className="flex items-start gap-2 text-sm leading-normal text-on-surface-variant md:items-center">
                 <span
                   className={`material-symbols-outlined shrink-0 text-[18px] text-primary ${variant === 'stitch' ? 'mt-1 md:mt-0' : 'mt-1'}`}
                   aria-hidden="true"

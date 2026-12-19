@@ -29,34 +29,29 @@ export function CategoryPage() {
   )
   const selected = categories[category]
   const t = categoryCopy[lang]
-  const shell = catalogCopy[lang]
+  const shell = { ...catalogCopy[lang], headerCta: lang === 'en' ? 'Contact Us' : 'ያግኙን' }
   const language = lang === 'am' ? 'amharic ' : ''
 
   return (
-    <div className={`${language}min-w-80 overflow-x-hidden bg-white text-on-surface`}>
+    <div className={`${language}min-w-80 overflow-x-clip bg-surface text-on-surface`}>
       <SiteHeader lang={lang} setLang={setLang} t={shell} page="catalog" variant="stitch" />
       <main>
         <nav
           aria-label="Category navigation"
           className="border-b border-outline-variant bg-surface-low py-3"
         >
-          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 2xl:max-w-350 flex-col gap-2 md:w-[calc(100%-48px)]">
-            <div className="flex items-center justify-between gap-2">
-              <ol className="flex flex-wrap items-center gap-1 text-xs font-medium text-on-surface-variant">
-                <li><a className="hover:text-primary" href="/">{shell.home}</a></li><li aria-hidden="true">/</li>
-                <li><a className="hover:text-primary" href="/catalog">{shell.services}</a></li><li aria-hidden="true">/</li>
-                <li className={lang === 'am' ? 'font-ethiopic text-primary' : 'text-primary'}>{selected.name[lang]}</li>
-              </ol>
-              <a className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-primary no-underline hover:text-primary-hover" href="/catalog"><span className="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span>{t.back}</a>
+          <div className="mx-auto flex w-full max-w-300 flex-col gap-2 px-5 2xl:max-w-360 2xl:px-12">
+            <div className="flex items-center justify-end gap-2">
+              <a className="inline-flex shrink-0 items-center gap-1 text-xs font-medium leading-4 tracking-[0.2px] text-primary no-underline hover:text-primary-hover" href="/catalog"><span className="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span>{t.back}</a>
             </div>
             <div
-              className="no-scrollbar flex gap-1 overflow-x-auto pb-1"
+              className="no-scrollbar flex gap-1 overflow-x-auto pb-1 md:flex-wrap md:overflow-visible"
               role="tablist"
               aria-label="Switch service category"
             >
               {categoryOrder.map((key) => (
                 <button
-                  className={`min-h-9 shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${lang === 'am' ? 'font-ethiopic' : ''} ${category === key ? 'bg-primary text-white' : 'border border-outline-variant bg-white text-on-surface-variant hover:text-primary'}`}
+                  className={`min-h-9 shrink-0 rounded-full px-3 py-1.5 text-xs font-medium leading-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${lang === 'am' ? 'font-ethiopic' : ''} ${category === key ? 'bg-primary text-white' : 'border border-outline-variant bg-surface text-on-surface-variant hover:text-primary'}`}
                   key={key}
                   type="button"
                   role="tab"
@@ -69,16 +64,16 @@ export function CategoryPage() {
             </div>
           </div>
         </nav>
-        <section className="border-b border-outline-variant bg-white py-6 md:py-12">
-          <div className="mx-auto grid w-[calc(100%-40px)] max-w-300 2xl:max-w-350 items-center gap-5 md:w-[calc(100%-48px)] md:grid-cols-2 md:gap-6">
+        <section className="border-b border-outline-variant bg-surface py-6 md:py-12">
+          <div className="mx-auto grid w-full max-w-300 items-center gap-5 px-5 md:grid-cols-2 lg:gap-6 2xl:max-w-360 2xl:px-12">
             <div className="flex flex-col gap-4">
-              <span className="inline-flex self-start items-center rounded-full bg-primary-container px-3 py-1.5 text-xs font-semibold text-on-primary-container">
-                <span className="material-symbols-outlined text-base text-primary" aria-hidden="true">category</span><span className="ml-2">{t.badge}</span>
+              <span className="inline-flex self-start items-center gap-2 rounded-full bg-primary-container px-3 py-1.5 text-xs font-medium leading-4 tracking-[0.2px] text-on-primary-container">
+                <span className="material-symbols-outlined text-base text-primary" aria-hidden="true">category</span><span>{t.badge}</span>
               </span>
-              <h1 className="text-[clamp(32px,8vw,44px)] font-bold leading-[1.14] tracking-[-.04em]">
+              <h1 className="text-balance text-[32px] font-bold leading-9.5 tracking-[-0.5px] md:text-[44px] md:leading-12.5 md:tracking-[-0.75px]">
                 {selected.name[lang]}
               </h1>
-              <p className="max-w-prose text-base leading-6 text-on-surface-variant">
+              <p className="max-w-prose text-pretty text-base leading-6 text-on-surface-variant">
                 {selected.description[lang]}
               </p>
             </div>
@@ -92,41 +87,41 @@ export function CategoryPage() {
             />
           </div>
         </section>
-        <section className="bg-surface-low py-9 md:py-16">
-          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 2xl:max-w-350 flex-col gap-5 md:w-[calc(100%-48px)] md:gap-6">
+        <section className="bg-surface-low py-9 md:py-12 lg:py-16">
+          <div className="mx-auto flex w-full max-w-300 flex-col gap-5 px-5 2xl:max-w-360 2xl:px-12">
             <div>
-              <h2 className="text-[clamp(26px,6vw,32px)] font-bold leading-tight tracking-[-.03em]">
+              <h2 className="text-balance text-[26px] font-bold leading-8 tracking-[-0.25px] md:text-[32px] md:leading-9.5 md:tracking-[-0.4px]">
                 {t.products}
               </h2>
-              <p className="mt-1 text-sm text-on-surface-variant">
+              <p className="mt-1 text-sm leading-5.25 text-on-surface-variant">
                 {lang === 'en'
                   ? `${selected.products.length} services available in ${selected.name.en}`
                   : `በዚህ ዘርፍ ${selected.products.length} አገልግሎቶች አሉ`}
               </p>
             </div>
-            <div className="grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+            <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 md:grid-cols-3 lg:gap-5">
               {selected.products.map((item) => (
                 <article
-                  className="grid h-full grid-cols-[108px_1fr] overflow-hidden rounded-xl border border-outline-variant bg-white sm:grid-cols-1"
+                  className="flex h-full flex-row overflow-hidden rounded-xl border border-outline-variant bg-surface sm:flex-col"
                   key={item.name.en}
                 >
                   <img
-                    className="h-full min-h-28 w-full object-cover sm:h-44"
+                    className="h-full min-h-28 w-27 shrink-0 object-cover sm:h-44 sm:w-full lg:h-48"
                     src={item.image}
                     alt={item.name[lang]}
                     loading="lazy"
                     width="420"
                     height="280"
                   />
-                  <div className="flex flex-col justify-between gap-2 p-4">
+                  <div className="flex flex-1 flex-col justify-between gap-2 p-4">
                     <div>
                       <h3 className="text-lg font-semibold leading-6">{item.name[lang]}</h3>
-                      <p className="mt-1 text-sm leading-[21px] text-on-surface-variant">
+                      <p className="mt-1 text-sm leading-5.25 text-on-surface-variant">
                         {item.description[lang]}
                       </p>
                     </div>
                     <a
-                      className="inline-flex min-h-9 items-center gap-1 text-[13px] font-semibold text-primary no-underline hover:text-primary-hover"
+                      className="inline-flex items-center gap-1 text-[13px] font-semibold leading-4.5 tracking-[0.1px] text-primary no-underline hover:text-primary-hover"
                       href={detailIds[item.name.en] ? `/catalog/item?id=${detailIds[item.name.en]}` : '#contact'}
                     >
                       {t.view} <span className="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
@@ -137,24 +132,24 @@ export function CategoryPage() {
             </div>
           </div>
         </section>
-        <section className="border-t border-outline-variant bg-white py-9 md:py-16" id="contact">
-          <div className="mx-auto w-[calc(100%-40px)] max-w-300 2xl:max-w-350 md:w-[calc(100%-48px)]">
-            <div className="flex flex-col gap-6 rounded-2xl bg-primary p-6 text-white md:flex-row md:items-center md:justify-between md:p-12">
-              <div className="max-w-prose">
-                <h2 className="text-[clamp(26px,6vw,32px)] font-bold leading-tight tracking-[-.03em]">
+        <section className="border-t border-outline-variant bg-surface py-9 md:py-12 lg:py-16" id="contact">
+          <div className="mx-auto w-full max-w-300 px-5 2xl:max-w-360 2xl:px-12">
+            <div className="flex flex-col gap-5 rounded-2xl bg-primary p-6 text-white md:flex-row md:items-center md:justify-between md:p-9 lg:p-12">
+              <div className="max-w-prose md:max-w-md lg:max-w-lg">
+                <h2 className="text-balance text-[26px] font-bold leading-8 tracking-[-0.25px] md:text-[22px] md:font-semibold md:leading-7 md:tracking-[-0.2px] lg:text-[32px] lg:font-bold lg:leading-9.5 lg:tracking-[-0.4px]">
                   {t.cta}
                 </h2>
-                <p className="mt-2 text-base leading-6 text-primary-95">{t.ctaDescription}</p>
+                <p className="mt-2 text-base leading-6 text-primary-95 md:text-sm md:leading-5.25 lg:text-base lg:leading-6">{t.ctaDescription}</p>
               </div>
               <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
                 <a
-                  className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-5 py-3 text-[15px] font-semibold text-primary no-underline hover:bg-primary-container"
+                  className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full bg-surface px-5 py-3 text-[15px] font-semibold leading-5 text-primary no-underline hover:bg-primary-container"
                   href="#footer-contact"
                 >
                   {t.contact}
                 </a>
                 <a
-                  className="inline-flex min-h-12 items-center justify-center rounded-full border border-white px-5 py-3 text-sm font-semibold text-white no-underline hover:bg-primary-active"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white px-5 py-3 text-[15px] font-semibold leading-5 text-white no-underline hover:bg-primary-hover"
                   href="#footer-contact"
                 >
                   <span className="material-symbols-outlined text-lg" aria-hidden="true">chat</span><span>{t.whatsapp}</span>

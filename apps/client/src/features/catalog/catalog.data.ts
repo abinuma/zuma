@@ -81,7 +81,6 @@ export const detailCopy: Record<Language, CatalogDetailCopy> = {
       'Whether you need business printing, promotional materials, or a custom design, Zuma is ready to help.',
     ctaContact: 'Contact Us',
     ctaWhatsApp: 'Chat on WhatsApp',
-    breadcrumbCategory: 'Apparel Printing',
   },
   am: {
     allServices: 'ሁሉንም አገልግሎቶች',
@@ -96,7 +95,6 @@ export const detailCopy: Record<Language, CatalogDetailCopy> = {
     ctaDescription: 'የንግድ ህትመት፣ የማስታወቂያ ቁሳቁሶች ወይም ልዩ ዲዛይን ቢፈልጉ ዙማ ሊረዳዎት ዝግጁ ነው።',
     ctaContact: 'ያግኙን',
     ctaWhatsApp: 'በዋትስአፕ ያውሩን',
-    breadcrumbCategory: 'የልብስ ህትመት',
   },
 }
 

@@ -52,5 +52,4 @@ export type CatalogDetailCopy = {
   ctaDescription: string
   ctaContact: string
   ctaWhatsApp: string
-  breadcrumbCategory: string
 }
