@@ -50,7 +50,7 @@ export function SiteHeader({
         </nav>
         <div className="flex items-center gap-2">
           <div
-            className="inline-flex rounded-full border border-outline-variant bg-surface-low p-1"
+            className="hidden rounded-full border border-outline-variant bg-surface-low p-1 md:inline-flex"
             role="group"
             aria-label="Language selector"
           >
@@ -58,7 +58,7 @@ export function SiteHeader({
               className={`rounded-full border-0 px-2 py-1 text-xs font-medium ${lang === 'en' ? 'bg-primary text-white' : 'bg-transparent text-on-surface-variant hover:text-on-surface'}`}
               type="button"
               aria-pressed={lang === 'en'}
-              onClick={() => { document.documentElement.lang = 'en'; setLang('en') }}
+              onClick={() => setLang('en')}
             >
               EN
             </button>
@@ -66,7 +66,7 @@ export function SiteHeader({
               className={`rounded-full border-0 px-2 py-1 text-xs font-medium ${lang === 'am' ? 'bg-primary text-white' : 'bg-transparent text-on-surface-variant hover:text-on-surface'}`}
               type="button"
               aria-pressed={lang === 'am'}
-              onClick={() => { document.documentElement.lang = 'am'; setLang('am') }}
+              onClick={() => setLang('am')}
             >
               አማ
             </button>
@@ -83,21 +83,44 @@ export function SiteHeader({
         </div>
       </div>
       {open && (
-        <nav
-          className="flex flex-col gap-1 border-t border-outline-variant px-5 py-4 md:hidden"
-          aria-label="Mobile navigation"
-        >
-          {links(t).map(([label, href], index) => (
-            <a
-              className={`flex min-h-11 items-center ${variant === 'stitch' ? 'rounded-xl' : 'rounded-lg'} px-3 text-[15px] font-semibold no-underline ${index === (page === 'home' ? 0 : page === 'portfolio' ? 2 : page === 'about' ? 3 : page === 'contact' ? 4 : 1) ? 'bg-primary-container text-primary' : 'text-on-surface hover:bg-surface-low'}`}
-              href={href}
-              key={href}
-              onClick={() => setOpen(false)}
+        <div className="border-t border-outline-variant px-5 py-4 md:hidden">
+          <div className="mb-4 border-b border-outline-variant pb-4">
+            <div
+              className="flex w-full rounded-full border border-outline-variant bg-surface-low p-1"
+              role="group"
+              aria-label="Language"
             >
-              {label}
-            </a>
-          ))}
-        </nav>
+              <button
+                className={`min-h-11 flex-1 rounded-full border-0 px-3 text-[13px] font-semibold leading-[18px] tracking-[.1px] ${lang === 'en' ? 'bg-primary text-white' : 'bg-transparent text-on-surface-variant hover:text-on-surface'}`}
+                type="button"
+                aria-pressed={lang === 'en'}
+                onClick={() => setLang('en')}
+              >
+                English
+              </button>
+              <button
+                className={`min-h-11 flex-1 rounded-full border-0 px-3 text-[13px] font-semibold leading-[18px] tracking-[.1px] font-ethiopic ${lang === 'am' ? 'bg-primary text-white' : 'bg-transparent text-on-surface-variant hover:text-on-surface'}`}
+                type="button"
+                aria-pressed={lang === 'am'}
+                onClick={() => setLang('am')}
+              >
+                አማርኛ
+              </button>
+            </div>
+          </div>
+          <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
+            {links(t).map(([label, href], index) => (
+              <a
+                className={`flex min-h-11 items-center ${variant === 'stitch' ? 'rounded-xl' : 'rounded-lg'} px-3 text-[15px] font-semibold no-underline ${index === (page === 'home' ? 0 : page === 'portfolio' ? 2 : page === 'about' ? 3 : page === 'contact' ? 4 : 1) ? 'bg-primary-container text-primary' : 'text-on-surface hover:bg-surface-low'}`}
+                href={href}
+                key={href}
+                onClick={() => setOpen(false)}
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
+        </div>
       )}
     </header>
   )
