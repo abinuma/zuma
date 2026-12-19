@@ -60,7 +60,7 @@ export function SiteFooter({
             </p>
           </div>
           <div className="flex flex-col gap-3">
-            <h3 className="text-[13px] font-semibold">{t.quickLinks}</h3>
+            <h3 className="text-[13px] font-semibold">{variant === 'stitch' ? 'Quick Links' : t.quickLinks}</h3>
             <ul
               className={`${variant === 'stitch' ? 'grid grid-cols-2 gap-1 md:grid-cols-1' : 'grid grid-flow-col grid-rows-3 gap-x-6 gap-y-1'}`}
             >
@@ -77,7 +77,7 @@ export function SiteFooter({
             </ul>
           </div>
           <div className="flex flex-col gap-3">
-            <h3 className="text-[13px] font-semibold">{t.contact}</h3>
+            <h3 className="text-[13px] font-semibold">{variant === 'stitch' ? 'Contact' : t.contact}</h3>
             <ul className="flex flex-col gap-2">
               <li className="flex items-start gap-2 text-sm leading-normal text-on-surface-variant">
                 <span
@@ -87,7 +87,7 @@ export function SiteFooter({
                   call
                 </span>
                 <span className={variant === 'stitch' ? 'font-mono text-[13px]' : ''}>
-                  +251 967543425
+                  {variant === 'stitch' ? '+251 9X XXX XXXX (Placeholder)' : '+251 967543425'}
                 </span>
               </li>
               <li className="flex items-start gap-2 text-sm leading-normal text-on-surface-variant">
@@ -97,7 +97,7 @@ export function SiteFooter({
                 >
                   chat
                 </span>
-                <span>0998786534</span>
+                <span>{variant === 'stitch' ? 'WhatsApp (Number pending verification)' : '0998786534'}</span>
               </li>
               <li className="flex items-start gap-2 text-sm leading-normal text-on-surface-variant">
                 <span
@@ -106,13 +106,13 @@ export function SiteFooter({
                 >
                   location_on
                 </span>
-                <span>Addis Ababa, Ethiopia</span>
+                <span>{variant === 'stitch' ? 'Addis Ababa, Ethiopia (Location to be confirmed)' : 'Addis Ababa, Ethiopia'}</span>
               </li>
             </ul>
           </div>
         </div>
         <div className="flex flex-col gap-2 border-t border-outline-variant pt-4 text-xs text-on-surface-variant sm:flex-row sm:items-center sm:justify-between">
-          <span>© 2026 Zuma Printing and Advertising. All rights reserved.</span>
+          <span>© 2026 {variant === 'stitch' ? 'Zuma Printing House' : 'Zuma Printing and Advertising'}. All rights reserved.</span>
           <span>ዙማ ማተሚያ እና የማስታወቂያ ሥራዎች</span>
         </div>
       </div>

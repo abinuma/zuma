@@ -31,7 +31,7 @@ export function SiteHeader({
   const [open, setOpen] = useState(false)
   const isStitch = variant === 'stitch'
   const containerClass = isStitch
-    ? 'mx-auto flex min-h-16 w-full max-w-[1200px] items-center justify-between gap-2 px-5 2xl:max-w-[1440px] 2xl:px-12'
+    ? 'mx-auto flex min-h-16 w-full max-w-300 items-center justify-between gap-2 px-5 2xl:max-w-360 2xl:px-12'
     : `mx-auto flex min-h-16 w-[calc(100%-40px)] max-w-300 items-center justify-between gap-2 md:w-[calc(100%-48px)] ${homeLayout ? 'md:w-auto md:max-w-300 md:px-5' : ''}`
   return (
     <header className={`sticky top-0 ${isStitch ? 'z-40 bg-white' : 'z-20 bg-white/95 backdrop-blur'} border-b border-outline-variant`}>
@@ -58,7 +58,7 @@ export function SiteHeader({
               className={`rounded-full border-0 px-2 py-1 text-xs font-medium ${lang === 'en' ? 'bg-primary text-white' : 'bg-transparent text-on-surface-variant'}`}
               type="button"
               aria-pressed={lang === 'en'}
-              onClick={() => setLang('en')}
+              onClick={() => { document.documentElement.lang = 'en'; setLang('en') }}
             >
               EN
             </button>
@@ -66,14 +66,14 @@ export function SiteHeader({
               className={`rounded-full border-0 px-2 py-1 text-xs font-medium ${lang === 'am' ? 'bg-primary text-white' : 'bg-transparent text-on-surface-variant'}`}
               type="button"
               aria-pressed={lang === 'am'}
-              onClick={() => setLang('am')}
+              onClick={() => { document.documentElement.lang = 'am'; setLang('am') }}
             >
               አማ
             </button>
           </div>
           <a
             className={`min-h-10 items-center justify-center gap-2 bg-primary px-3 py-2 text-[13px] font-semibold text-white no-underline hover:bg-primary-hover ${isStitch ? 'inline-flex rounded-full lg:px-4' : 'hidden sm:inline-flex'} ${homeLayout ? 'rounded-lg md:rounded-full' : !isStitch ? 'rounded-lg' : ''}`}
-            href={isStitch ? '/contact' : '#contact'}
+            href={isStitch ? '#whatsapp-section' : '#contact'}
           >
             {(isStitch || homeLayout) && <span className="material-symbols-outlined text-base" aria-hidden="true">chat</span>}
             <span className={isStitch ? 'hidden sm:inline' : ''}>{isStitch ? (t.headerCta ?? t.contact) : t.contact}</span>
