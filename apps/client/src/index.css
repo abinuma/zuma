@@ -1,23 +1,91 @@
 @import 'tailwindcss';
 
-@theme {
-  --color-primary: #056408;
-  --color-primary-hover: #005303;
-  --color-primary-active: #003a02;
-  --color-primary-container: #ebf5eb;
-  --color-on-primary-container: #003a02;
-  --color-primary-95: #caffba;
-  --color-surface: #ffffff;
-  --color-surface-low: #f7f8f7;
-  --color-surface-container: #f0f2f0;
-  --color-on-surface: #141814;
-  --color-on-surface-variant: #4a524a;
-  --color-outline-variant: #dfe4df;
+@theme inline {
+  --color-primary: var(--zuma-primary);
+  --color-primary-hover: var(--zuma-primary-hover);
+  --color-primary-active: var(--zuma-primary-active);
+  --color-primary-container: var(--zuma-primary-container);
+  --color-on-primary-container: var(--zuma-on-primary-container);
+  --color-primary-95: var(--zuma-primary-95);
+  --color-surface: var(--zuma-surface);
+  --color-surface-low: var(--zuma-surface-low);
+  --color-surface-container: var(--zuma-surface-container);
+  --color-surface-elevated: var(--zuma-surface-elevated);
+  --color-control: var(--zuma-control);
+  --color-control-hover: var(--zuma-control-hover);
+  --color-header: var(--zuma-header);
+  --color-on-surface: var(--zuma-on-surface);
+  --color-on-surface-variant: var(--zuma-on-surface-variant);
+  --color-on-primary: var(--zuma-on-primary);
+  --color-on-primary-hover: var(--zuma-on-primary-hover);
+  --color-secondary-hover-text: var(--zuma-secondary-hover-text);
+  --color-accent: var(--zuma-accent);
+  --color-outline-variant: var(--zuma-outline-variant);
+  --color-outline-strong: var(--zuma-outline-strong);
+  --color-placeholder-border: var(--zuma-placeholder-border);
+  --color-cta-border: var(--zuma-cta-border);
+  --color-error: var(--zuma-error);
   --font-ethiopic: 'Noto Sans Ethiopic', 'Instrument Sans', sans-serif;
   --font-mono: 'Spline Sans Mono', ui-monospace, monospace;
   --radius-card: 1rem;
   --radius-button: 9999px;
 }
+
+:root {
+  --zuma-primary: #056408;
+  --zuma-primary-hover: #005303;
+  --zuma-primary-active: #003a02;
+  --zuma-primary-container: #ebf5eb;
+  --zuma-on-primary-container: #003a02;
+  --zuma-primary-95: #caffba;
+  --zuma-surface: #ffffff;
+  --zuma-surface-low: #f7f8f7;
+  --zuma-surface-container: #f0f2f0;
+  --zuma-surface-elevated: #ffffff;
+  --zuma-control: #f7f8f7;
+  --zuma-control-hover: #f0f2f0;
+  --zuma-header: #ffffff;
+  --zuma-on-surface: #141814;
+  --zuma-on-surface-variant: #4a524a;
+  --zuma-on-primary: #ffffff;
+  --zuma-on-primary-hover: #ebf5eb;
+  --zuma-secondary-hover-text: #056408;
+  --zuma-accent: #056408;
+  --zuma-outline-variant: #dfe4df;
+  --zuma-outline-strong: #dfe4df;
+  --zuma-placeholder-border: #dfe4df;
+  --zuma-cta-border: #056408;
+  --zuma-error: #ba1a1a;
+  font-family: 'Instrument Sans', 'Noto Sans Ethiopic', ui-sans-serif, system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+.dark {
+  --zuma-primary-hover: #087d0b;
+  --zuma-primary-active: #044d06;
+  --zuma-primary-container: #132914;
+  --zuma-on-primary-container: #9ff88d;
+  --zuma-primary-95: #9ff88d;
+  --zuma-surface: #0b0f0b;
+  --zuma-surface-low: #121812;
+  --zuma-surface-container: #1e291e;
+  --zuma-surface-elevated: #182018;
+  --zuma-control: #161e16;
+  --zuma-control-hover: #1e291e;
+  --zuma-header: rgba(11, 15, 11, 0.95);
+  --zuma-on-surface: #f2f6f2;
+  --zuma-on-surface-variant: #a7b5a7;
+  --zuma-on-primary-hover: #132914;
+  --zuma-secondary-hover-text: #9ff88d;
+  --zuma-accent: #6ce068;
+  --zuma-outline-variant: #253125;
+  --zuma-outline-strong: #2e5e30;
+  --zuma-placeholder-border: #344634;
+  --zuma-cta-border: #1a801d;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 .amharic {
   font-family: 'Noto Sans Ethiopic', 'Instrument Sans', sans-serif;
@@ -33,22 +101,37 @@
   vertical-align: middle;
 }
 
-:root {
-  font-family: 'Instrument Sans', 'Noto Sans Ethiopic', ui-sans-serif, system-ui, sans-serif;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-}
 html {
   scroll-behavior: smooth;
 }
+
 body {
   margin: 0;
   min-width: 320px;
+  background: var(--zuma-surface);
+  color: var(--zuma-on-surface);
+}
+
+.site-header {
+  backdrop-filter: none;
+}
+
+.dark .site-header {
+  backdrop-filter: blur(12px);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline-color: var(--zuma-accent);
 }
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;

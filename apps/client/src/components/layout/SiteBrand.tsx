@@ -25,7 +25,7 @@ export function SiteBrand({
           height="40"
         />
       ) : (
-        <span className="grid size-10 place-items-center rounded-full border border-outline-variant bg-primary text-[22px] font-bold text-white">
+        <span className="grid size-10 place-items-center rounded-full border border-outline-variant bg-primary text-[22px] font-bold text-on-primary">
           Z
         </span>
       )}
@@ -40,3 +40,5 @@ export function SiteBrand({
     </a>
   )
 }
+
+

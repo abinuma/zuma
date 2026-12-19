@@ -24,7 +24,7 @@ export function HomePage() {
   const points = t.whyCards
   return (
     <div
-      className={`${lang === 'am' ? 'amharic ' : ''}min-w-80 overflow-x-hidden bg-white text-on-surface`}
+      className={`${lang === 'am' ? 'amharic ' : ''}min-w-80 overflow-x-hidden bg-surface text-on-surface`}
     >
       <SiteHeader lang={lang} setLang={setLang} t={t} page="home" homeLayout />
       <main>
@@ -42,13 +42,13 @@ export function HomePage() {
               </p>
               <div className="flex flex-col gap-2 pt-1 sm:flex-row">
                 <a
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-[15px] font-semibold text-white no-underline hover:bg-primary-active md:min-h-12"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-[15px] font-semibold text-on-primary no-underline hover:bg-primary-active md:min-h-12"
                   href="#services"
                 >
                   {t.explore}<Icon name="arrow_outward" className="hidden text-lg md:inline-block" />
                 </a>
                 <a
-                  className="inline-flex min-h-11 items-center justify-center rounded-full border border-outline-variant bg-white px-5 py-3 text-[15px] font-semibold text-primary no-underline hover:bg-primary-container md:min-h-12 md:bg-surface-low md:text-on-surface"
+                  className="inline-flex min-h-11 items-center justify-center rounded-full border border-outline-variant bg-surface-elevated px-5 py-3 text-[15px] font-semibold text-primary no-underline hover:bg-primary-container hover:text-secondary-hover-text hover:border-outline-strong md:min-h-12 md:bg-control md:text-on-surface"
                   href="#contact"
                 >
                   {t.contact}
@@ -70,11 +70,11 @@ export function HomePage() {
         </section>
         <section className="border-t border-outline-variant bg-surface-low py-12 lg:py-16" id="services">
           <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-8 px-0 md:w-auto md:px-5">
-            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end md:gap-16"><Heading title={t.servicesTitle} description={t.servicesDescription} /><a className="hidden min-h-11 w-fit items-center justify-center gap-2 self-start rounded-full border border-outline-variant bg-white px-5 py-2.5 text-[13px] font-semibold leading-4.5 text-primary no-underline hover:bg-primary-container md:inline-flex" href="/category">{t.viewAll} <Icon name="arrow_forward" className="text-[18px]" /></a></div>
+            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end md:gap-16"><Heading title={t.servicesTitle} description={t.servicesDescription} /><a className="hidden min-h-11 w-fit items-center justify-center gap-2 self-start rounded-full border border-outline-variant bg-surface-elevated px-5 py-2.5 text-[13px] font-semibold leading-4.5 text-primary no-underline hover:bg-primary-container hover:text-secondary-hover-text hover:border-outline-strong md:inline-flex" href="/category">{t.viewAll} <Icon name="arrow_forward" className="text-[18px]" /></a></div>
             <div className="grid grid-cols-2 items-stretch gap-4 md:grid-cols-3">
               {t.serviceCards.map((card, i) => (
                 <article
-                  className={`grid h-full grid-cols-1 overflow-hidden rounded-md border border-outline-variant bg-white md:rounded-card ${i === 0 || i === t.serviceCards.length - 1 ? 'col-span-2 md:col-span-1' : 'col-span-1'}`}
+                  className={`grid h-full grid-cols-1 overflow-hidden rounded-md border border-outline-variant bg-surface-elevated md:rounded-card ${i === 0 || i === t.serviceCards.length - 1 ? 'col-span-2 md:col-span-1' : 'col-span-1'}`}
                   key={card.slug}
                 >
                   <img
@@ -101,14 +101,14 @@ export function HomePage() {
               ))}
             </div>
             <a
-              className="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-full border border-outline-variant bg-white px-5 py-3 text-[15px] font-semibold text-primary no-underline hover:bg-primary-container md:hidden"
+              className="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-full border border-outline-variant bg-surface-elevated px-5 py-3 text-[15px] font-semibold text-primary no-underline hover:bg-primary-container hover:text-secondary-hover-text hover:border-outline-strong md:hidden"
               href="/category"
             >
               {t.viewAll} <Arrow />
             </a>
           </div>
         </section>
-        <section className="border-t border-outline-variant bg-white py-12 lg:py-16" id="why-zuma">
+        <section className="border-t border-outline-variant bg-surface py-12 lg:py-16" id="why-zuma">
           <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-8 md:w-[calc(100%-48px)]">
             <Heading title={t.whyTitle} description={t.whyDescription} />
             <div className="grid gap-4 sm:grid-cols-2">
@@ -118,7 +118,7 @@ export function HomePage() {
                   key={title}
                 >
                   <header className="flex items-center gap-2 md:block">
-                    <div className="grid size-10 shrink-0 place-items-center rounded-full bg-primary text-white md:mb-4 md:size-11">
+                    <div className="grid size-10 shrink-0 place-items-center rounded-full bg-primary text-on-primary md:mb-4 md:size-11">
                       <Icon name={icon} className="text-[20px]" />
                     </div>
                     <h3 className="text-lg font-semibold leading-[1.35]">{title}</h3>
@@ -131,11 +131,11 @@ export function HomePage() {
         </section>
         <section className="border-t border-outline-variant bg-surface-low py-12 lg:py-16" id="portfolio">
           <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-8 px-0 md:w-auto md:px-5">
-            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end md:gap-16"><Heading title={t.portfolioTitle} description={t.portfolioDescription} /><a className="hidden min-h-11 w-fit items-center justify-center gap-2 self-start rounded-full border border-outline-variant bg-white px-5 py-2.5 text-[13px] font-semibold text-primary no-underline hover:bg-primary-container md:inline-flex" href="/portfolio">{t.viewPortfolio} <Icon name="arrow_forward" className="text-[18px]" /></a></div>
+            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end md:gap-16"><Heading title={t.portfolioTitle} description={t.portfolioDescription} /><a className="hidden min-h-11 w-fit items-center justify-center gap-2 self-start rounded-full border border-outline-variant bg-surface-elevated px-5 py-2.5 text-[13px] font-semibold text-primary no-underline hover:bg-primary-container hover:text-secondary-hover-text hover:border-outline-strong md:inline-flex" href="/portfolio">{t.viewPortfolio} <Icon name="arrow_forward" className="text-[18px]" /></a></div>
             <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
               {t.portfolioTiles.map((tile, index) => (
                 <div className={`flex flex-col gap-2 ${tile.featured ? 'col-span-2' : 'col-span-1'}`} key={tile.label}>
-                  <div className={`flex flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-outline-variant bg-white p-4 text-center text-xs text-on-surface-variant ${index < 2 ? 'h-56' : 'aspect-4/3'}`}>
+                  <div className={`flex flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-placeholder-border bg-surface-elevated p-4 text-center text-xs text-on-surface-variant ${index < 2 ? 'h-56' : 'aspect-4/3'}`}>
                     <div className={tile.featured ? 'grid size-10 place-items-center rounded-full bg-primary-container' : ''}><Icon name="add_photo_alternate" className="text-[28px] text-primary" /></div>
                     <span>{tile.placeholder}</span>
                   </div>
@@ -144,15 +144,15 @@ export function HomePage() {
               ))}
             </div>
             <a
-              className="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-full border border-outline-variant bg-white px-5 py-3 text-[15px] font-semibold text-primary no-underline hover:bg-primary-container md:hidden"
+              className="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-full border border-outline-variant bg-surface-elevated px-5 py-3 text-[15px] font-semibold text-primary no-underline hover:bg-primary-container hover:text-secondary-hover-text hover:border-outline-strong md:hidden"
               href="#contact"
             >
               {t.viewPortfolio} <Arrow />
             </a>
           </div>
         </section>
-        <section className="border-t border-outline-variant bg-white py-12 lg:py-16" id="contact">
-          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-6 rounded-2xl bg-primary px-5 py-12 text-white md:mx-5 md:w-auto md:px-9 md:py-9 md:flex-row md:items-center md:justify-between md:rounded-card">
+        <section className="border-t border-outline-variant bg-surface py-12 lg:py-16" id="contact">
+          <div className="mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-6 rounded-2xl border border-cta-border bg-primary px-5 py-12 text-on-primary md:mx-5 md:w-auto md:px-9 md:py-9 md:flex-row md:items-center md:justify-between md:rounded-card">
             <div className="flex max-w-155 flex-col gap-2">
               <h2 className="text-[clamp(26px,6vw,32px)] leading-tight tracking-[-.03em] md:text-[22px] md:font-semibold md:leading-7 md:tracking-[-.2px]">
                 {t.ctaTitle}
@@ -162,8 +162,8 @@ export function HomePage() {
               </p>
             </div>
             <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
-              <a className="inline-flex min-h-11 items-center justify-center rounded-full bg-white px-5 py-3 text-[15px] font-semibold text-primary no-underline hover:bg-primary-container" href="#footer-contact">{t.contact}</a>
-              <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white px-5 py-3 text-[15px] font-semibold text-white no-underline hover:bg-primary-hover" href="#footer-contact"><span className="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>{t.chat}</a>
+              <a className="inline-flex min-h-11 items-center justify-center rounded-full bg-on-primary px-5 py-3 text-[15px] font-semibold text-primary no-underline hover:bg-on-primary-hover" href="#footer-contact">{t.contact}</a>
+              <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-on-primary px-5 py-3 text-[15px] font-semibold text-on-primary no-underline hover:bg-primary-hover" href="#footer-contact"><span className="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>{t.chat}</a>
             </div>
           </div>
         </section>
@@ -174,3 +174,9 @@ export function HomePage() {
     </div>
   )
 }
+
+
+
+
+
+

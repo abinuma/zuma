@@ -1,5 +1,6 @@
 import type { Copy } from '../../features/catalog/types'
 import { SiteBrand } from './SiteBrand'
+import { useTheme } from '../../lib/useTheme'
 
 type FooterCopy = Pick<
   Copy,
@@ -45,19 +46,37 @@ export function SiteFooter({
   activePage?: 'home' | 'catalog' | 'portfolio' | 'about' | 'contact'
 }) {
   const footerLinks = variant === 'stitch' ? stitchLinks(t) : links(t)
+  const { isDark, toggleTheme } = useTheme()
+  const amharic = t.brand === 'ዙማ'
+  const themeLabel = isDark ? (amharic ? 'ብሩህ' : 'Light') : (amharic ? 'ጨለማ' : 'Dark')
+  const themeAriaLabel = isDark ? (amharic ? 'ወደ ብሩህ ሁነታ ቀይር' : 'Switch to light mode') : (amharic ? 'ወደ ጨለማ ሁነታ ቀይር' : 'Switch to dark mode')
   return (
     <footer
-      className={`border-t border-outline-variant ${variant === 'stitch' ? 'bg-surface-low py-9 lg:py-12' : 'bg-white'} ${homeLayout ? 'md:bg-surface-low' : ''}`}
+      className={`border-t border-outline-variant bg-surface-low ${variant === 'stitch' ? 'py-9 lg:py-12' : ''}`}
     >
       <div
         className={variant === 'stitch' ? 'mx-auto flex w-full max-w-300 flex-col gap-6 px-5 2xl:max-w-360 2xl:px-12' : `mx-auto flex w-[calc(100%-40px)] max-w-300 flex-col gap-6 md:w-[calc(100%-48px)] ${homeLayout ? 'md:w-auto md:max-w-300 md:px-5' : ''}`}
       >
         <div className={`grid ${variant === 'stitch' ? 'gap-6' : 'gap-8'} md:grid-cols-3`}>
           <div className="flex flex-col gap-3">
-            {variant === 'stitch' ? <SiteBrand t={t} variant="stitch" /> : <span className="text-lg font-semibold leading-6 text-on-surface">{t.brand} {t.brandSub}</span>}
-            <p className="max-w-xs text-sm leading-5.25 text-on-surface-variant">
-              {t.footerTagline}
-            </p>
+            <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-2">
+              <div className="flex min-w-0 flex-col gap-3">
+                {variant === 'stitch' ? <SiteBrand t={t} variant="stitch" /> : <span className="text-lg font-semibold leading-6 text-on-surface">{t.brand} {t.brandSub}</span>}
+                <p className="max-w-xs text-sm leading-5.25 text-on-surface-variant">
+                  {t.footerTagline}
+                </p>
+              </div>
+              <button
+                className="inline-flex min-h-9 items-center gap-1.5 self-start rounded-full border border-outline-variant bg-surface-elevated px-3 py-1.5 text-xs font-medium leading-4 text-on-surface transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:max-lg:size-9 md:max-lg:justify-center md:max-lg:p-0 lg:self-center"
+                type="button"
+                aria-pressed={isDark}
+                aria-label={themeAriaLabel}
+                onClick={toggleTheme}
+              >
+                <span className="material-symbols-outlined text-base" aria-hidden="true">{isDark ? 'light_mode' : 'dark_mode'}</span>
+                <span className="md:max-lg:hidden">{themeLabel}</span>
+              </button>
+            </div>
           </div>
           <div className="flex flex-col gap-3">
             <h3 className="text-[13px] font-semibold">{variant === 'stitch' ? t.quickLinks : t.quickLinks}</h3>
@@ -119,3 +138,5 @@ export function SiteFooter({
     </footer>
   )
 }
+
+

@@ -38,7 +38,7 @@ export function PortfolioPage() {
 
   return (
     <div
-      className={`${lang === 'am' ? 'amharic ' : ''}min-w-80 overflow-x-hidden bg-white text-on-surface`}
+      className={`${lang === 'am' ? 'amharic ' : ''}min-w-80 overflow-x-hidden bg-surface text-on-surface`}
     >
       <SiteHeader lang={lang} setLang={setLang} t={navCopy} page="portfolio" variant="stitch" />
       <main id="portfolio-top">
@@ -68,7 +68,7 @@ export function PortfolioPage() {
                 role="tab"
                 aria-selected={category === 'all'}
                 onClick={() => setCategory('all')}
-                className={`min-h-10 shrink-0 rounded-full border border-outline-variant px-4 py-2 text-[13px] font-semibold leading-[18px] ${category === 'all' ? 'bg-primary text-white' : 'bg-surface text-on-surface hover:bg-primary-container hover:border-primary'}`}
+                className={`min-h-10 shrink-0 rounded-full border border-outline-variant px-4 py-2 text-[13px] font-semibold leading-[18px] ${category === 'all' ? 'bg-primary text-on-primary' : 'bg-surface text-on-surface hover:bg-primary-container hover:text-secondary-hover-text hover:border-outline-strong hover:border-outline-strong'}`}
               >
                 {t.allProjects}
               </button>
@@ -79,7 +79,7 @@ export function PortfolioPage() {
                   aria-selected={category === item.id}
                   onClick={() => setCategory(item.id)}
                   key={item.id}
-                  className={`min-h-10 shrink-0 rounded-full border border-outline-variant px-4 py-2 text-[13px] font-semibold leading-[18px] ${category === item.id ? 'bg-primary text-white' : 'bg-surface text-on-surface hover:bg-primary-container hover:border-primary'}`}
+                  className={`min-h-10 shrink-0 rounded-full border border-outline-variant px-4 py-2 text-[13px] font-semibold leading-[18px] ${category === item.id ? 'bg-primary text-on-primary' : 'bg-surface text-on-surface hover:bg-primary-container hover:text-secondary-hover-text hover:border-outline-strong hover:border-outline-strong'}`}
                 >
                   {item[lang]}
                 </button>
@@ -111,7 +111,7 @@ export function PortfolioPage() {
                   key={project.id}
                   className="flex flex-col overflow-hidden rounded-2xl border border-outline-variant bg-surface text-left"
                 >
-                  <div className="flex aspect-4/3 flex-col items-center justify-center gap-1 border-b border-dashed border-outline-variant bg-surface-low p-4 text-center">
+                  <div className="flex aspect-4/3 flex-col items-center justify-center gap-1 border-b border-dashed border-placeholder-border bg-surface-low p-4 text-center">
                     <span className="grid size-11 place-items-center rounded-full bg-primary-container text-primary"><span className="material-symbols-outlined text-[22px]" aria-hidden="true">add_photo_alternate</span></span>
                     <span className="text-xs leading-4 text-on-surface-variant">{t.projectPhoto}</span>
                     <span className="font-mono text-xs leading-4 text-primary">{project.imageCount} photos</span>
@@ -137,7 +137,7 @@ export function PortfolioPage() {
         </section>
         <section id="contact" className="border-t border-outline-variant bg-surface py-9 md:py-12 lg:py-16">
           <div className="mx-auto w-full max-w-[1200px] px-5 2xl:max-w-[1440px] 2xl:px-12">
-            <div className="flex flex-col gap-5 rounded-2xl bg-primary p-6 text-white md:p-9 lg:p-12 md:flex-row md:items-center md:justify-between">
+            <div className="flex flex-col gap-5 rounded-2xl border border-cta-border bg-primary p-6 text-on-primary md:p-9 lg:p-12 md:flex-row md:items-center md:justify-between">
               <div className="max-w-prose md:max-w-md lg:max-w-lg">
                 <h2 className="text-[26px] font-bold leading-[32px] tracking-[-.25px] md:text-[22px] md:font-semibold md:leading-7 md:tracking-[-.2px] lg:text-[32px] lg:font-bold lg:leading-[38px] lg:tracking-[-.4px]">
                   {t.ctaTitle}
@@ -147,13 +147,13 @@ export function PortfolioPage() {
               <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
                 <a
                   href="#footer-contact"
-                  className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-5 py-3 text-[15px] font-semibold text-primary no-underline hover:bg-primary-container"
+                  className="inline-flex min-h-12 items-center justify-center rounded-full bg-on-primary px-5 py-3 text-[15px] font-semibold text-primary no-underline hover:bg-on-primary-hover hover:text-primary"
                 >
                   {t.contact}
                 </a>
                 <a
                   href="#footer-contact"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white px-5 py-3 text-[15px] font-semibold text-white no-underline hover:bg-primary-hover"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-on-primary px-5 py-3 text-[15px] font-semibold text-on-primary no-underline hover:bg-primary-hover"
                 >
                   <span className="material-symbols-outlined text-lg" aria-hidden="true">chat</span>{t.whatsapp}
                 </a>
@@ -170,7 +170,7 @@ export function PortfolioPage() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="portfolio-modal-title"
-          className="fixed inset-0 z-50 flex flex-col bg-white"
+          className="fixed inset-0 z-50 flex flex-col bg-surface-elevated"
         >
           <div className="flex h-16 shrink-0 items-center justify-between gap-2 border-b border-outline-variant px-5">
             <span className="rounded-full bg-primary-container px-3 py-1 text-xs font-semibold text-on-primary-container">
@@ -186,7 +186,7 @@ export function PortfolioPage() {
             </button>
           </div>
           <div className="mx-auto flex w-full max-w-full flex-1 flex-col gap-5 overflow-y-auto px-5 py-6 md:max-w-[680px] lg:max-w-[760px] 2xl:max-w-[920px]">
-            <div className="flex aspect-4/3 flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-outline-variant bg-surface-low p-6 text-center">
+            <div className="flex aspect-4/3 flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-placeholder-border bg-surface-low p-6 text-center">
               <span className="grid size-14 place-items-center rounded-full bg-primary-container text-primary"><span className="material-symbols-outlined text-[28px]" aria-hidden="true">add_photo_alternate</span></span>
               <p className="text-lg font-semibold leading-6">{selected.title[lang]} — {imageIndex + 1} / {selected.imageCount}</p>
               <p className="max-w-sm text-sm leading-[21px] text-on-surface-variant">{t.replaceNote}</p>
@@ -195,7 +195,7 @@ export function PortfolioPage() {
               <button
                 type="button"
                 onClick={() => setImageIndex((value) => (value - 1 + selected.imageCount) % selected.imageCount)}
-                className="inline-flex min-h-11 items-center gap-1 rounded-full border border-outline-variant bg-surface-low px-4 py-2 text-[13px] font-semibold leading-[18px] hover:bg-primary-container"
+                className="inline-flex min-h-11 items-center gap-1 rounded-full border border-outline-variant bg-control px-4 py-2 text-[13px] font-semibold leading-[18px] hover:bg-primary-container hover:text-secondary-hover-text hover:border-outline-strong"
               >
                 <span className="material-symbols-outlined text-lg" aria-hidden="true">chevron_left</span>{t.previous}
               </button>
@@ -205,7 +205,7 @@ export function PortfolioPage() {
               <button
                 type="button"
                 onClick={() => setImageIndex((value) => (value + 1) % selected.imageCount)}
-                className="inline-flex min-h-11 items-center gap-1 rounded-full border border-outline-variant bg-surface-low px-4 py-2 text-[13px] font-semibold leading-[18px] hover:bg-primary-container"
+                className="inline-flex min-h-11 items-center gap-1 rounded-full border border-outline-variant bg-control px-4 py-2 text-[13px] font-semibold leading-[18px] hover:bg-primary-container hover:text-secondary-hover-text hover:border-outline-strong"
               >
                 {t.next}<span className="material-symbols-outlined text-lg" aria-hidden="true">chevron_right</span>
               </button>
@@ -223,7 +223,7 @@ export function PortfolioPage() {
               <a
                 href="#footer-contact"
                 onClick={() => setSelected(null)}
-                className="mt-5 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-[15px] font-semibold text-white no-underline hover:bg-primary-hover"
+                className="mt-5 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-[15px] font-semibold text-on-primary no-underline hover:bg-primary-hover"
               >
                 <span className="material-symbols-outlined text-lg" aria-hidden="true">chat</span>{t.askSimilar}
               </a>
@@ -234,3 +234,9 @@ export function PortfolioPage() {
     </div>
   )
 }
+
+
+
+
+
+

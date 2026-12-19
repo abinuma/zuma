@@ -235,7 +235,7 @@ const Field = ({
 }) => (
   <label className="flex flex-col gap-1 text-[13px] font-semibold leading-[18px] text-on-surface">
     {label} *{children}
-    {error && <span className="text-xs font-normal text-[#ba1a1a]">{error}</span>}
+    {error && <span className="text-xs font-normal text-error">{error}</span>}
   </label>
 )
 
@@ -267,7 +267,7 @@ export function ContactPage() {
   const wa = `https://wa.me/251900000000?text=${encodeURIComponent(`Hello Zuma, I would like to ask about ${topic}`)}`
   return (
     <div
-      className={`${lang === 'am' ? 'amharic ' : ''}min-w-80 overflow-x-clip bg-white text-on-surface`}
+      className={`${lang === 'am' ? 'amharic ' : ''}min-w-80 overflow-x-clip bg-surface text-on-surface`}
     >
       <SiteHeader
         lang={lang}
@@ -277,7 +277,7 @@ export function ContactPage() {
         variant="stitch"
       />
       <main>
-        <section className="border-b border-outline-variant bg-white py-6 md:py-12">
+        <section className="border-b border-outline-variant bg-surface py-6 md:py-12">
           <div className={`${container} flex flex-col gap-4`}>
             <span className="inline-flex self-start items-center gap-2 rounded-full bg-primary-container px-3 py-1.5 text-xs font-medium tracking-[.2px] text-on-primary-container">
               <Icon className="text-base text-primary">support_agent</Icon>
@@ -296,10 +296,10 @@ export function ContactPage() {
           className="border-b border-outline-variant bg-surface-low py-9 md:py-12 lg:py-16"
         >
           <div className={`${container} grid items-stretch gap-5 md:grid-cols-12`}>
-            <div className="flex h-full flex-col justify-between gap-4 rounded-2xl bg-primary p-5 text-white lg:p-6 md:col-span-5">
+            <div className="flex h-full flex-col justify-between gap-4 rounded-2xl border border-cta-border bg-primary p-5 text-on-primary lg:p-6 md:col-span-5">
               <div className="flex flex-col gap-4">
                 <div className="flex items-center gap-2">
-                  <span className="grid size-11 place-items-center rounded-full bg-white text-primary">
+                  <span className="grid size-11 place-items-center rounded-full bg-on-primary text-primary">
                     <Icon className="text-[22px]">chat</Icon>
                   </span>
                   <div>
@@ -315,7 +315,7 @@ export function ContactPage() {
                   <select
                     value={topic}
                     onChange={(e) => setTopic(e.target.value)}
-                    className="w-full rounded-xl border border-primary-95 bg-white px-3 py-2 text-sm font-normal text-on-surface"
+                    className="w-full rounded-xl border border-primary-95 bg-on-primary px-3 py-2 text-sm font-normal text-on-surface"
                   >
                     {topics[lang].map((i) => (
                       <option key={i}>{i}</option>
@@ -328,7 +328,7 @@ export function ContactPage() {
                   href={wa}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-[15px] font-semibold text-primary no-underline hover:bg-primary-container"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-on-primary px-5 py-3 text-[15px] font-semibold text-primary no-underline hover:bg-on-primary-hover"
                 >
                   <Icon className="text-xl">send</Icon>
                   {t.startWhatsApp}
@@ -352,7 +352,7 @@ export function ContactPage() {
                 <a
                   key={title}
                   href={href}
-                  className="flex flex-col justify-between gap-4 rounded-2xl border border-outline-variant bg-white p-5 text-on-surface no-underline hover:border-primary"
+                  className="flex flex-col justify-between gap-4 rounded-2xl border border-outline-variant bg-surface-elevated p-5 text-on-surface no-underline hover:border-outline-strong"
                 >
                   <div className="flex flex-col gap-2">
                     <span className="grid size-10 place-items-center rounded-full bg-primary-container text-primary">
@@ -378,7 +378,7 @@ export function ContactPage() {
         </section>
         <section
           id="contact-form-section"
-          className="border-b border-outline-variant bg-white py-9 md:py-12 lg:py-16"
+          className="border-b border-outline-variant bg-surface py-9 md:py-12 lg:py-16"
         >
           <div className={`${container} grid gap-6 md:grid-cols-12`}>
             <div className="flex flex-col gap-2 md:col-span-5">
@@ -400,20 +400,20 @@ export function ContactPage() {
                 <Field label={t.fullName} error={errors.name}>
                   <input
                     name="name"
-                    className="mt-1 min-h-11 rounded-xl border border-outline-variant bg-white px-3 py-2 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                    className="mt-1 min-h-11 rounded-xl border border-outline-variant bg-control px-3 py-2 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
                     placeholder={t.namePlaceholder}
                   />
                 </Field>
                 <Field label={t.contactField} error={errors.contact}>
                   <input
                     name="contact"
-                    className="mt-1 min-h-11 rounded-xl border border-outline-variant bg-white px-3 py-2 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                    className="mt-1 min-h-11 rounded-xl border border-outline-variant bg-control px-3 py-2 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
                     placeholder={t.contactPlaceholder}
                   />
                 </Field>
               </div>
               <Field label={t.inquiryType}>
-                <select className="mt-1 min-h-11 rounded-xl border border-outline-variant bg-white px-3 py-2 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                <select className="mt-1 min-h-11 rounded-xl border border-outline-variant bg-control px-3 py-2 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary">
                   <option>{t.generalInquiry}</option>
                   <option>{t.printingServices}</option>
                   <option>{t.graphicDesign}</option>
@@ -425,12 +425,12 @@ export function ContactPage() {
                 <textarea
                   name="message"
                   rows={4}
-                  className="mt-1 rounded-xl border border-outline-variant bg-white px-3 py-2.5 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                  className="mt-1 rounded-xl border border-outline-variant bg-control px-3 py-2.5 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
                   placeholder={t.messagePlaceholder}
                 />
               </Field>
               <button
-          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-[15px] font-semibold text-white hover:bg-primary-hover sm:w-fit"
+          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-[15px] font-semibold text-on-primary hover:bg-primary-hover sm:w-fit"
                 type="submit"
               >
                 <Icon className="text-lg">send</Icon>
@@ -447,7 +447,7 @@ export function ContactPage() {
               )}
               {submitted === 'error' && (
                 <p
-                  className="flex gap-2 rounded-xl border border-[#ba1a1a] bg-white p-4 text-sm text-[#ba1a1a]"
+                  className="flex gap-2 rounded-xl border border-error bg-surface-elevated p-4 text-sm text-error"
                   role="alert"
                 >
                   <Icon>error</Icon>
@@ -462,14 +462,14 @@ export function ContactPage() {
           className="border-b border-outline-variant bg-surface-low py-9 md:py-12 lg:py-16"
         >
           <div className={`${container} grid gap-5 md:grid-cols-12`}>
-            <div className="flex flex-col gap-4 rounded-2xl border border-outline-variant bg-white p-5 lg:p-6 md:col-span-7">
+            <div className="flex flex-col gap-4 rounded-2xl border border-outline-variant bg-surface-elevated p-5 lg:p-6 md:col-span-7">
               <div>
                 <h2 className="text-[26px] font-bold leading-8 md:text-[22px] md:leading-7">
                   {t.locationTitle}
                 </h2>
                 <p className="mt-1 text-sm leading-[21px] text-on-surface-variant">{t.address}</p>
               </div>
-              <div className="flex aspect-video flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-outline-variant bg-surface-low p-5 text-center">
+              <div className="flex aspect-video flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-placeholder-border bg-surface-low p-5 text-center">
                 <span className="grid size-12 place-items-center rounded-full bg-primary-container text-primary">
                   <Icon className="text-2xl">map</Icon>
                 </span>
@@ -480,7 +480,7 @@ export function ContactPage() {
                 href="https://maps.google.com/?q=Addis+Ababa+Ethiopia"
                 target="_blank"
                 rel="noopener noreferrer"
-              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-[13px] font-semibold text-white no-underline md:w-fit"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-[13px] font-semibold text-on-primary no-underline md:w-fit"
               >
                 <Icon>directions</Icon>
                 {t.directions}
@@ -488,7 +488,7 @@ export function ContactPage() {
             </div>
             <div
               id="hours-section"
-              className="flex flex-col gap-4 rounded-2xl border border-outline-variant bg-white p-5 lg:p-6 md:col-span-5"
+              className="flex flex-col gap-4 rounded-2xl border border-outline-variant bg-surface-elevated p-5 lg:p-6 md:col-span-5"
             >
               <div>
                 <h2 className="text-[26px] font-bold leading-8 md:text-[22px] md:leading-7">
@@ -520,7 +520,7 @@ export function ContactPage() {
             </div>
           </div>
         </section>
-        <section className="border-b border-outline-variant bg-white py-9 md:py-12 lg:py-16">
+        <section className="border-b border-outline-variant bg-surface py-9 md:py-12 lg:py-16">
           <div className={container}>
             <h2 className="text-[26px] font-bold leading-8 md:text-[32px] md:leading-[38px]">
               {t.faqTitle}
@@ -551,9 +551,9 @@ export function ContactPage() {
             </div>
           </div>
         </section>
-        <section className="bg-white py-9 md:py-12 lg:py-16">
+        <section className="bg-surface py-9 md:py-12 lg:py-16">
           <div className={container}>
-            <div className="flex flex-col gap-5 rounded-2xl bg-primary p-6 text-white md:flex-row md:items-center md:justify-between md:p-9 lg:p-12">
+            <div className="flex flex-col gap-5 rounded-2xl border border-cta-border bg-primary p-6 text-on-primary md:flex-row md:items-center md:justify-between md:p-9 lg:p-12">
               <div className="max-w-[576px]">
                 <h2 className="text-[26px] font-bold leading-8 md:text-[22px] md:leading-7 lg:text-[32px] lg:leading-[38px]">
                   {t.exploreTitle}
@@ -565,13 +565,13 @@ export function ContactPage() {
               <div className="flex flex-wrap gap-2">
                 <a
                   href="/catalog"
-                  className="inline-flex min-h-11 items-center rounded-full bg-white px-5 py-3 text-[13px] font-semibold text-primary no-underline"
+                  className="inline-flex min-h-11 items-center rounded-full bg-on-primary px-5 py-3 text-[13px] font-semibold text-primary no-underline"
                 >
                   {t.services}
                 </a>
                 <a
                   href="/portfolio"
-                  className="inline-flex min-h-11 items-center rounded-full border border-white px-5 py-3 text-[13px] font-semibold text-white no-underline"
+                  className="inline-flex min-h-11 items-center rounded-full border border-on-primary px-5 py-3 text-[13px] font-semibold text-on-primary no-underline"
                 >
                   {t.portfolio}
                 </a>
@@ -584,3 +584,9 @@ export function ContactPage() {
     </div>
   )
 }
+
+
+
+
+
+

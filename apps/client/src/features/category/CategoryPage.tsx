@@ -51,7 +51,7 @@ export function CategoryPage() {
             >
               {categoryOrder.map((key) => (
                 <button
-                  className={`min-h-9 shrink-0 rounded-full px-3 py-1.5 text-xs font-medium leading-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${lang === 'am' ? 'font-ethiopic' : ''} ${category === key ? 'bg-primary text-white' : 'border border-outline-variant bg-surface text-on-surface-variant hover:text-primary'}`}
+                  className={`min-h-9 shrink-0 rounded-full px-3 py-1.5 text-xs font-medium leading-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${lang === 'am' ? 'font-ethiopic' : ''} ${category === key ? 'bg-primary text-on-primary' : 'border border-outline-variant bg-surface text-on-surface-variant hover:text-primary'}`}
                   key={key}
                   type="button"
                   role="tab"
@@ -134,7 +134,7 @@ export function CategoryPage() {
         </section>
         <section className="border-t border-outline-variant bg-surface py-9 md:py-12 lg:py-16" id="contact">
           <div className="mx-auto w-full max-w-300 px-5 2xl:max-w-360 2xl:px-12">
-            <div className="flex flex-col gap-5 rounded-2xl bg-primary p-6 text-white md:flex-row md:items-center md:justify-between md:p-9 lg:p-12">
+            <div className="flex flex-col gap-5 rounded-2xl border border-cta-border bg-primary p-6 text-on-primary md:flex-row md:items-center md:justify-between md:p-9 lg:p-12">
               <div className="max-w-prose md:max-w-md lg:max-w-lg">
                 <h2 className="text-balance text-[26px] font-bold leading-8 tracking-[-0.25px] md:text-[22px] md:font-semibold md:leading-7 md:tracking-[-0.2px] lg:text-[32px] lg:font-bold lg:leading-9.5 lg:tracking-[-0.4px]">
                   {t.cta}
@@ -143,13 +143,13 @@ export function CategoryPage() {
               </div>
               <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
                 <a
-                  className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full bg-surface px-5 py-3 text-[15px] font-semibold leading-5 text-primary no-underline hover:bg-primary-container"
+                  className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full bg-surface px-5 py-3 text-[15px] font-semibold leading-5 text-primary no-underline hover:bg-primary-container hover:text-secondary-hover-text hover:border-outline-strong"
                   href="#footer-contact"
                 >
                   {t.contact}
                 </a>
                 <a
-                  className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white px-5 py-3 text-[15px] font-semibold leading-5 text-white no-underline hover:bg-primary-hover"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-on-primary px-5 py-3 text-[15px] font-semibold leading-5 text-on-primary no-underline hover:bg-primary-hover"
                   href="#footer-contact"
                 >
                   <span className="material-symbols-outlined text-lg" aria-hidden="true">chat</span><span>{t.whatsapp}</span>
@@ -165,3 +165,9 @@ export function CategoryPage() {
     </div>
   )
 }
+
+
+
+
+
+
