@@ -1,6 +1,7 @@
 import type { Copy } from '../../features/catalog/types'
 import { SiteBrand } from './SiteBrand'
 import { useTheme } from '../../lib/useTheme'
+import { locationMapUrl } from '../../lib/siteContact'
 
 type FooterCopy = Pick<
   Copy,
@@ -68,7 +69,7 @@ export function SiteFooter({
               </div>
             </div>
             <button
-              className="inline-flex min-h-9 items-center gap-1.5 self-start rounded-full border border-outline-variant bg-surface-elevated px-3 py-1.5 text-xs font-medium leading-4 text-on-surface transition-colors hover:border-accent hover:text-secondary-hover-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 self-start rounded-full border border-outline-variant bg-surface-elevated px-3 py-1.5 text-xs font-medium leading-4 text-on-surface transition-colors hover:border-accent hover:text-secondary-hover-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               type="button"
               aria-pressed={isDark}
               aria-label={themeAriaLabel}
@@ -105,9 +106,9 @@ export function SiteFooter({
                 >
                   call
                 </span>
-                <span className={variant === 'stitch' ? 'font-mono text-[13px]' : ''}>
-                  {variant === 'stitch' ? '+251 9X XXX XXXX (Placeholder)' : '+251 967543425'}
-                </span>
+                <a className={`${variant === 'stitch' ? 'font-mono text-[13px]' : ''} cursor-pointer text-inherit no-underline hover:text-secondary-hover-text`} href="tel:+251964639021">
+                  +251964639021
+                </a>
               </li>
               <li className="flex items-start gap-2 text-sm leading-normal text-on-surface-variant md:items-center">
                 <span
@@ -116,7 +117,7 @@ export function SiteFooter({
                 >
                   chat
                 </span>
-                <span>{variant === 'stitch' ? 'WhatsApp (Number pending verification)' : '0998786534'}</span>
+                <a className="cursor-pointer text-inherit no-underline hover:text-secondary-hover-text" href="https://wa.me/251964639021" target="_blank" rel="noopener noreferrer">+251964639021</a>
               </li>
               <li className="flex items-start gap-2 text-sm leading-normal text-on-surface-variant md:items-center">
                 <span
@@ -125,7 +126,7 @@ export function SiteFooter({
                 >
                   location_on
                 </span>
-                <span>{variant === 'stitch' ? 'Addis Ababa, Ethiopia (Location to be confirmed)' : 'Addis Ababa, Ethiopia'}</span>
+                <a className="text-inherit no-underline hover:text-secondary-hover-text" href={locationMapUrl} target="_blank" rel="noopener noreferrer">Hadero, Kambata,Ethiopia</a>
               </li>
             </ul>
           </div>

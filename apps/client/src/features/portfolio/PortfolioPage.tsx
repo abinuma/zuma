@@ -106,12 +106,10 @@ export function PortfolioPage() {
                   type="button"
                   onClick={() => openProject(project)}
                   key={project.id}
-                  className="flex flex-col overflow-hidden rounded-2xl border border-outline-variant bg-surface text-left"
+                  className="flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-outline-variant bg-surface text-left"
                 >
-                  <div className="flex aspect-4/3 flex-col items-center justify-center gap-1 border-b border-dashed border-placeholder-border bg-surface-low p-4 text-center">
-                    <span className="grid size-11 place-items-center rounded-full bg-primary-container text-accent"><span className="material-symbols-outlined text-[22px]" aria-hidden="true">add_photo_alternate</span></span>
-                    <span className="text-xs leading-4 text-on-surface-variant">{t.projectPhoto}</span>
-                    <span className="font-mono text-xs leading-4 text-accent">{project.imageCount} photos</span>
+                  <div className="aspect-4/3 overflow-hidden border-b border-outline-variant bg-surface-low">
+                    <img className="h-full w-full object-cover" src={project.images[0]} alt={project.title[lang]} width="720" height="540" loading="lazy" decoding="async" />
                   </div>
                   <div className="flex flex-1 flex-col justify-between gap-2 p-4">
                     <div className="flex flex-col gap-1">
@@ -149,7 +147,9 @@ export function PortfolioPage() {
                   {t.contact}
                 </a>
                 <a
-                  href="#footer-contact"
+                  href="https://wa.me/251964639021"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-on-primary px-5 py-3 text-[15px] font-semibold text-on-primary no-underline hover:bg-primary-hover"
                 >
                   <span className="material-symbols-outlined text-lg" aria-hidden="true">chat</span>{t.whatsapp}
@@ -183,8 +183,10 @@ export function PortfolioPage() {
             </button>
           </div>
           <div className="mx-auto flex w-full max-w-full flex-1 flex-col gap-5 overflow-y-auto px-5 py-6 md:max-w-[680px] lg:max-w-[760px] 2xl:max-w-[920px]">
-            <div className="flex aspect-4/3 flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-placeholder-border bg-surface-low p-6 text-center">
-              <span className="grid size-14 place-items-center rounded-full bg-primary-container text-accent"><span className="material-symbols-outlined text-[28px]" aria-hidden="true">add_photo_alternate</span></span>
+            <div className="aspect-4/3 overflow-hidden rounded-2xl border border-outline-variant bg-surface-low">
+              <img className="h-full w-full object-cover" src={selected.images[imageIndex]} alt={`${selected.title[lang]} ${imageIndex + 1}`} width="720" height="540" loading="lazy" decoding="async" />
+            </div>
+            <div className="flex flex-col gap-1">
               <p className="text-lg font-semibold leading-6">{selected.title[lang]} — {imageIndex + 1} / {selected.imageCount}</p>
               <p className="max-w-sm text-sm leading-[21px] text-on-surface-variant">{t.replaceNote}</p>
             </div>
@@ -218,7 +220,9 @@ export function PortfolioPage() {
                 {selected.description[lang]}
               </p>
               <a
-                href="#footer-contact"
+                href="https://wa.me/251964639021"
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setSelected(null)}
                 className="mt-5 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-[15px] font-semibold text-on-primary no-underline hover:bg-primary-hover"
               >

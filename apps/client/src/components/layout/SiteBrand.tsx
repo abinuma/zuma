@@ -17,7 +17,7 @@ export function SiteBrand({
       href={href}
     >
       <img
-        src="/zuma-logo.jpg"
+        src="/zuma-logo.jpeg"
         alt="Zuma Printing House official logo"
         className="size-10 rounded-full border border-outline-variant object-cover"
         width="40"

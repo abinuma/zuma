@@ -1,26 +1,11 @@
 import type { CatalogCategory, ServiceProduct } from './services.data'
 import type { Language } from './types'
 
-const detailIds: Record<string, string> = {
-  'custom-tshirts': 'tshirts',
-  'business-cards': 'cards',
-  flyers: 'flyers',
-  brochures: 'brochures',
-  banners: 'banners',
-  posters: 'posters',
-  'mesh-printing': 'mesh',
-  'custom-stickers': 'stickers',
-  'product-labels': 'stickers',
-  certificates: 'certificates',
-  'invitation-cards': 'invitations',
-  'invitation-papers': 'invitations',
-}
-
 export function CatalogCard({ item, category, lang, image, viewDetails }: { item: ServiceProduct; category: CatalogCategory; lang: Language; image: string; viewDetails: string }) {
-  const href = detailIds[item.id] ? `/catalog/item?id=${detailIds[item.id]}` : '#contact'
+  const href = `/catalog/item?id=${item.id}`
   return (
     <article className="grid h-full grid-cols-[104px_1fr] overflow-hidden rounded-xl border border-outline-variant bg-surface-elevated sm:grid-cols-1 md:grid-cols-1 md:rounded-[12px]">
-      <img className="h-full min-h-28 w-full object-cover md:aspect-[16/10] md:h-auto md:min-h-0" src={image} alt={item[lang].name} loading="lazy" width="420" height="280" />
+      <img className="h-full min-h-28 w-full object-cover md:aspect-[16/10] md:h-auto md:min-h-0" src={image} alt={item.imageAlt[lang]} loading="lazy" width="420" height="280" decoding="async" />
       <div className="flex flex-col justify-between gap-2 p-4">
         <div className="flex flex-col gap-1">
           <span className={`text-xs font-medium text-accent ${lang === 'am' ? 'font-ethiopic' : ''}`}>{category[lang].name}</span>

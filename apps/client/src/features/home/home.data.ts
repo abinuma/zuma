@@ -1,4 +1,5 @@
 import type { Language } from '../catalog/types'
+import { placeholderImages } from '../../lib/placeholderImages'
 
 export type HomeCopy = {
   brand: string
@@ -29,12 +30,14 @@ export type HomeCopy = {
   menuOpen: string
   menuClose: string
   heroBadge: string
+  heroImage: string
+  heroImageAlt: string
   heroCaption: string
   heroCaptionAm: string
   exploreShort: string
   serviceCards: Array<{ title: string; description: string; slug: string }>
   whyCards: Array<{ icon: string; title: string; description: string }>
-  portfolioTiles: Array<{ label: string; placeholder: string; featured?: boolean }>
+  portfolioTiles: Array<{ label: string; placeholder: string; image: string; featured?: boolean }>
 }
 
 export const homeCopy: Record<Language, HomeCopy> = {
@@ -70,7 +73,9 @@ export const homeCopy: Record<Language, HomeCopy> = {
     contactDetails: 'Contact details will be confirmed.',
     menuOpen: 'Open navigation menu',
     menuClose: 'Close navigation menu',
-    heroBadge: 'Addis Ababa · Print & Design',
+    heroBadge: 'Hadero, Kambata · Print & Design',
+    heroImage: placeholderImages.hero,
+    heroImageAlt: 'Zuma printing shop with a worker using a heat press',
     heroCaption: 'Commercial & Custom Print Production',
     heroCaptionAm: 'ዙማ ማተሚያ',
     exploreShort: 'Explore',
@@ -89,11 +94,11 @@ export const homeCopy: Record<Language, HomeCopy> = {
       { icon: 'support_agent', title: 'Customer-Focused Service', description: 'Helping customers find suitable printing solutions.' },
     ],
     portfolioTiles: [
-      { label: 'Custom T-Shirt Printing', placeholder: 'Replace with Zuma project photo', featured: true },
-      { label: 'Business Cards', placeholder: 'Project Photo' },
-      { label: 'Advertising Banners', placeholder: 'Project Photo' },
-      { label: 'Posters & Flyers', placeholder: 'Project Photo' },
-      { label: 'Stickers & Labels', placeholder: 'Project Photo' },
+      { label: 'Custom T-Shirt Printing', placeholder: 'Custom T-Shirt Printing', image: placeholderImages.apparelFlatlay, featured: true },
+      { label: 'Business Cards', placeholder: 'Business Cards', image: placeholderImages.businessCards },
+      { label: 'Advertising Banners', placeholder: 'Advertising Banners', image: placeholderImages.largeBuilding },
+      { label: 'Posters & Flyers', placeholder: 'Posters & Flyers', image: placeholderImages.businessFlyers },
+      { label: 'Stickers & Labels', placeholder: 'Stickers & Labels', image: placeholderImages.stickersCollection },
     ],
   },
   am: {
@@ -126,7 +131,9 @@ export const homeCopy: Record<Language, HomeCopy> = {
     menuOpen: 'የአሰሳ ምናሌን ክፈት',
     menuClose: 'የአሰሳ ምናሌን ዝጋ',
     // TODO: native-speaker review
-    heroBadge: 'አዲስ አበባ · ህትመት እና ዲዛይን',
+    heroBadge: 'Hadero, Kambata · ህትመት እና ዲዛይን',
+    heroImage: placeholderImages.hero,
+    heroImageAlt: 'የዙማ ማተሚያ ሱቅ እና በሙቀት ማተሚያ የሚሰራ ሰራተኛ',
     // TODO: native-speaker review
     heroCaption: 'የንግድ እና ልዩ ህትመት ምርት',
     heroCaptionAm: 'ዙማ ማተሚያ',
@@ -158,26 +165,26 @@ export const homeCopy: Record<Language, HomeCopy> = {
     ],
     portfolioTiles: [
       // TODO: native-speaker review
-      { label: 'የቲሸርት ህትመት', placeholder: 'የዙማ ፕሮጀክት ፎቶ ይጨምሩ', featured: true },
+      { label: 'የቲሸርት ህትመት', placeholder: 'የቲሸርት ህትመት', image: placeholderImages.apparelFlatlay, featured: true },
       // TODO: native-speaker review
-      { label: 'የንግድ ካርዶች', placeholder: 'የፕሮጀክት ፎቶ' },
+      { label: 'የንግድ ካርዶች', placeholder: 'የንግድ ካርዶች', image: placeholderImages.businessCards },
       // TODO: native-speaker review
-      { label: 'የማስታወቂያ ባነሮች', placeholder: 'የፕሮጀክት ፎቶ' },
+      { label: 'የማስታወቂያ ባነሮች', placeholder: 'የማስታወቂያ ባነሮች', image: placeholderImages.largeBuilding },
       // TODO: native-speaker review
-      { label: 'ፖስተሮች እና ፍላየሮች', placeholder: 'የፕሮጀክት ፎቶ' },
+      { label: 'ፖስተሮች እና ፍላየሮች', placeholder: 'ፖስተሮች እና ፍላየሮች', image: placeholderImages.businessFlyers },
       // TODO: native-speaker review
-      { label: 'ተለጣፊዎች እና መለያዎች', placeholder: 'የፕሮጀክት ፎቶ' },
+      { label: 'ተለጣፊዎች እና መለያዎች', placeholder: 'ተለጣፊዎች እና መለያዎች', image: placeholderImages.stickersCollection },
     ],
   },
 }
 
 export const serviceImages = [
-  'https://lh3.googleusercontent.com/aida/ALJJyrCUNWPA1RHXQBXQCjBxiDJwQQlAdbSv0iPCl60e332wJ_FF-S4VUTBN61JgYYW2z7t6r2aEEPRgn5YWglZTs3303rs9KnfFCB7aJPVgJGngO7DjuyaY7Ff6CW1DbfU07kIjaOWxJNGV-3-sOZTqIfl9mSYETqVCdXe1ZwHfZFItKlU1WFOP_7dRTLJv29YPoi2nkPgPjX9uPB_0SOCvN5TzD5pRE8TTBqoIl6HPj77vMSsV-DTAx0Jf',
-  'https://lh3.googleusercontent.com/aida/ALJJyrDe3heoNKuh4Eoft9Gdmygiev-hHJ_x_bn0F9fAHCV_wyFYe7J9H37v0GllLhjKVrx4SBwC1zoop1apd8Wwr5lh_qBMqCS4jIOawUJPEYnUH3fxgkhf3dASVeenLHU9Ic8rxI7p5coehN8Ip1pBFVWIH5ipJFgaS8xoDx1AHBBCnkiZ3ret0erBcsV2rfnYa0SaxnAqlMBgfsit3L-9-L2XNMPCec9VBV_A0MXElCszqJLySyckathlyIg',
-  'https://lh3.googleusercontent.com/aida/ALJJyrCo2TSL21wgQaNTJ7YT7fUvBMtb76oeEyak4iScA8J_CDNHmYwHv2TBu5KcC-hLpBiIzyrTRBr9KoR1RbAu1SvDcISEz0D_xVly57GxLllB0EfG__1y74EobQ-oNkeFDlUpi04ixVV-1ZdGZw3TNwRtzmuOgceDuE7PDDlkg5FVV9oioRQeMlprkocjx8fZO1EJnP3FZBxcMJ8JgN1FJRhsKrCo7WiQDmNF958h-BaMmu72tqXykoAhRPEQFe7a',
-  'https://lh3.googleusercontent.com/aida/ALJJyrABKH2e5cvQdwvkmf6tJtPSimcez7MZ89Vn_n1m-vFVz5iXntPSw3zQh45gnMwKi9-NF95WpD9UHPdYaPN8GbAiIQ2F9FOt_p0ytP8S2MAOAnbLHdUbTMQT7tDZBM4FFcM6HyiZoaQFjGpq9d35thD9cHx9xmRMhC4PJmq98rqim-DPg_NvpROMZLP15MWmLeOKZEuBSqze9FZ4Uev-MMN9O9F29mZyaUeYrdrYA--g6DjCnS9Cjmw3J8',
-  'https://lh3.googleusercontent.com/aida/ALJJyrBdseqVRsPEcpDnHnFo6XkMhFlG1KvN2I83jGXxVVCJg6mCVvlXAYqfXPVQrauS_hZHBqIeUq5R3OJPjZoWHIiWlRD2L3bI7hk0v8w_Co7pO5vHgCreJJczaz9aOsWLdQt6Jwilk_3jdQzGvHBzCjsaulZYRAuGrGBOig3xNMBhA_nlvJLetM7qixWwXTIvGH2u1ClrX5XEs1SXkyH8nn6I2lkuOkHRs36Rk1hEBnI4GHMUw6nvilZ9pd4gbMsx',
-  'https://lh3.googleusercontent.com/aida/ALJJyrDaNwByPoriPyUryMUQpQCoetAhIDEB9tuytKpVKV6qiEnng6cmPQ6sfhN5nZ6GVulEPXcE9IZsLhcTY8gqpL-b54w39om5OKiRZmpJojKIMPO4VNk0P7G3Km-met616g6WNv0G0LRWWznIfOG9rdzBPXZhAV_FVGbCc61GolNrT9SXTZw2BI3A1vndUQ6NdH8bgrvxfoxvR9JnnIG-cWE3vs0k4H1r5XNnLxC80VV4zsORQ_bul-Zm8XHJn3usXV8',
+  placeholderImages.apparelFlatlay,
+  placeholderImages.businessStationery,
+  placeholderImages.largeBuilding,
+  placeholderImages.stickersCollection,
+  placeholderImages.certificatesDiplomas,
+  placeholderImages.designLogo,
 ]
 export const services = [
   ['Apparel Printing', 'T-shirts, uniforms, and custom clothing prints.'],
@@ -194,3 +201,5 @@ export const portfolioLabels = [
   'Posters & Flyers',
   'Stickers & Labels',
 ]
+
+

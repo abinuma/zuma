@@ -45,7 +45,7 @@ Performance is not a final optimization task. It must influence requirements, ar
 
 The visual design should use Zuma's existing logo and white-and-green brand identity consistently. The interface must support both Amharic and English, including appropriate typography, text direction where applicable, and layouts that remain usable across both languages.
 
-The exact shop address, opening hours, contact details, map presentation, and other business information will be confirmed during content collection and UI planning. They should not be invented in this specification.
+The published shop location is Hadero, Kambata,Ethiopia, and the published contact number is +251964639021. Opening hours and map presentation remain subject to confirmation.
 
 ### 3.2 Services and products
 
@@ -347,7 +347,8 @@ The project will use Zuma's existing logo and brand colors. Content and UI desig
 - Service and product descriptions.
 - Portfolio photographs and examples of previous work.
 - Contact information and WhatsApp contact details.
-- Physical shop address and location information, if to be published.
+- Physical shop address: Hadero, Kambata,Ethiopia.
+- Published contact number: +251964639021.
 - Opening hours, if to be published.
 - Amharic and English content or approval of translations.
 

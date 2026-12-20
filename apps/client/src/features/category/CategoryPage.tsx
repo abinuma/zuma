@@ -167,7 +167,9 @@ export function CategoryPage() {
                 </a>
                 <a
                   className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-on-primary px-5 py-3 text-[15px] font-semibold leading-5 text-on-primary no-underline hover:bg-primary-hover"
-                  href="#footer-contact"
+                  href="https://wa.me/251964639021"
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   <span className="material-symbols-outlined text-lg" aria-hidden="true">
                     chat

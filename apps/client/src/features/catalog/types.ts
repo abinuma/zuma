@@ -38,6 +38,8 @@ export type CatalogItem = {
   icon: string
   title: Record<Language, string>
   description: Record<Language, string>
+  image: string
+  imageAlt: Record<Language, string>
 }
 
 export type CatalogDetailCopy = {

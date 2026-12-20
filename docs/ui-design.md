@@ -351,7 +351,7 @@ Before finalizing the visual design, request the following from the business:
 2. Real photographs of printing products and services.
 3. Approved photographs of previous projects for the portfolio.
 4. Any existing brand guidelines, if available.
-5. Confirmed contact details and business location information for the contact page.
+5. Contact number +251964639021 and business location Hadero, Kambata,Ethiopia for the contact page.
 
 The exact product and service catalog is intentionally not finalized in this document.
 

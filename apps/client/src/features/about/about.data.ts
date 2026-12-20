@@ -1,4 +1,5 @@
 import type { Language } from '../catalog/types'
+import { placeholderImages } from '../../lib/placeholderImages'
 
 export type AboutCopy = {
   brand: string
@@ -62,24 +63,24 @@ export const aboutCopy: Record<Language, AboutCopy> = {
     pageLabel: 'About Zuma Printing House',
     title: 'Who We Are',
     introOne:
-      'Zuma Printing House is a printing and graphic design business based in Addis Ababa, Ethiopia, dedicated to helping individuals, businesses, and organizations turn their ideas into tangible printed products.',
+      'Zuma Printing House is a printing and graphic design business based in Hadero, Kambata,Ethiopia, dedicated to helping individuals, businesses, and organizations turn their ideas into tangible printed products.',
     introTwo:
       "From everyday business essentials and custom apparel to large-format displays and creative design, our goal is to provide practical, dependable printing solutions tailored to each customer's needs.",
     shopPhotoTitle: 'Zuma Printing Shop & Team Photo',
     shopPhotoDescription:
       "Replace with a verified photograph of Zuma's print shop, equipment, or team.",
     storyHeading: 'Our Story',
-    editableNote: 'Editable business profile placeholder',
+    editableNote: 'Zuma Printing House',
     storyOne:
-      '[Business Story Placeholder] Zuma Printing House was established with a straightforward aim: to make reliable printing and thoughtful graphic design accessible to local businesses, events, and individuals.',
+      'Zuma Printing House helps local businesses, events, and individuals turn their ideas into quality printed materials and thoughtful designs.',
     storyTwo:
-      '[Development & Goals Placeholder] As customer needs have grown across apparel, business stationery, promotional banners, and custom labels, Zuma continues to focus on careful execution and building lasting relationships with the community we serve.',
+      'We serve Hadero and the surrounding community with practical printing solutions, careful work, and friendly customer service.',
     missionHeading: 'Our Mission',
     missionText:
-      '[Editable Placeholder] To deliver clear, well-crafted printing and graphic design services that help customers present their ideas, brands, and events with confidence.',
+      'To deliver quality printing and design that helps every customer present their ideas with confidence.',
     visionHeading: 'Our Vision',
     visionText:
-      '[Editable Placeholder] To be recognized as a dependable, customer-focused printing and design partner for businesses and communities across Addis Ababa and beyond.',
+      'To be Hadero’s trusted printing and design partner for businesses and communities.',
     capabilitiesHeading: 'What We Do',
     capabilitiesDescription:
       'An overview of the core printing and graphic design capabilities Zuma Printing House offers.',
@@ -109,20 +110,19 @@ export const aboutCopy: Record<Language, AboutCopy> = {
     pageLabel: 'ስለ ዙማ ማተሚያ ቤት',
     title: 'ስለ እኛ',
     introOne:
-      'ዙማ ማተሚያ ቤት በአዲስ አበባ፣ ኢትዮጵያ የሚገኝ ግለሰቦች፣ ንግዶች እና ድርጅቶች ሀሳባቸውን ወደ ጥራት ያለው የታተመ ውጤት እንዲቀይሩ የሚረዳ የህትመት እና የግራፊክ ዲዛይን ድርጅት ነው።',
+      'ዙማ ማተሚያ ቤት በሐደሮ፣ ካምባታ፣ ኢትዮጵያ የሚገኝ ሲሆን ግለሰቦችን፣ ንግዶችን እና ድርጅቶችን ሀሳባቸውን ወደ ጥራት ያለው የታተመ ውጤት እንዲቀይሩ ይረዳል።',
     introTwo:
       'ከዕለት ተዕለት የንግድ ህትመቶች እስከ ትላልቅ ባነሮች እና ዲዛይን፣ ለእያንዳንዱ ደንበኛ ፍላጎት ተስማሚ የሆነ አገልግሎት እንሰጣለን።',
     shopPhotoTitle: 'የዙማ ማተሚያ ቤት እና የቡድን ፎቶ',
     shopPhotoDescription: 'በተረጋገጠ የዙማ ማተሚያ ቤት፣ ማሽኖች ወይም የቡድን ፎቶ ይተኩ።',
     storyHeading: 'ታሪካችን',
-    editableNote: 'ሊስተካከል የሚችል የድርጅት መግለጫ ቦታ',
-    storyOne:
-      '[የድርጅት ታሪክ ቦታ] ዙማ ማተሚያ ቤት ለአገር ውስጥ ንግዶች፣ ዝግጅቶች እና ግለሰቦች አስተማማኝ የህትመት አገልግሎት ተደራሽ ለማድረግ ተቋቋመ።',
-    storyTwo: '[የእድገት እና የግብ ቦታ] ዙማ ለጥራት እና ለደንበኞች እርካታ ትኩረት ሰጥቶ ይሰራል።',
+    editableNote: 'ዙማ ማተሚያ ቤት',
+    storyOne: 'ዙማ ማተሚያ ቤት የአካባቢ ንግዶችን፣ ዝግጅቶችን እና ግለሰቦችን በጥራት ህትመት እና በጥንቃቄ ዲዛይን ለመርዳት ይሰራል።',
+    storyTwo: 'በሐደሮ እና በአካባቢው ላሉ ደንበኞች ተግባራዊ የህትመት መፍትሄዎችን እና ወዳጃዊ አገልግሎትን እናቀርባለን።',
     missionHeading: 'ተልዕኳችን',
-    missionText: '[ሊስተካከል የሚችል] ጥራት ያለው የህትመት እና የዲዛይን አገልግሎት መስጠት።',
+    missionText: 'ጥራት ያለው ህትመት እና ዲዛይን በመስጠት የደንበኞችን ሀሳብ በእምነት እንዲያቀርቡ መርዳት።',
     visionHeading: 'ራዕያችን',
-    visionText: '[ሊስተካከል የሚችል] ለንግዶች እና ለማህበረሰቡ አስተማማኝ የህትመት አጋር መሆን።',
+    visionText: 'በሐደሮ ለንግዶች እና ለማህበረሰቡ ታማኝ የህትመት እና የዲዛይን አጋር መሆን።',
     capabilitiesHeading: 'የምንሰራቸው ሥራዎች',
     capabilitiesDescription: 'ዙማ ማተሚያ ቤት የሚሰጣቸው ዋና የህትመት እና የግራፊክ ዲዛይን አገልግሎቶች።',
     exploreServices: 'ሙሉ አገልግሎቶችን ይመልከቱ',
@@ -146,6 +146,16 @@ export const capabilities = [
   'Certificates & Invites',
   'Graphic Design',
 ]
+
+export const aboutImages = {
+  main: placeholderImages.aboutPrintingWorkshop,
+  work: [
+    placeholderImages.apparelFlatlay,
+    placeholderImages.businessStationery,
+    placeholderImages.largeBuilding,
+    placeholderImages.aboutWorkshop,
+  ],
+} as const
 export const capabilitiesAm = [
   'የልብስ ህትመት',
   'የንግድ ህትመት',

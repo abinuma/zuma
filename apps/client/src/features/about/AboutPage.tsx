@@ -12,6 +12,7 @@ import {
   valuesDescriptionAm,
   workItems,
   workItemsAm,
+  aboutImages,
 } from './about.data'
 
 const Heading = ({ title, description }: { title: string; description?: string }) => (
@@ -87,16 +88,8 @@ export function AboutPage() {
                 {t.introTwo}
               </p>
             </div>
-            <div className="grid aspect-16/10 place-items-center gap-2 rounded-2xl border border-dashed border-placeholder-border bg-surface-low p-6 text-center md:col-span-6 md:aspect-4/3">
-              <div>
-                <div className="mx-auto mb-2 grid size-12 place-items-center rounded-full bg-primary-container text-accent">
-                  <Icon className="text-2xl">add_photo_alternate</Icon>
-                </div>
-                <h2 className="text-[13px] font-semibold leading-4.5">{t.shopPhotoTitle}</h2>
-                <p className="mx-auto mt-1 max-w-xs text-sm leading-5.25 text-on-surface-variant">
-                  {t.shopPhotoDescription}
-                </p>
-              </div>
+            <div className="aspect-16/10 overflow-hidden rounded-2xl border border-outline-variant bg-surface-low md:col-span-6 md:aspect-4/3">
+              <img className="h-full w-full object-cover" src={aboutImages.main} alt={t.shopPhotoTitle} width="720" height="540" loading="eager" decoding="async" />
             </div>
           </Container>
         </section>
@@ -104,9 +97,6 @@ export function AboutPage() {
           <Container className="grid items-start gap-6 md:grid-cols-12">
             <div className="md:col-span-4">
               <Heading title={t.storyHeading} />
-              <span className="mt-3 block text-[12px] font-medium leading-4 tracking-[.2px] text-accent">
-                {t.editableNote}
-              </span>
             </div>
             <div className="flex max-w-prose flex-col gap-4 rounded-2xl border border-outline-variant bg-surface p-5 md:col-span-8 md:max-w-none md:p-6">
               <p className="text-base leading-6 text-on-surface-variant">{t.storyOne}</p>
@@ -200,12 +190,12 @@ export function AboutPage() {
               />
             </div>
             <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-              {localizedWork.map((item) => (
+              {localizedWork.map((item, index) => (
                 <div
                   className="flex aspect-4/3 flex-col items-center justify-center gap-1 rounded-2xl border border-dashed border-placeholder-border bg-surface p-4 text-center"
                   key={item}
                 >
-                  <Icon className="text-2xl text-accent">add_photo_alternate</Icon>
+                  <img className="h-full w-full rounded-xl object-cover" src={aboutImages.work[index]} alt={item} width="420" height="315" loading="lazy" decoding="async" />
                   <span className="text-[12px] leading-4 tracking-[.2px] text-on-surface-variant">
                     {item}
                   </span>
@@ -251,7 +241,9 @@ export function AboutPage() {
                 </a>
                 <a
                   className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-on-primary px-5 py-3 text-[15px] font-semibold text-on-primary no-underline hover:bg-primary-hover"
-                  href="/contact"
+                  href="https://wa.me/251964639021"
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   <Icon className="text-lg">chat</Icon>
                   {t.whatsapp}

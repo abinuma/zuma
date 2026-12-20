@@ -2,6 +2,8 @@ import { useState, type FormEvent, type ReactNode } from 'react'
 import { SiteFooter } from '../../components/layout/SiteFooter'
 import { SiteHeader } from '../../components/layout/SiteHeader'
 import { useLanguage } from '../../lib/useLanguage'
+import { placeholderImages } from '../../lib/placeholderImages'
+import { locationMapEmbedUrl, locationMapUrl } from '../../lib/siteContact'
 import { copy } from '../catalog/catalog.data'
 import type { Language } from '../catalog/types'
 
@@ -51,6 +53,7 @@ type ContactCopy = {
   sundayHolidays: string
   opening: string
   closing: string
+  saturdayClosing: string
   schedulePlaceholder: string
   confirmHours: string
   generalInquiry: string
@@ -66,21 +69,20 @@ const en: ContactCopy = {
   eyebrow: 'Get in Touch',
   title: 'Contact Us',
   intro:
-    'Have a printing or graphic design question? Reach out to Zuma Printing House to discuss your requirements, ask about available services, or find our shop in Addis Ababa.',
+    'Have a printing or graphic design question? Reach out to Zuma Printing House to discuss your requirements, ask about available services, or find our shop in Hadero, Kambata,Ethiopia.',
   whatsapp: 'Chat on WhatsApp',
   whatsappDescription:
     'Start a direct conversation with Zuma for quick questions about printing options, design support, or general inquiries.',
   topicLabel: 'Select inquiry topic (prefills message)',
   startWhatsApp: 'Start WhatsApp Chat',
-  placeholderNote:
-    '* Placeholder number shown until official business WhatsApp number is confirmed.',
+  placeholderNote: 'WhatsApp: +251964639021',
   phone: 'Phone Number',
   email: 'Email Address',
   shop: 'Physical Shop',
   hours: 'Operating Hours',
-  tapToCall: '+251 9X XXX XXXX (Placeholder)',
+  tapToCall: '+251964639021',
   tapToEmail: 'info@[placeholder-domain].et',
-  viewMap: 'Addis Ababa, Ethiopia (Address placeholder)',
+  viewMap: 'Hadero, Kambata,Ethiopia',
   seeHours: 'Schedule pending confirmation',
   formTitle: 'Send a General Inquiry',
   formDescription:
@@ -97,7 +99,7 @@ const en: ContactCopy = {
   error: 'Please complete the highlighted fields above before submitting.',
   locationTitle: 'Physical Shop Location',
   address:
-    '[Shop Address Placeholder] Addis Ababa, Ethiopia — Sub-city, street, and nearby landmark to be confirmed.',
+    'Hadero, Kambata,Ethiopia',
   mapTitle: 'Map Placeholder',
   mapDescription: 'The exact shop pin will appear here once the address is confirmed.',
   directions: 'Get Directions',
@@ -112,8 +114,9 @@ const en: ContactCopy = {
   mondayFriday: 'Monday – Friday',
   saturday: 'Saturday',
   sundayHolidays: 'Sunday & Holidays',
-  opening: '[Opening]',
-  closing: '[Closing]',
+  opening: 'Morning 2 LT',
+  closing: 'Afternoon 11 LT',
+  saturdayClosing: 'Afternoon 8 LT',
   schedulePlaceholder: '[Schedule Placeholder]',
   confirmHours: 'Please confirm visiting hours via WhatsApp or phone before traveling to the shop.',
   generalInquiry: 'General Inquiry',
@@ -122,7 +125,7 @@ const en: ContactCopy = {
   productInformation: 'Product Information',
   other: 'Other',
   namePlaceholder: 'Enter your full name',
-  contactPlaceholder: '+251 9X... or email',
+  contactPlaceholder: '+251964639021 or email',
   messagePlaceholder: 'Tell us briefly what you would like to ask about...',
 }
 const am: ContactCopy = {
@@ -134,12 +137,12 @@ const am: ContactCopy = {
   whatsappDescription: 'ስለ ህትመት አማራጮችና ዲዛይን ድጋፍ ከዙማ ጋር በቀጥታ ይወያዩ።',
   topicLabel: 'የጥያቄ አይነት ይምረጡ',
   startWhatsApp: 'የዋትስአፕ ውይይት ይጀምሩ',
-  placeholderNote: '* የንግድ የዋትስአፕ ቁጥር እስኪረጋገጥ ድረስ የቦታ መያዣ ቁጥር ነው።',
+  placeholderNote: 'ዋትስአፕ፦ +251964639021',
   phone: 'ስልክ ቁጥር',
   email: 'ኢሜይል',
   shop: 'የስራ ቦታ',
   hours: 'የስራ ሰዓት',
-  tapToCall: '+251 9X XXX XXXX (የቦታ መያዣ)',
+  tapToCall: '+251964639021',
   viewMap: 'አዲስ አበባ፣ ኢትዮጵያ (የአድራሻ ቦታ መያዣ)',
   seeHours: 'የስራ ሰዓት ማረጋገጫ ይጠብቃል',
   formTitle: 'አጠቃላይ ጥያቄ ይላኩ',
@@ -169,8 +172,9 @@ const am: ContactCopy = {
   mondayFriday: 'ሰኞ – ዓርብ',
   saturday: 'ቅዳሜ',
   sundayHolidays: 'እሁድ እና በዓላት',
-  opening: '[መክፈቻ]',
-  closing: '[መዝጊያ]',
+  opening: 'Morning 2 LT',
+  closing: 'Afternoon 11 LT',
+  saturdayClosing: 'Afternoon 8 LT',
   schedulePlaceholder: '[የሰዓት ቦታ]',
   confirmHours: 'ወደ ሱቁ ከመሄድዎ በፊት ሰዓቱን በዋትስአፕ ወይም በስልክ ያረጋግጡ።',
   generalInquiry: 'አጠቃላይ ጥያቄ',
@@ -179,7 +183,7 @@ const am: ContactCopy = {
   productInformation: 'የምርት መረጃ',
   other: 'ሌላ',
   namePlaceholder: 'ሙሉ ስምዎን ያስገቡ',
-  contactPlaceholder: '+251 9X... ወይም ኢሜይል',
+  contactPlaceholder: '+251964639021 ወይም ኢሜይል',
   messagePlaceholder: 'ጥያቄዎን በአጭሩ ይጻፉ።',
 }
 const copyByLang = { en, am }
@@ -208,7 +212,7 @@ const faqs = [
   ],
   [
     'Where is the physical shop located?',
-    'Zuma Printing House is in Addis Ababa, Ethiopia. The exact address is pending confirmation.',
+    'Zuma Printing House is in Hadero, Kambata,Ethiopia.',
   ],
   [
     'What printing services are available?',
@@ -264,7 +268,7 @@ export function ContactPage() {
     setErrors(x)
     setSubmitted(Object.keys(x).length ? 'error' : 'ready')
   }
-  const wa = `https://wa.me/251900000000?text=${encodeURIComponent(`Hello Zuma, I would like to ask about ${topic}`)}`
+  const wa = `https://wa.me/251964639021?text=${encodeURIComponent(`Hello Zuma, I would like to ask about ${topic}`)}`
   return (
     <div
       className={`${lang === 'am' ? 'amharic ' : ''}min-w-80 overflow-x-clip bg-surface text-on-surface`}
@@ -285,6 +289,7 @@ export function ContactPage() {
             <p className="max-w-[65ch] text-pretty text-base leading-6 text-on-surface-variant">
               {t.intro}
             </p>
+            <img className="aspect-16/10 w-full rounded-2xl border border-outline-variant object-cover md:aspect-4/3" src={placeholderImages.contact} alt={lang === 'en' ? 'Zuma printing and advertising workspace' : 'የዙማ ማተሚያ እና ማስታወቂያ የስራ ቦታ'} width="720" height="450" loading="lazy" decoding="async" />
           </div>
         </section>
         <section
@@ -300,9 +305,9 @@ export function ContactPage() {
                   </span>
                   <div>
                     <h2 className="text-[22px] font-semibold">{t.whatsapp}</h2>
-                    <span className="font-mono text-[13px] text-accent-95">
-                      +251 9X XXX XXXX (Placeholder)
-                    </span>
+                    <a className="cursor-pointer font-mono text-[13px] text-accent-95 no-underline hover:text-on-primary" href="https://wa.me/251964639021" target="_blank" rel="noopener noreferrer">
+                      +251964639021
+                    </a>
                   </div>
                 </div>
                 <p className="text-sm leading-[21px] text-accent-95">{t.whatsappDescription}</p>
@@ -334,7 +339,7 @@ export function ContactPage() {
             </div>
             <div className="grid gap-4 sm:grid-cols-2 md:col-span-7">
               {[
-                [t.phone, t.tapToCall, 'call', 'tel:+251900000000', 'Tap to call'],
+                [t.phone, t.tapToCall, 'call', 'tel:+251964639021', 'Tap to call'],
                 [
                   t.email,
                   t.tapToEmail,
@@ -465,15 +470,16 @@ export function ContactPage() {
                 </h2>
                 <p className="mt-1 text-sm leading-[21px] text-on-surface-variant">{t.address}</p>
               </div>
-              <div className="flex aspect-video flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-placeholder-border bg-surface-low p-5 text-center">
-                <span className="grid size-12 place-items-center rounded-full bg-primary-container text-accent">
-                  <Icon className="text-2xl">map</Icon>
-                </span>
-                <strong className="text-[13px]">{t.mapTitle}</strong>
-                <p className="text-sm text-on-surface-variant">{t.mapDescription}</p>
-              </div>
+              <iframe
+                className="aspect-video w-full rounded-xl border border-outline-variant bg-surface-low"
+                src={locationMapEmbedUrl}
+                title={t.mapTitle}
+                loading="lazy"
+                allowFullScreen
+                referrerPolicy="no-referrer-when-downgrade"
+              />
               <a
-                href="https://maps.google.com/?q=Addis+Ababa+Ethiopia"
+                href={locationMapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-[13px] font-semibold text-on-primary no-underline md:w-fit"
@@ -502,13 +508,7 @@ export function ContactPage() {
                 <div className="flex justify-between border-b border-outline-variant py-3 text-[13px] font-semibold">
                   <dt>{t.saturday}</dt>
                   <dd className="font-mono font-normal">
-                    {t.opening} – {t.closing}
-                  </dd>
-                </div>
-                <div className="flex justify-between py-3 text-[13px] font-semibold">
-                  <dt>{t.sundayHolidays}</dt>
-                  <dd className="text-right text-sm font-normal text-on-surface-variant">
-                    {t.schedulePlaceholder}
+                    {t.opening} – {t.saturdayClosing}
                   </dd>
                 </div>
               </dl>

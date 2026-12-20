@@ -1,4 +1,5 @@
 import type { Language } from '../catalog/types'
+import { placeholderImages } from '../../lib/placeholderImages'
 
 export type PortfolioCopy = {
   pageLabel: string
@@ -73,6 +74,7 @@ export type PortfolioProject = {
   id: string
   category: PortfolioCategory
   imageCount: number
+  images: string[]
   title: Record<Language, string>
   description: Record<Language, string>
 }
@@ -90,6 +92,7 @@ const project = (
   id: string,
   category: PortfolioCategory,
   imageCount: number,
+  images: string[],
   enTitle: string,
   enDescription: string,
   amTitle: string,
@@ -98,6 +101,7 @@ const project = (
   id,
   category,
   imageCount,
+  images,
   title: { en: enTitle, am: amTitle },
   description: { en: enDescription, am: amDescription },
 })
@@ -106,55 +110,63 @@ export const portfolioProjects: PortfolioProject[] = [
   project(
     'proj-apparel',
     'apparel',
-    3,
-    'Custom Apparel Project (Sample)',
+    4,
+    [placeholderImages.apparelFlatlay, placeholderImages.apparelModel, placeholderImages.apparelGroup, placeholderImages.apparelJerseys],
+    'Apparel Printing Set',
     'Placeholder for completed T-shirt, hoodie, or uniform printing project photographs from Zuma.',
-    'የልብስ ህትመት ፕሮጀክት (ናሙና)',
+    'የልብስ ህትመት ስብስብ',
     'በዙማ የተጠናቀቁ የቲሸርት፣ የሁዲ እና የዩኒፎርም ህትመት ሥራዎች ፎቶ ማስቀመጫ።',
   ),
   project(
     'proj-business',
     'business',
-    3,
-    'Business Printing Project (Sample)',
+    5,
+    [placeholderImages.businessFlyers, placeholderImages.businessHotel, placeholderImages.businessOffice, placeholderImages.businessSchool, placeholderImages.businessStationery],
+    'Business Stationery Set',
     'Placeholder for completed business cards, flyers, brochures, and stationery print work.',
-    'የንግድ ህትመት ፕሮጀክት (ናሙና)',
+    'የንግድ የጽህፈት ቁሳቁሶች ስብስብ',
     'በዙማ የተጠናቀቁ የቢዝነስ ካርድ፣ ፍላየር እና የብሮሹር ህትመት ሥራዎች ፎቶ ማስቀመጫ።',
   ),
   project(
     'proj-large-format',
     'large-format',
-    2,
-    'Large Format Banner Project (Sample)',
+    3,
+    [placeholderImages.largeBuilding, placeholderImages.largeFestival, placeholderImages.largeClinic],
+    'Large Format Display Set',
     'Placeholder for completed advertising banners, posters, and mesh display prints.',
-    'የባነር እና ፖስተር ፕሮጀክት (ናሙና)',
+    'የትልቅ ቅርጸት ማሳያ ስብስብ',
     'በዙማ የተጠናቀቁ የማስታወቂያ ባነሮች እና ፖስተሮች ፎቶ ማስቀመጫ።',
   ),
   project(
     'proj-stickers',
     'stickers',
-    3,
-    'Stickers & Labels Project (Sample)',
+    2,
+    [placeholderImages.stickersCollection, placeholderImages.stickersCoffee],
+    'Stickers & Labels Set',
     'Placeholder for completed custom stickers and product packaging label prints.',
-    'የስቲከር እና መለያ ፕሮጀክት (ናሙና)',
+    'የስቲከር እና መለያ ስብስብ',
     'በዙማ የተጠናቀቁ የስቲከር እና የምርት መለያ ህትመት ሥራዎች ፎቶ ማስቀመጫ።',
   ),
   project(
     'proj-certificates',
     'certificates',
-    2,
-    'Certificates & Invitations (Sample)',
+    3,
+    [placeholderImages.certificatesDiplomas, placeholderImages.invitationsGraduation, placeholderImages.invitationsEvent],
+    'Certificates and Invitations Set',
     'Placeholder for completed formal certificates and event invitation card prints.',
-    'የምስክር ወረቀት እና ጥሪ ካርድ (ናሙና)',
+    'የምስክር ወረቀት እና ጥሪ ካርድ ስብስብ',
     'በዙማ የተጠናቀቁ የምስክር ወረቀቶች እና የጥሪ ካርዶች ፎቶ ማስቀመጫ።',
   ),
   project(
     'proj-design',
     'design',
-    3,
-    'Graphic Design Project (Sample)',
+    4,
+    [placeholderImages.designLogo, placeholderImages.designFlyers, placeholderImages.designMarketing, placeholderImages.designSignage],
+    'Graphic Design Materials Set',
     'Placeholder for completed logo design and promotional layout projects.',
-    'የግራፊክ ዲዛይን ፕሮጀክት (ናሙና)',
+    'የግራፊክ ዲዛይን ቁሳቁሶች ስብስብ',
     'በዙማ የተጠናቀቁ የሎጎ እና የማስታወቂያ ዲዛይን ሥራዎች ፎቶ ማስቀመጫ።',
   ),
 ]
+
+

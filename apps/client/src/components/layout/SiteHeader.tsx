@@ -4,14 +4,18 @@ import type { Copy, Language } from '../../features/catalog/types'
 
 type NavigationCopy = Pick<Copy, 'brand' | 'brandSub' | 'home' | 'services' | 'portfolio' | 'about' | 'contact' | 'menuOpen' | 'menuClose'> & { headerCta?: string }
 
-const links = (t: NavigationCopy) =>
-  [
-    [t.home, '/'],
-    [t.services, '/catalog'],
-    [t.portfolio, '/portfolio'],
-    [t.about, '/about'],
-    [t.contact, '/contact'],
+const links = (lang: Language) => {
+  const labels = lang === 'en'
+    ? ['Home', 'Services', 'Portfolio', 'About Us', 'Contact Us']
+    : ['መነሻ', 'አገልግሎቶች', 'ሥራዎቻችን', 'ስለ እኛ', 'ያግኙን']
+  return [
+    [labels[0], '/'],
+    [labels[1], '/catalog'],
+    [labels[2], '/portfolio'],
+    [labels[3], '/about'],
+    [labels[4], '/contact'],
   ] as const
+}
 
 export function SiteHeader({
   lang,
@@ -38,7 +42,7 @@ export function SiteHeader({
       <div className={containerClass}>
         <SiteBrand t={t} variant={variant} />
         <nav className={`hidden items-center md:flex ${isStitch || homeLayout ? 'gap-5 lg:gap-6' : 'gap-6'}`} aria-label="Primary navigation">
-          {links(t).map(([label, href], index) => (
+          {links(lang).map(([label, href], index) => (
             <a
             className={`whitespace-nowrap text-[13px] font-semibold no-underline ${index === (page === 'home' ? 0 : page === 'portfolio' ? 2 : page === 'about' ? 3 : page === 'contact' ? 4 : 1) ? 'text-accent' : 'text-on-surface-variant hover:text-secondary-hover-text'}`}
               href={href}
@@ -55,7 +59,7 @@ export function SiteHeader({
             aria-label="Language selector"
           >
             <button
-              className={`rounded-full border-0 px-2 py-1 text-xs font-medium ${lang === 'en' ? 'bg-primary text-on-primary' : 'bg-transparent text-on-surface-variant hover:text-on-surface'}`}
+              className={`cursor-pointer rounded-full border-0 px-2 py-1 text-xs font-medium ${lang === 'en' ? 'bg-primary text-on-primary' : 'bg-transparent text-on-surface-variant hover:text-on-surface'}`}
               type="button"
               aria-pressed={lang === 'en'}
               onClick={() => setLang('en')}
@@ -63,7 +67,7 @@ export function SiteHeader({
               EN
             </button>
             <button
-              className={`rounded-full border-0 px-2 py-1 text-xs font-medium ${lang === 'am' ? 'bg-primary text-on-primary' : 'bg-transparent text-on-surface-variant hover:text-on-surface'}`}
+              className={`cursor-pointer rounded-full border-0 px-2 py-1 text-xs font-medium ${lang === 'am' ? 'bg-primary text-on-primary' : 'bg-transparent text-on-surface-variant hover:text-on-surface'}`}
               type="button"
               aria-pressed={lang === 'am'}
               onClick={() => setLang('am')}
@@ -91,7 +95,7 @@ export function SiteHeader({
               aria-label="Language"
             >
               <button
-                className={`min-h-11 flex-1 rounded-full border-0 px-3 text-[13px] font-semibold leading-4.5 tracking-[.1px] ${lang === 'en' ? 'bg-primary text-on-primary' : 'bg-transparent text-on-surface-variant hover:text-on-surface'}`}
+                className={`min-h-11 flex-1 cursor-pointer rounded-full border-0 px-3 text-[13px] font-semibold leading-4.5 tracking-[.1px] ${lang === 'en' ? 'bg-primary text-on-primary' : 'bg-transparent text-on-surface-variant hover:text-on-surface'}`}
                 type="button"
                 aria-pressed={lang === 'en'}
                 onClick={() => setLang('en')}
@@ -99,7 +103,7 @@ export function SiteHeader({
                 English
               </button>
               <button
-                className={`min-h-11 flex-1 rounded-full border-0 px-3 text-[13px] font-semibold leading-4.5 tracking-[.1px] font-ethiopic ${lang === 'am' ? 'bg-primary text-on-primary' : 'bg-transparent text-on-surface-variant hover:text-on-surface'}`}
+                className={`min-h-11 flex-1 cursor-pointer rounded-full border-0 px-3 text-[13px] font-semibold leading-4.5 tracking-[.1px] font-ethiopic ${lang === 'am' ? 'bg-primary text-on-primary' : 'bg-transparent text-on-surface-variant hover:text-on-surface'}`}
                 type="button"
                 aria-pressed={lang === 'am'}
                 onClick={() => setLang('am')}
@@ -109,7 +113,7 @@ export function SiteHeader({
             </div>
           </div>
           <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
-            {links(t).map(([label, href], index) => (
+            {links(lang).map(([label, href], index) => (
               <a
                 className={`flex min-h-11 items-center ${variant === 'stitch' ? 'rounded-xl' : 'rounded-lg'} px-3 text-[15px] font-semibold no-underline ${index === (page === 'home' ? 0 : page === 'portfolio' ? 2 : page === 'about' ? 3 : page === 'contact' ? 4 : 1) ? 'bg-primary-container text-secondary-hover-text' : 'text-on-surface hover:bg-control-hover'}`}
                 href={href}

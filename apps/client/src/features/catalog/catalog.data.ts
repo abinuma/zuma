@@ -1,4 +1,5 @@
 import type { CatalogDetailCopy, CatalogItem, Copy, Language } from './types'
+import { placeholderImages } from '../../lib/placeholderImages'
 
 export const copy: Record<Language, Copy> = {
   en: {
@@ -107,6 +108,7 @@ const rawItems = [
     'ቲ-ሸርቶች',
     'Custom prints for T-shirts and uniforms.',
     'ለቲ-ሸርትና ዩኒፎርም የተዘጋጀ ህትመት።',
+    'apparelModel',
   ],
   [
     'cards',
@@ -116,6 +118,7 @@ const rawItems = [
     'የንግድ ካርዶች',
     'Professional cards for your business and team.',
     'ለንግድዎና ለቡድንዎ የሚሆኑ የንግድ ካርዶች።',
+    'businessCards',
   ],
   [
     'banners',
@@ -125,6 +128,7 @@ const rawItems = [
     'ባነሮች',
     'Large-format prints for clear, visible messages.',
     'ግልጽና የሚታይ መልዕክት የሚሆኑ ትልቅ ቅርጸት ህትመቶች።',
+    'largeBuilding',
   ],
   [
     'stickers',
@@ -134,6 +138,7 @@ const rawItems = [
     'ስቲከሮች',
     'Custom stickers and labels for products and projects.',
     'ለምርቶችና ለፕሮጀክቶች የተዘጋጁ ስቲከሮችና መለያዎች።',
+    'stickersCollection',
   ],
   [
     'posters',
@@ -143,6 +148,7 @@ const rawItems = [
     'ፖስተሮች',
     'Promotional and informational poster printing.',
     'የማስታወቂያና የመረጃ ፖስተር ህትመት።',
+    'largeClinic',
   ],
   [
     'mesh',
@@ -152,6 +158,7 @@ const rawItems = [
     'የሜሽ ህትመት',
     'Outdoor-ready mesh printing for larger spaces.',
     'ለውጭ ቦታዎች የሚሆን የሜሽ ህትመት።',
+    'largeFestival',
   ],
   [
     'certificates',
@@ -161,6 +168,7 @@ const rawItems = [
     'ሰርተፊኬቶች',
     'Printed certificates for recognition and occasions.',
     'ለሽልማትና ለተለያዩ ዝግጅቶች የሚሆኑ ሰርተፊኬቶች።',
+    'certificatesDiplomas',
   ],
   [
     'invitations',
@@ -170,6 +178,7 @@ const rawItems = [
     'የግብዣ ወረቀቶች',
     'Invitations for meaningful events and gatherings.',
     'ለልዩ ዝግጅቶችና ስብሰባዎች የሚሆኑ የግብዣ ወረቀቶች።',
+    'invitationsGraduation',
   ],
   [
     'flyers',
@@ -179,6 +188,7 @@ const rawItems = [
     'ፍላየሮች',
     'Compact printed materials for sharing information.',
     'መረጃን ለማጋራት የሚሆኑ የህትመት ማስታወቂያዎች።',
+    'businessFlyers',
   ],
   [
     'brochures',
@@ -188,15 +198,20 @@ const rawItems = [
     'ብሮሸሮች',
     'Folded materials that explain your business or service.',
     'ንግድዎን ወይም አገልግሎትዎን የሚያብራሩ የህትመት ወረቀቶች።',
+    'businessSchool',
   ],
 ] as const
 
 export const catalog: CatalogItem[] = rawItems.map(
-  ([id, category, icon, enTitle, amTitle, enDescription, amDescription]) => ({
+  ([id, category, icon, enTitle, amTitle, enDescription, amDescription, imageKey]) => ({
     id,
     category,
     icon,
     title: { en: enTitle, am: amTitle },
     description: { en: enDescription, am: amDescription },
+    image: placeholderImages[imageKey as keyof typeof placeholderImages],
+    imageAlt: { en: enTitle, am: amTitle },
   }),
 )
+
+

@@ -28,7 +28,7 @@ export function HomePage() {
     <div
       className={`${lang === 'am' ? 'amharic ' : ''}min-w-80 overflow-x-hidden bg-surface text-on-surface`}
     >
-      <SiteHeader lang={lang} setLang={setLang} t={t} page="home" homeLayout />
+      <SiteHeader lang={lang} setLang={setLang} t={t} page="home" variant="stitch" />
       <main>
         <section className="py-9 sm:py-14 lg:py-16" id="home">
           <div className="mx-auto grid w-[calc(100%-40px)] max-w-300 items-center gap-6 px-0 md:w-auto md:grid-cols-12 md:px-5">
@@ -42,14 +42,14 @@ export function HomePage() {
               <div className="flex flex-col gap-2 pt-1 sm:flex-row">
                 <a
                   className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-[15px] font-semibold text-on-primary no-underline hover:bg-primary-active md:min-h-12"
-                  href="#services"
+                  href="/catalog"
                 >
                   {t.explore}
                   <Icon name="arrow_outward" className="hidden text-lg md:inline-block" />
                 </a>
                 <a
                   className="inline-flex min-h-11 items-center justify-center rounded-full border border-outline-variant bg-control px-5 py-3 text-[15px] font-semibold text-on-surface no-underline hover:bg-primary-container hover:text-secondary-hover-text hover:border-outline-strong md:min-h-12"
-                  href="#contact"
+                  href="/contact"
                 >
                   {t.contact}
                 </a>
@@ -58,16 +58,14 @@ export function HomePage() {
             <figure className="m-0 overflow-hidden md:col-span-6 md:rounded-card md:border md:border-outline-variant md:bg-surface-low">
               <img
                 className="block aspect-16/10 w-full rounded-xl border border-outline-variant object-cover md:aspect-4/3 md:rounded-none md:border-0"
-                src="https://lh3.googleusercontent.com/aida/ALJJyrC2yqjMpv0s6Gop975JZX1Swbjd16aWaOcnMaKSnFlU7gQaMxHLL9IsqFW9SE73NV8HEHsan5V4TV6UX2uTZ_F9LiP2426kLQiAy6vLYKmkGw9YjGU_VEK1jON2nFXWQnUtj5_2MupaubpDR_7yIMfJYUxLL68wBpG7J5_R9Xmcl-aeHTX0x-iMQjYRlPwcox7Jeh06PERcGJEmTFS81fNjN0vSidoRZZQr6yG0EFlI3TefmTdBXFwMcguCep4"
-                alt="Freshly printed brochures, business cards, and color sheets"
+                src={t.heroImage}
+                alt={t.heroImageAlt}
                 width="720"
                 height="450"
+                loading="eager"
                 fetchPriority="high"
+                decoding="async"
               />
-              <figcaption className="hidden items-center justify-between gap-4 border-t border-outline-variant bg-surface px-4 py-3 text-xs leading-4 tracking-[.2px] md:flex">
-                <span>{t.heroCaption}</span>
-                <span className="font-ethiopic text-accent">{t.heroCaptionAm}</span>
-              </figcaption>
             </figure>
           </div>
         </section>
@@ -98,6 +96,7 @@ export function HomePage() {
                     loading="lazy"
                     width="420"
                     height="315"
+                    decoding="async"
                   />
                   <div className="flex flex-col justify-between gap-3 p-4">
                     <div className="flex flex-col gap-1">
@@ -108,7 +107,7 @@ export function HomePage() {
                     </div>
                     <a
                       className="inline-flex items-center gap-1 text-[13px] font-semibold text-accent no-underline"
-                      href="#contact"
+                      href={`/category?category=${card.slug}`}
                     >
                       {t.exploreShort} <Icon name="arrow_outward" className="text-base" />
                     </a>
@@ -169,18 +168,17 @@ export function HomePage() {
                   key={tile.label}
                 >
                   <div
-                    className={`flex flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-placeholder-border bg-surface-elevated p-4 text-center text-xs text-on-surface-variant ${index < 2 ? 'h-56' : 'aspect-4/3'}`}
+                    className={`overflow-hidden rounded-xl border border-outline-variant bg-surface-elevated ${index < 2 ? 'h-56' : 'aspect-4/3'}`}
                   >
-                    <div
-                      className={
-                        tile.featured
-                          ? 'grid size-10 place-items-center rounded-full border border-badge-border bg-primary-container'
-                          : ''
-                      }
-                    >
-                      <Icon name="add_photo_alternate" className="text-[28px] text-accent" />
-                    </div>
-                    <span>{tile.placeholder}</span>
+                    <img
+                      className="h-full w-full object-cover"
+                      src={tile.image}
+                      alt={tile.placeholder}
+                      width="720"
+                      height="540"
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </div>
                   <strong className="text-[13px] font-semibold leading-[1.35]">{tile.label}</strong>
                 </div>
@@ -213,7 +211,9 @@ export function HomePage() {
               </a>
               <a
                 className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-on-primary px-5 py-3 text-[15px] font-semibold text-on-primary no-underline hover:bg-primary-hover"
-                href="#footer-contact"
+                href="https://wa.me/251964639021"
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                   chat

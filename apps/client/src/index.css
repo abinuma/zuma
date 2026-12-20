@@ -123,6 +123,21 @@ body {
   color: var(--zuma-on-surface);
 }
 
+select option {
+  background-color: var(--zuma-on-primary);
+  color: var(--zuma-on-surface);
+}
+
+.dark select option {
+  background-color: #ffffff;
+  color: #141814;
+}
+
+.dark select {
+  background-color: #ffffff;
+  color: #141814;
+}
+
 .site-header {
   backdrop-filter: none;
 }
